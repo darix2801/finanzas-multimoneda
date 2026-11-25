@@ -5,7 +5,8 @@ Aplicación web para registrar y controlar ingresos y egresos en dólares (USD),
 ## Funciones
 
 - Registro de ingresos y egresos en USD, COP y Bs
-- Tasas de cambio: USD a COP, USD a Bs y COP a Bs
+- Tasas de cambio: USD a COP, USD a Bs con varias tasas (BCV, Binance y las que agregues) y COP a Bs
+- Cada movimiento en Bs usa la tasa en bolívares que elijas
 - Tasa de cambio guardada en cada movimiento
 - Conversión automática a USD
 - Categorías con ícono para ingresos y egresos (se pueden crear nuevas)

@@ -73,8 +73,12 @@
   /* ---------- Paneles ---------- */
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; margin-top: 12px; }
   .panel h2 { font-size: 16px; margin: 0 0 12px; }
-  .fila3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .campo { border-radius: 14px; background: #F6F7FC; padding: 10px 8px 8px; border-top: 4px solid var(--line); }
+  .fila3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+  .fila-cruce { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .campo { position: relative; border-radius: 14px; background: #F6F7FC; padding: 10px 8px 8px; border-top: 4px solid var(--line); }
+  .campo select { width: 100%; border: 0; background: transparent; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 15px; padding: 4px 0; }
+  .quitar { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: #E4E7F4; color: var(--mut); font-size: 13px; line-height: 1; }
+  .mas { border: 1px dashed var(--acc); background: #F1EEFF; color: var(--acc); border-radius: 14px; font-weight: 700; padding: 10px 8px; }
   .campo small { display: block; font-size: 12px; color: var(--mut); margin-bottom: 4px; }
   .campo input { width: 100%; border: 0; background: transparent; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 16px; padding: 4px 0; min-width: 0; }
   .c-cop { border-top-color: var(--cop); } .c-bs { border-top-color: var(--bs); }
@@ -170,10 +174,10 @@
 
   <section class="panel">
     <h2>Tasas de cambio</h2>
-    <div class="fila3">
-      <div class="campo c-cop"><small>1 USD = COP</small><input id="tCOP" type="number" step="0.01" min="0" inputmode="decimal"></div>
-      <div class="campo c-bs"><small>1 USD = Bs</small><input id="tBs" type="number" step="0.01" min="0" inputmode="decimal"></div>
+    <div class="fila3" id="tasasGrid"></div>
+    <div class="fila-cruce">
       <div class="campo c-bs"><small>1 COP = Bs</small><input id="tCOPBs" type="number" step="0.0001" min="0" inputmode="decimal"></div>
+      <div class="campo c-bs"><small>según la tasa</small><select id="cruceSel" aria-label="Tasa en bolívares para el cálculo"></select></div>
     </div>
     <p class="cruce" id="cruzada"></p>
   </section>
@@ -214,6 +218,7 @@
     <input id="monto" type="number" step="0.01" min="0" placeholder="Monto" required inputmode="decimal">
     <select id="moneda" aria-label="Moneda"><option>USD</option><option>COP</option><option>Bs</option></select>
   </div>
+  <select id="bsSel" aria-label="Tasa en bolívares" hidden></select>
   <input id="tasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
   <button type="submit" class="guardar">Guardar movimiento</button>
 </form>
@@ -235,6 +240,11 @@ const BASE = {
   ingreso: { Sueldo: '💼', Ventas: '🛍️', Freelance: '💻', Regalo: '🎁', Otros: '💰' }
 };
 if (!data) data = { movs: [], tasas: { USD: 1, COP: 4000, Bs: 40 } };
+// Bs ahora tiene varias tasas con nombre (BCV, Binance, y las que agregues)
+if (typeof data.tasas.Bs === 'number') data.tasas.Bs = { BCV: data.tasas.Bs };
+if (!data.tasas.Bs) data.tasas.Bs = { BCV: 40 };
+if (!('Binance' in data.tasas.Bs)) data.tasas.Bs.Binance = data.tasas.Bs.BCV;
+const nombresBs = () => Object.keys(data.tasas.Bs);
 data.cats = data.cats || {};
 data.iconos = data.iconos || {};
 ['egreso', 'ingreso'].forEach(t => {
@@ -275,9 +285,19 @@ function setTipo(t) {
   $('form').dataset.tipo = t;
   llenarCats();
 }
+function llenarBsSel() {
+  const actual = nombresBs().includes($('bsSel').value) ? $('bsSel').value : nombresBs()[0];
+  $('bsSel').innerHTML = nombresBs().map(n => `<option value="${esc(n)}">Tasa ${esc(n)}</option>`).join('');
+  $('bsSel').value = actual;
+}
+function tasaDe(m) {
+  return m === 'Bs' ? data.tasas.Bs[$('bsSel').value] : data.tasas[m];
+}
 function cargarTasa() {
   const m = $('moneda').value;
-  $('tasa').value = data.tasas[m];
+  $('bsSel').hidden = m !== 'Bs';
+  if (m === 'Bs') llenarBsSel();
+  $('tasa').value = tasaDe(m);
   $('tasa').disabled = m === 'USD';
 }
 function abrirHoja() {
@@ -344,7 +364,7 @@ function render() {
       <span class="ico ${cls}" aria-hidden="true">${icono(m.tipo, m.cat)}</span>
       <div class="mov-info">
         <b>${esc(m.desc)}</b>
-        <span class="meta"><span class="chip">${esc(m.cat)}</span><span>${bonito(m.fecha)}</span><span>tasa ${m.tasa}</span></span>
+        <span class="meta"><span class="chip">${esc(m.cat)}</span><span>${bonito(m.fecha)}</span><span>tasa ${m.tasa}${m.tasaNombre ? ' ' + esc(m.tasaNombre) : ''}</span></span>
       </div>
       <div class="mov-monto ${cls}">
         <b>${ingreso ? '+' : '-'}${fmt(m.monto)} ${m.moneda}</b>
@@ -361,33 +381,63 @@ function borrar(id) {
 }
 
 /* ---------- Tasas ---------- */
+const BS_FIJAS = ['BCV', 'Binance'];
+
 function refrescarCruce(editandoCruce) {
-  const cop = data.tasas.COP, bs = data.tasas.Bs;
+  const n = $('cruceSel').value;
+  const cop = data.tasas.COP, bs = data.tasas.Bs[n];
+  if (!cop || !bs) return;
   if (!editandoCruce) $('tCOPBs').value = Number((bs / cop).toFixed(6));
-  $('cruzada').textContent = `1 Bs = ${Number((cop / bs).toFixed(4)).toLocaleString('es-VE')} COP`;
+  $('cruzada').textContent = `1 Bs (${n}) = ${Number((cop / bs).toFixed(4)).toLocaleString('es-VE')} COP`;
 }
 function mostrarTasas() {
-  $('tCOP').value = data.tasas.COP;
-  $('tBs').value = data.tasas.Bs;
+  const campos = [`<div class="campo c-cop"><small>1 USD = COP</small><input data-t="COP" type="number" step="0.01" min="0" inputmode="decimal" value="${data.tasas.COP}"></div>`];
+  nombresBs().forEach(n => {
+    const quitar = BS_FIJAS.includes(n) ? '' : `<button type="button" class="quitar" data-q="${esc(n)}" aria-label="Quitar tasa ${esc(n)}">×</button>`;
+    campos.push(`<div class="campo c-bs"><small>1 USD = Bs (${esc(n)})</small><input data-t="Bs" data-n="${esc(n)}" type="number" step="0.01" min="0" inputmode="decimal" value="${data.tasas.Bs[n]}">${quitar}</div>`);
+  });
+  campos.push('<button type="button" class="mas" id="masTasa">+ Tasa</button>');
+  $('tasasGrid').innerHTML = campos.join('');
+  const sel = nombresBs().includes($('cruceSel').value) ? $('cruceSel').value : nombresBs()[0];
+  $('cruceSel').innerHTML = nombresBs().map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('cruceSel').value = sel;
   refrescarCruce(false);
 }
-function cambioTasa(m, v) {
+function cambioTasa(m, nombre, v) {
   if (!v || v <= 0) return;
-  data.tasas[m] = v;
+  if (m === 'Bs') data.tasas.Bs[nombre] = v; else data.tasas[m] = v;
   guardar();
   cargarTasa();
 }
-['COP', 'Bs'].forEach(m => {
-  $('t' + m).addEventListener('input', () => {
-    cambioTasa(m, parseFloat($('t' + m).value));
-    refrescarCruce(false);
-  });
+$('tasasGrid').addEventListener('input', e => {
+  const i = e.target.closest('input[data-t]');
+  if (!i) return;
+  cambioTasa(i.dataset.t, i.dataset.n, parseFloat(i.value));
+  refrescarCruce(false);
 });
+$('tasasGrid').addEventListener('click', e => {
+  if (e.target.closest('#masTasa')) {
+    const nombre = (prompt('Nombre de la nueva tasa en Bs (ej. Paralelo, Efectivo):') || '').trim().slice(0, 16);
+    if (!nombre) return;
+    if (nombresBs().some(n => n.toLowerCase() === nombre.toLowerCase())) return alert('Ya existe una tasa con ese nombre');
+    data.tasas.Bs[nombre] = data.tasas.Bs.BCV;
+    guardar(); mostrarTasas(); cargarTasa();
+    return;
+  }
+  const q = e.target.closest('[data-q]');
+  if (q) {
+    delete data.tasas.Bs[q.dataset.q];
+    guardar(); mostrarTasas(); cargarTasa();
+  }
+});
+$('cruceSel').addEventListener('change', () => refrescarCruce(false));
 $('tCOPBs').addEventListener('input', () => {
   const v = parseFloat($('tCOPBs').value);
+  const n = $('cruceSel').value;
   if (!v || v <= 0) return;
-  cambioTasa('Bs', v * data.tasas.COP);
-  $('tBs').value = Number(data.tasas.Bs.toFixed(4));
+  cambioTasa('Bs', n, v * data.tasas.COP);
+  const campo = [...document.querySelectorAll('#tasasGrid input[data-n]')].find(x => x.dataset.n === n);
+  if (campo) campo.value = Number(data.tasas.Bs[n].toFixed(4));
   refrescarCruce(true);
 });
 
@@ -396,6 +446,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click
 document.querySelectorAll('.tipo button').forEach(b => b.addEventListener('click', () => setTipo(b.dataset.t)));
 $('ref').addEventListener('change', render);
 $('moneda').addEventListener('change', cargarTasa);
+$('bsSel').addEventListener('change', cargarTasa);
 $('abrir').addEventListener('click', abrirHoja);
 $('cerrar').addEventListener('click', cerrarHoja);
 $('velo').addEventListener('click', cerrarHoja);
@@ -445,7 +496,8 @@ $('form').addEventListener('submit', e => {
   const moneda = $('moneda').value;
   const tasa = moneda === 'USD' ? 1 : parseFloat($('tasa').value);
   if (!tasa || tasa <= 0) return alert('Escribe una tasa válida');
-  data.tasas[moneda] = tasa;
+  const nombreBs = moneda === 'Bs' ? $('bsSel').value : null;
+  if (nombreBs) data.tasas.Bs[nombreBs] = tasa; else data.tasas[moneda] = tasa;
   mostrarTasas();
   data.movs.push({
     id: Date.now(),
@@ -454,7 +506,7 @@ $('form').addEventListener('submit', e => {
     cat: catActual,
     desc: $('desc').value,
     monto: parseFloat($('monto').value),
-    moneda, tasa
+    moneda, tasa, tasaNombre: nombreBs
   });
   guardar();
   $('desc').value = ''; $('monto').value = '';

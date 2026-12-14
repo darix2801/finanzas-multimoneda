@@ -219,7 +219,7 @@
     <select id="moneda" aria-label="Moneda"><option>USD</option><option>COP</option><option>Bs</option></select>
   </div>
   <select id="bsSel" aria-label="Tasa en bolívares" hidden></select>
-  <input id="tasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
+  <input id="tasa" type="number" step="any" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
   <button type="submit" class="guardar">Guardar movimiento</button>
 </form>
 
@@ -227,7 +227,7 @@
 const KEY = 'finanzas-multimoneda';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = n => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const hoy = () => iso(new Date());
 const bonito = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
@@ -350,7 +350,7 @@ function render() {
     return `<h3 class="sub">${titulo}</h3>` + items.map(([c, v]) => `
       <div class="cat">
         <div class="cat-top"><span><span class="cat-ico">${icono(tipo, c)}</span>${esc(c)}</span><b>${fmt(v)} USD</b></div>
-        <div class="cat-bar"><i class="${cls}" style="width:${(v / max * 100).toFixed(1)}%"></i></div>
+        <div class="cat-bar"><i class="${cls}" style="width:${max > 0 ? (v / max * 100).toFixed(1) : 0}%"></i></div>
       </div>`).join('');
   };
   $('detalle').innerHTML = bloque('Ingresos', porCat.ingreso, 'ing', 'ingreso') + bloque('Egresos', porCat.egreso, 'egr', 'egreso')
@@ -435,9 +435,10 @@ $('tCOPBs').addEventListener('input', () => {
   const v = parseFloat($('tCOPBs').value);
   const n = $('cruceSel').value;
   if (!v || v <= 0) return;
-  cambioTasa('Bs', n, v * data.tasas.COP);
+  const nuevaBs = Number((v * data.tasas.COP).toFixed(4));
+  cambioTasa('Bs', n, nuevaBs);
   const campo = [...document.querySelectorAll('#tasasGrid input[data-n]')].find(x => x.dataset.n === n);
-  if (campo) campo.value = Number(data.tasas.Bs[n].toFixed(4));
+  if (campo) campo.value = nuevaBs;
   refrescarCruce(true);
 });
 
@@ -494,6 +495,8 @@ $('agregarCat').addEventListener('click', () => {
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const moneda = $('moneda').value;
+  const monto = parseFloat($('monto').value);
+  if (!monto || monto <= 0) return alert('Escribe un monto válido');
   const tasa = moneda === 'USD' ? 1 : parseFloat($('tasa').value);
   if (!tasa || tasa <= 0) return alert('Escribe una tasa válida');
   const nombreBs = moneda === 'Bs' ? $('bsSel').value : null;
@@ -505,7 +508,7 @@ $('form').addEventListener('submit', e => {
     fecha: $('fecha').value,
     cat: catActual,
     desc: $('desc').value,
-    monto: parseFloat($('monto').value),
+    monto,
     moneda, tasa, tasaNombre: nombreBs
   });
   guardar();

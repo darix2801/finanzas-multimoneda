@@ -850,8 +850,8 @@ function mostrarTasas() {
   const opts = ['USD', 'COP', ...nombresBs().map(n => `Bs (${n})`)];
   const prevA = $('convMonA').value || 'USD';
   const prevB = $('convMonB').value || `Bs (${nombresBs()[0]})`;
-  $('convMonA').innerHTML = opts.map(o => `<option>${esc(o)}</option>`).join('');
-  $('convMonB').innerHTML = opts.map(o => `<option>${esc(o)}</option>`).join('');
+  $('convMonA').innerHTML = opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  $('convMonB').innerHTML = opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
   $('convMonA').value = opts.includes(prevA) ? prevA : 'USD';
   $('convMonB').value = opts.includes(prevB) ? prevB : `Bs (${nombresBs()[0]})`;
 

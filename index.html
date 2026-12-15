@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#070A0F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -14,35 +14,37 @@
 <title>Finanzas Multimoneda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0B0B0D;
-    --surface: #131317;
-    --surface-2: #1A1A20;
-    --surface-hover: #23232B;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(245, 158, 11, 0.45);
-    --txt: #FAFAFA;
-    --mut: #8E8E9B;
-    --acc: #F59E0B;
-    --acc-2: #FBBF24;
-    --acc-soft: rgba(245, 158, 11, 0.14);
+    --bg: #070A0F;
+    --surface: #0F141D;
+    --surface-2: #151C28;
+    --surface-hover: #1B2434;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(34, 211, 238, 0.35);
+    --txt: #F1F5F9;
+    --mut: #8A99B3;
+    --acc: #10B981;
+    --acc-2: #22D3EE;
+    --acc-soft: rgba(16, 185, 129, 0.14);
     --ing: #34D399;
-    --egr: #F87171;
-    --usd: #60A5FA;
-    --cop: #F59E0B;
-    --bs: #C084FC;
-    --radius: 16px;
+    --egr: #FB7185;
+    --usd: #38BDF8;
+    --cop: #FBBF24;
+    --bs: #A78BFA;
+    --radius: 22px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; min-height: 100vh; }
   body {
     background-color: var(--bg);
-    background-image: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 42%);
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.16), transparent 45%),
+      radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.12), transparent 42%);
     background-attachment: fixed;
     color: var(--txt);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 14.5px;
     -webkit-font-smoothing: antialiased;
   }
@@ -51,7 +53,7 @@
   button { cursor: pointer; }
   input, select { font-size: 14.5px; }
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-  .num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .num { font-family: 'Space Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   body.privado .blur-amt { filter: blur(9px); user-select: none; }
 
   /* ---------- Cards ---------- */
@@ -74,11 +76,18 @@
 
   /* ---------- Hero ---------- */
   .hero {
-    background: linear-gradient(180deg, #17171D 0%, #121216 100%);
+    background: linear-gradient(145deg, #111B29 0%, #0B121D 55%, #0D1E22 100%);
     border: 1px solid var(--border);
     border-radius: calc(var(--radius) + 4px);
     padding: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .48);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 170px; height: 170px;
+    background: radial-gradient(circle, rgba(34, 211, 238, .22), transparent 65%);
+    pointer-events: none;
   }
   .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -225,9 +234,9 @@
   .rate-box small { display: block; font-size: 11px; color: var(--mut); margin-bottom: 4px; padding-right: 18px; }
   .rate-box input, .rate-box select {
     width: 100%; border: 0; background: transparent; color: var(--txt);
-    font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 700; outline: none; min-width: 0;
+    font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 700; outline: none; min-width: 0;
   }
-  .rate-box select option { background: #131317; color: #fff; }
+  .rate-box select option { background: #0F141D; color: #fff; }
   .rate-del {
     position: absolute; top: 6px; right: 6px; width: 20px; height: 20px;
     border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--mut); font-size: 13px; line-height: 1;
@@ -252,10 +261,10 @@
   }
   .conv-in input {
     width: 100%; min-width: 0; border: 0; background: transparent; color: var(--txt);
-    font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; outline: none;
+    font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 700; outline: none;
   }
   .conv-in select { border: 0; background: transparent; color: var(--acc-2); font-weight: 700; font-size: 11.5px; outline: none; }
-  .conv-in select option { background: #131317; color: #fff; }
+  .conv-in select option { background: #0F141D; color: #fff; }
   .swap-btn {
     width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--txt); font-size: 13px;
@@ -309,8 +318,8 @@
   .dock {
     position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
     width: min(536px, calc(100% - 24px)); z-index: 30;
-    background: rgba(15, 15, 19, 0.9); backdrop-filter: blur(16px);
-    border: 1px solid var(--border); border-radius: 20px;
+    background: rgba(11, 16, 25, 0.9); backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 22px;
     padding: 7px 10px; display: flex; justify-content: space-around; align-items: center;
     box-shadow: 0 14px 36px rgba(0, 0, 0, .6);
   }
@@ -321,10 +330,10 @@
   }
   .dock-btn:hover { color: var(--txt); }
   .dock-add {
-    width: 48px; height: 48px; border-radius: 14px; border: 0;
+    width: 48px; height: 48px; border-radius: 16px; border: 0;
     background: linear-gradient(135deg, var(--acc), var(--acc-2));
-    color: #0B0B0D; font-size: 26px; font-weight: 700; line-height: 1;
-    box-shadow: 0 8px 22px rgba(245, 158, 11, .28); transition: transform .15s;
+    color: #070A0F; font-size: 26px; font-weight: 700; line-height: 1;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, .32); transition: transform .15s;
   }
   .dock-add:hover { transform: scale(1.06); }
 
@@ -336,8 +345,8 @@
   .velo.abierta { opacity: 1; pointer-events: auto; }
   .hoja {
     position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; z-index: 61;
-    background: #141419; border: 1px solid var(--border); border-bottom: 0;
-    border-radius: 24px 24px 0 0; padding: 18px 16px 24px; max-height: 92vh; overflow-y: auto;
+    background: #0F141D; border: 1px solid var(--border); border-bottom: 0;
+    border-radius: 26px 26px 0 0; padding: 18px 16px 24px; max-height: 92vh; overflow-y: auto;
     transform: translateY(105%); transition: transform .25s ease; display: grid; gap: 10px;
   }
   .hoja.abierta { transform: translateY(0); }
@@ -353,7 +362,7 @@
     border: 1px solid var(--border); background: var(--surface-2); color: var(--txt);
     font-size: 14px; outline: none; color-scheme: dark;
   }
-  .hoja select option { background: #141419; color: #fff; }
+  .hoja select option { background: #0F141D; color: #fff; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .cats { display: flex; flex-wrap: wrap; gap: 7px; }
   .cat-op {
@@ -550,7 +559,7 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const hoy = () => iso(new Date());
 const bonito = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
 const COLORES = { USD: 'var(--usd)', COP: 'var(--cop)', Bs: 'var(--bs)' };
-const DONUT_COLORS = ['#F59E0B','#34D399','#60A5FA','#C084FC','#F87171','#22D3EE','#FB923C','#A78BFA'];
+const DONUT_COLORS = ['#10B981','#22D3EE','#8B5CF6','#FBBF24','#FB7185','#38BDF8','#34D399','#A78BFA'];
 
 let data;
 try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) { data = null; }

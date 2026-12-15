@@ -174,6 +174,8 @@
     border-radius: 10px; padding: 9px 10px; font-size: 13px; outline: none; min-width: 0;
   }
   .quick-form select option { background: #131317; color: #fff; }
+  #qBsSel { grid-column: 1 / -1; }
+  #qBsSel[hidden] { display: none; }
   .quick-form button {
     border: 0; border-radius: 10px; padding: 9px 12px;
     background: var(--acc); color: #0B0B0D; font-weight: 700; font-size: 13px; white-space: nowrap;
@@ -439,6 +441,7 @@
       <input id="qMonto" type="number" step="0.01" min="0" placeholder="Monto" required inputmode="decimal">
       <select id="qMon" aria-label="Moneda"><option>USD</option><option>COP</option><option>Bs</option></select>
       <button type="submit">+ Añadir</button>
+      <select id="qBsSel" aria-label="Tasa en bolívares" hidden></select>
     </form>
   </section>
 
@@ -840,6 +843,10 @@ function mostrarTasas() {
   $('cruceSel').innerHTML = nombresBs().map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
   $('cruceSel').value = sel;
 
+  const qSel = nombresBs().includes($('qBsSel').value) ? $('qBsSel').value : nombresBs()[0];
+  $('qBsSel').innerHTML = nombresBs().map(n => `<option value="${esc(n)}">Tasa ${esc(n)}</option>`).join('');
+  $('qBsSel').value = qSel;
+
   const opts = ['USD', 'COP', ...nombresBs().map(n => `Bs (${n})`)];
   const prevA = $('convMonA').value || 'USD';
   const prevB = $('convMonB').value || `Bs (${nombresBs()[0]})`;
@@ -939,12 +946,13 @@ $('cerrar').addEventListener('click', cerrarHoja);
 $('velo').addEventListener('click', cerrarHoja);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
 
+$('qMon').addEventListener('change', () => { $('qBsSel').hidden = $('qMon').value !== 'Bs'; });
 $('quickForm').addEventListener('submit', e => {
   e.preventDefault();
   const mon = $('qMon').value;
   const monto = parseFloat($('qMonto').value);
   if (!monto || monto <= 0) return;
-  const bsNombre = mon === 'Bs' ? ($('cruceSel').value || nombresBs()[0]) : null;
+  const bsNombre = mon === 'Bs' ? ($('qBsSel').value || nombresBs()[0]) : null;
   const tasa = mon === 'USD' ? 1 : mon === 'COP' ? data.tasas.COP : data.tasas.Bs[bsNombre];
   data.movs.push({
     id: Date.now(),

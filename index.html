@@ -773,7 +773,7 @@ function render() {
   const filtrados = listaPeriodo.filter(m => {
     if (filtroTipo !== 'todos' && m.tipo !== filtroTipo) return false;
     if (filtroMoneda && m.moneda !== filtroMoneda) return false;
-    if (filtroCat && m.cat !== filtroCat) return false;
+    if (filtroCat && (m.cat !== filtroCat || m.tipo !== catChartTipo)) return false;
     if (q && !m.desc.toLowerCase().includes(q) && !m.cat.toLowerCase().includes(q)) return false;
     return true;
   });

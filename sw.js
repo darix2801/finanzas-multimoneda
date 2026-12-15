@@ -1,7 +1,8 @@
-const CACHE = 'finanzas-v1';
+const CACHE = 'finanzas-v3';
 const ARCHIVOS = [
   './',
   './index.html',
+  './bcv.json',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

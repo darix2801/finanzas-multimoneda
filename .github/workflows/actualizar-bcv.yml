@@ -1,0 +1,58 @@
+name: Actualizar tasas BCV oficiales
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-bcv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Consultar bcv.org.ve y generar bcv.json
+        run: |
+          python3 - <<'PY'
+          import urllib.request, ssl, re, json, datetime
+          ctx = ssl._create_unverified_context()
+          req = urllib.request.Request('https://www.bcv.org.ve/', headers={'User-Agent': 'Mozilla/5.0'})
+          txt = urllib.request.urlopen(req, timeout=25, context=ctx).read().decode('utf-8', errors='ignore')
+          def parse_bcv(cid):
+              idx = txt.find(f'id="{cid}"')
+              if idx == -1:
+                  raise RuntimeError(f'No se encontró id={cid} en bcv.org.ve')
+              m = re.search(r'<strong[^>]*>\s*([\d.,]+)\s*</strong>', txt[idx:idx+900])
+              if not m:
+                  raise RuntimeError(f'No se encontró valor para {cid}')
+              return round(float(m.group(1).replace('.', '').replace(',', '.')), 2)
+          usd = parse_bcv('dolar')
+          eur = parse_bcv('euro')
+          m_date = re.search(r'Fecha Valor:.*?<span[^>]*>(.*?)</span>', txt, re.S)
+          fv = re.sub(r'\s+', ' ', m_date.group(1)).strip() if m_date else ''
+          out = {
+              'usd': usd,
+              'eur': eur,
+              'fechaValor': fv,
+              'actualizado': datetime.datetime.utcnow().isoformat() + 'Z',
+              'fuente': 'https://www.bcv.org.ve/'
+          }
+          with open('bcv.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+          print('BCV actualizado:', out)
+          PY
+
+      - name: Guardar cambios en bcv.json si cambió la tasa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet bcv.json; then
+            git add bcv.json
+            git commit -m "chore: actualizar tasas BCV oficiales"
+            git push
+          else
+            echo "Sin cambios en las tasas BCV."
+          fi

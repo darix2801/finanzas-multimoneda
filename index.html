@@ -645,11 +645,16 @@
   }
   .dock-btn:hover { color: var(--txt); }
   .dock-add {
-    width: 48px; height: 48px; border-radius: 16px; border: 0;
-    background: linear-gradient(135deg, var(--acc), var(--acc-2));
-    color: #070A0F; font-size: 26px; font-weight: 700; line-height: 1;
-    box-shadow: 0 8px 22px rgba(16, 185, 129, .32);
+    width: 44px; height: 44px; border-radius: 999px;
+    border: 1.5px solid rgba(34, 211, 238, 0.55);
+    background: radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.28), rgba(11, 19, 30, 0.96) 72%);
+    color: #E2F8F5; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10), 0 8px 20px rgba(0, 0, 0, .55);
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
+  .dock-add:hover { border-color: var(--acc-2); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16), 0 10px 24px rgba(0, 0, 0, .6); }
+  .dock-add:active { transform: scale(.94); }
+  .dock-add svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; }
 
   /* ---------- Modal ---------- */
   .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .68); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
@@ -780,7 +785,10 @@
 
     <div class="wallets-head">
       <div class="wallets-title">Tus billeteras disponibles</div>
-      <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar divisa</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button type="button" class="btn-pill sec" id="btnSaldoIni">Saldo inicial</button>
+        <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar</button>
+      </div>
     </div>
     <div class="wallets" id="wallets"></div>
   </section>
@@ -950,7 +958,7 @@
 <nav class="dock">
   <button type="button" class="dock-btn on" data-tab-btn="inicio"><span><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M16 14h2"/></svg></span>Inicio</button>
   <button type="button" class="dock-btn" data-tab-btn="diezmo"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.7C1 8.8 3.2 5 6.8 5c2.1 0 3.7 1.1 5.2 2.8C13.5 6.1 15.1 5 17.2 5 20.8 5 23 8.8 21.2 12.3 19 16.6 12 21 12 21z"/></svg></span>Diezmo</button>
-  <button type="button" class="dock-add" id="abrir" aria-label="Nuevo movimiento">+</button>
+  <button type="button" class="dock-add" id="abrir" aria-label="Nuevo movimiento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="dock-btn" data-tab-btn="fondos"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>Fondos</button>
   <button type="button" class="dock-btn" data-tab-btn="tasas"><span><svg class="ico" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></span>Tasas</button>
 </nav>
@@ -1034,6 +1042,32 @@
   <p class="form-err" id="cFormErr" hidden></p>
   <button type="submit" class="guardar">Registrar cambio</button>
 </form>
+
+<form class="hoja" id="saldoIniForm">
+  <div class="hoja-top">
+    <h2>Saldo inicial (arrastrado)</h2>
+    <button type="button" class="cerrar" id="cerrarSaldoIni">×</button>
+  </div>
+  <p class="rule-note">Dinero que ya tenías de meses anteriores. Se suma directo a tus billeteras y fondos reales sin contarlo como sueldo nuevo ni cobrarle diezmo.</p>
+  <div style="font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">Billeteras</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <input id="siBilUSD" type="number" step="0.01" min="0" placeholder="USD" inputmode="decimal">
+    <input id="siBilCOP" type="number" step="0.01" min="0" placeholder="COP" inputmode="decimal">
+    <input id="siBilBs" type="number" step="0.01" min="0" placeholder="Bs" inputmode="decimal">
+  </div>
+  <div style="font-size:11.5px;font-weight:700;color:var(--ing);text-transform:uppercase;letter-spacing:.05em">Fondo de Ahorros (solo USD / COP)</div>
+  <div class="fila">
+    <input id="siAhoUSD" type="number" step="0.01" min="0" placeholder="Ahorro USD" inputmode="decimal">
+    <input id="siAhoCOP" type="number" step="0.01" min="0" placeholder="Ahorro COP" inputmode="decimal">
+  </div>
+  <div style="font-size:11.5px;font-weight:700;color:var(--acc-2);text-transform:uppercase;letter-spacing:.05em">Fondo de Inversión (iPhones)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <input id="siInvUSD" type="number" step="0.01" min="0" placeholder="Inv. USD" inputmode="decimal">
+    <input id="siInvCOP" type="number" step="0.01" min="0" placeholder="Inv. COP" inputmode="decimal">
+    <input id="siInvBs" type="number" step="0.01" min="0" placeholder="Inv. Bs" inputmode="decimal">
+  </div>
+  <button type="submit" class="guardar">Guardar saldo inicial</button>
+</form>
 <div class="toast-err" id="toastErr" hidden></div>
 
 <script>
@@ -1109,6 +1143,7 @@ if (!data) {
     fondosMovs: [],
     deudas: [],
     cambios: [],
+    saldosIniciales: { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } },
     porcentajes: { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 },
     movs: []
   };
@@ -1116,6 +1151,7 @@ if (!data) {
 if (!Array.isArray(data.fondosMovs)) data.fondosMovs = [];
 if (!Array.isArray(data.deudas)) data.deudas = [];
 if (!Array.isArray(data.cambios)) data.cambios = [];
+if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
 if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
 const nombresBs = () => Object.keys(data.tasas.Bs);
@@ -1186,10 +1222,24 @@ function distribuirSueldo(movs, pctAhorro) {
 function saldosDisponibles() {
   const pctAhorro = (data.porcentajes.ahorro || 0) / 100;
   const dist = distribuirSueldo(data.movs, pctAhorro);
-  const billetera = { USD: dist.disp.USD, COP: dist.disp.COP, Bs: dist.disp.Bs };
-  const ahorrosMon = { USD: dist.ahorroMon.USD, COP: dist.ahorroMon.COP };
-  const inversionMon = { USD: 0, COP: 0, Bs: 0 };
-  let ahorro = dist.ahorroUSD, inv = 0;
+  const si = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  const tasaBsRef = data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1;
+  const billetera = {
+    USD: dist.disp.USD + (si.billetera.USD || 0),
+    COP: dist.disp.COP + (si.billetera.COP || 0),
+    Bs: dist.disp.Bs + (si.billetera.Bs || 0)
+  };
+  const ahorrosMon = {
+    USD: dist.ahorroMon.USD + (si.ahorros.USD || 0),
+    COP: dist.ahorroMon.COP + (si.ahorros.COP || 0)
+  };
+  const inversionMon = {
+    USD: si.inversion.USD || 0,
+    COP: si.inversion.COP || 0,
+    Bs: si.inversion.Bs || 0
+  };
+  let ahorro = dist.ahorroUSD + (si.ahorros.USD || 0) + ((si.ahorros.COP || 0) / data.tasas.COP);
+  let inv = (si.inversion.USD || 0) + ((si.inversion.COP || 0) / data.tasas.COP) + ((si.inversion.Bs || 0) / tasaBsRef);
   data.movs.forEach(m => {
     const usd = m.monto / m.tasa;
     if (m.tipo === 'ingreso') {
@@ -1692,11 +1742,14 @@ function render() {
     }).join('')}</div>`;
   }
 
-  // 4. Fondos acumulados totales (histórico completo, fuera del Balance)
+  // 4. Fondos acumulados totales (histórico completo + saldo inicial, fuera del Balance)
   const distAll = distribuirSueldo(data.movs, pctAhorro);
+  const siF = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  const siAhoUSD = (siF.ahorros.USD || 0) + ((siF.ahorros.COP || 0) / data.tasas.COP);
+  const siInvUSD = (siF.inversion.USD || 0) + ((siF.inversion.COP || 0) / data.tasas.COP) + ((siF.inversion.Bs || 0) / tasaBsRef);
   let ahorroSueldo = distAll.ahorroUSD, ahorroPropinas = 0, ahorroDiezmo = 0, invIng = 0, invEgr = 0, invDiezmo = 0;
-  const ahorroMon = { USD: distAll.ahorroMon.USD, COP: distAll.ahorroMon.COP };
-  const invMon = { USD: 0, COP: 0, Bs: 0 };
+  const ahorroMon = { USD: distAll.ahorroMon.USD + (siF.ahorros.USD || 0), COP: distAll.ahorroMon.COP + (siF.ahorros.COP || 0) };
+  const invMon = { USD: siF.inversion.USD || 0, COP: siF.inversion.COP || 0, Bs: siF.inversion.Bs || 0 };
   data.movs.forEach(m => {
     const usd = m.monto / m.tasa;
     if (m.tipo === 'ingreso') {
@@ -1739,8 +1792,8 @@ function render() {
     .filter(n => !n.resuelta && n.autoRepone && n.autoRepone.destino === 'inversion')
     .reduce((s, n) => s + (n.autoRepone.monto / n.autoRepone.tasa), 0);
 
-  const totalAhorro = Math.max(0, ahorroSueldo + ahorroPropinas - ahorroDiezmo + ahorroManual);
-  const totalInv = Math.max(0, invIng - invEgr - invDiezmo + invManual);
+  const totalAhorro = Math.max(0, siAhoUSD + ahorroSueldo + ahorroPropinas - ahorroDiezmo + ahorroManual);
+  const totalInv = Math.max(0, siInvUSD + invIng - invEgr - invDiezmo + invManual);
   $('fondosTotal').textContent = `${fmt((totalAhorro + totalInv) * factor)} ${displayCur}`;
 
   $('fondosGrid').innerHTML = `
@@ -1757,6 +1810,7 @@ function render() {
         <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(ahorroMon.COP)} COP</b></div>
       </div>
       <div class="fondo-sources">
+        ${siAhoUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siAhoUSD * factor)} ${displayCur}</span>` : ''}
         <span class="f-chip-src blur-amt">${P.ahorro}% Sueldo: ${fmt(ahorroSueldo * factor)} ${displayCur}</span>
         <span class="f-chip-src blur-amt">Propinas: ${fmt(ahorroPropinas * factor)} ${displayCur}</span>
         ${ahorroDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo Propinas: -${fmt(ahorroDiezmo * factor)} ${displayCur}</span>` : ''}
@@ -1782,6 +1836,7 @@ function render() {
         <div class="f-cur-box"><small><i class="w-dot" style="background:var(--bs)"></i>Bs</small><b>${fmt(invMon.Bs)} Bs</b></div>
       </div>
       <div class="fondo-sources">
+        ${siInvUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siInvUSD * factor)} ${displayCur}</span>` : ''}
         <span class="f-chip-src blur-amt">Ventas iPhones: ${fmt(invIng * factor)} ${displayCur}</span>
         <span class="f-chip-src blur-amt">Invertido: -${fmt(invEgr * factor)} ${displayCur}</span>
         ${invDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo iPhones: -${fmt(invDiezmo * factor)} ${displayCur}</span>` : ''}
@@ -1933,6 +1988,7 @@ function cerrarHoja() {
   $('form').classList.remove('abierta');
   $('fondoForm').classList.remove('abierta');
   $('cambioForm').classList.remove('abierta');
+  $('saldoIniForm').classList.remove('abierta');
   $('velo').classList.remove('abierta');
 }
 
@@ -2413,9 +2469,11 @@ $('importFile').addEventListener('change', e => {
       if (!data.notas) data.notas = [];
       if (!data.fondosMovs) data.fondosMovs = [];
       if (!data.deudas) data.deudas = [];
+      if (!Array.isArray(data.cambios)) data.cambios = [];
+      if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
       if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
       guardar();
-      mostrarTasas(); renderNotas(); render();
+      actualizarPinUI(); mostrarTasas(); renderNotas(); render();
       $('bkMsg').textContent = 'Respaldo restaurado correctamente.';
       $('bkMsg').hidden = false;
     } catch (err) {
@@ -2480,7 +2538,11 @@ $('form').addEventListener('submit', e => {
 });
 
 function actualizarCambioCalc() {
-  const ori = $('cOrigen').value, dest = $('cDestino').value;
+  let ori = $('cOrigen').value, dest = $('cDestino').value;
+  if (ori === dest) {
+    dest = ori === 'USD' ? 'Bs' : 'USD';
+    $('cDestino').value = dest;
+  }
   const usaBs = ori === 'Bs' || dest === 'Bs';
   $('cBsSel').hidden = !usaBs;
   if (usaBs) {
@@ -2494,6 +2556,33 @@ function actualizarCambioCalc() {
     $('cMontoDest').value = Number(((v / tasaOf(ori)) * tasaOf(dest)).toFixed(2));
   }
 }
+$('btnSaldoIni').addEventListener('click', () => {
+  const si = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  $('siBilUSD').value = si.billetera.USD || '';
+  $('siBilCOP').value = si.billetera.COP || '';
+  $('siBilBs').value = si.billetera.Bs || '';
+  $('siAhoUSD').value = si.ahorros.USD || '';
+  $('siAhoCOP').value = si.ahorros.COP || '';
+  $('siInvUSD').value = si.inversion.USD || '';
+  $('siInvCOP').value = si.inversion.COP || '';
+  $('siInvBs').value = si.inversion.Bs || '';
+  $('saldoIniForm').classList.add('abierta');
+  $('velo').classList.add('abierta');
+});
+$('cerrarSaldoIni').addEventListener('click', cerrarHoja);
+$('saldoIniForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+  data.saldosIniciales = {
+    billetera: { USD: num('siBilUSD'), COP: num('siBilCOP'), Bs: num('siBilBs') },
+    ahorros: { USD: num('siAhoUSD'), COP: num('siAhoCOP') },
+    inversion: { USD: num('siInvUSD'), COP: num('siInvCOP'), Bs: num('siInvBs') }
+  };
+  guardar();
+  cerrarHoja();
+  render();
+});
+
 $('btnCambioDivisa').addEventListener('click', () => {
   $('cFormErr').hidden = true;
   $('cOrigen').value = 'USD';

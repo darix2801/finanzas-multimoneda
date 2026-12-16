@@ -3,6 +3,7 @@ const ARCHIVOS = [
   './',
   './index.html',
   './bcv.json',
+  './favicon.svg',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

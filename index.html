@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070A0F">
 <title>Finanzas</title>
 <meta name="apple-mobile-web-app-title" content="Finanzas">
@@ -40,7 +40,7 @@
     --radius: 22px;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; min-height: 100vh; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; touch-action: manipulation; overflow-x: hidden; }
   body {
     background-color: var(--bg);
     background-image:
@@ -53,9 +53,9 @@
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 560px; margin: 0 auto; padding: 14px 12px 116px; }
-  button, input, select { font-family: inherit; }
+  button, input, select, textarea { font-family: inherit; }
   button { cursor: pointer; }
-  input, select { font-size: 14.5px; }
+  input, select, textarea { font-size: 16px; max-width: 100%; min-width: 0; }
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   .ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2.5px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .ico.lg { width: 20px; height: 20px; }
@@ -731,6 +731,17 @@
     .hoja input, .hoja select, .hoja textarea { padding: 8px 10px; font-size: 16px; }
     .cat-op { padding: 5px 9px; font-size: 12px; }
     .guardar { padding: 10px; font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    input, select, textarea { font-size: 16px !important; }
+    .deuda-form { padding: 10px; gap: 8px; }
+    .deuda-form input, .deuda-form select,
+    .nota-form input, .nota-form select { padding: 9px 10px; min-height: 40px; }
+    .deuda-form-row { grid-template-columns: minmax(0, 1fr) minmax(96px, 118px); }
+    .search-in { padding: 10px 12px; }
+    .date-in { padding: 7px 10px; min-height: 38px; }
+    .pct-field input { width: 56px; }
+    .conv-in select { font-size: 16px !important; }
   }
 </style>
 </head>

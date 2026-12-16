@@ -1403,8 +1403,8 @@ function convertirDesdeUSD(usd, cur) {
 
 /* ---------- Tasas automáticas del día ---------- */
 async function actualizarTasasAuto() {
-  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas desde bcv.org.ve...';
-  let ok = 0, bcvDirecto = false, bcvFecha = '';
+  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas (BCV, Binance y Cúcuta)...';
+  let ok = 0, bcvDirecto = false, copCucutaOk = false, bcvFecha = '';
   try {
     const [rBcv, rDol, rEur, rBin, rCop] = await Promise.allSettled([
       fetch(`./bcv.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
@@ -1418,6 +1418,12 @@ async function actualizarTasasAuto() {
       if (rBcv.value.eur > 0) { data.tasas.Bs['BCV Euro'] = Number(Number(rBcv.value.eur).toFixed(2)); ok++; }
       bcvDirecto = true;
       bcvFecha = rBcv.value.fechaValor || '';
+    }
+    if (rBcv.status === 'fulfilled' && rBcv.value && rBcv.value.copCucuta && rBcv.value.copCucuta.promedio > 0) {
+      data.tasas.COP = Math.round(Number(rBcv.value.copCucuta.promedio));
+      data.copCucuta = rBcv.value.copCucuta;
+      copCucutaOk = true;
+      ok++;
     }
     if (rDol.status === 'fulfilled' && Array.isArray(rDol.value)) {
       const bcv = rDol.value.find(x => x.fuente === 'oficial');
@@ -1433,8 +1439,8 @@ async function actualizarTasasAuto() {
       const eur = rEur.value.find(x => x.fuente === 'oficial');
       if (eur && eur.promedio) { data.tasas.Bs['BCV Euro'] = Number(eur.promedio.toFixed(2)); ok++; }
     }
-    if (rCop.status === 'fulfilled' && rCop.value && rCop.value.rates && rCop.value.rates.COP) {
-      data.tasas.COP = Number(rCop.value.rates.COP.toFixed(2)); ok++;
+    if (!copCucutaOk && rCop.status === 'fulfilled' && rCop.value && rCop.value.rates && rCop.value.rates.COP) {
+      data.tasas.COP = Math.round(Number(rCop.value.rates.COP)); ok++;
     }
   } catch (e) {}
   const ahora = new Date();
@@ -1444,15 +1450,20 @@ async function actualizarTasasAuto() {
     guardar();
     mostrarTasas();
     render();
-    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bcvDirecto ? `bcv.org.ve${bcvFecha ? ` (${bcvFecha})` : ''}` : 'BCV'} / Binance / COP`;
+    const copTag = copCucutaOk ? 'Cúcuta (Cambios Salvador)' : 'COP';
+    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bcvDirecto ? `bcv.org.ve${bcvFecha ? ` (${bcvFecha})` : ''}` : 'BCV'} / Binance / ${copTag}`;
   } else {
     $('tasasEstado').textContent = 'Usando últimas tasas guardadas (editable manualmente)';
   }
 }
 
 function mostrarTasas() {
+  const cc = data.copCucuta;
+  const copLabel = cc && cc.compra && cc.venta
+    ? `1 USD = COP · Cúcuta (C ${Number(cc.compra).toLocaleString('es-VE')} · V ${Number(cc.venta).toLocaleString('es-VE')})`
+    : '1 USD = Pesos (COP)';
   const campos = [
-    `<div class="rate-box cop"><small>1 USD = Pesos (COP)</small><input data-t="COP" type="number" step="0.01" value="${data.tasas.COP}"></div>`,
+    `<div class="rate-box cop"><small>${copLabel}</small><input data-t="COP" type="number" step="1" value="${data.tasas.COP}"></div>`,
     ...nombresBs().map(n => {
       const cls = n.includes('Euro') ? 'eur' : 'bs';
       const lbl = n.includes('Euro') ? `1 EUR = Bs (${esc(n)})` : `1 USD = Bs (${esc(n)})`;

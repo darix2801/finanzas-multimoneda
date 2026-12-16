@@ -14,11 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Consultar bcv.org.ve y generar bcv.json
+      - name: Consultar bcv.org.ve y cambiosalvador.com (Cúcuta) para generar bcv.json
         run: |
           python3 - <<'PY'
-          import urllib.request, ssl, re, json, datetime
+          import urllib.request, ssl, re, json, datetime, os
           ctx = ssl._create_unverified_context()
+          prev = {}
+          if os.path.exists('bcv.json'):
+              try:
+                  prev = json.load(open('bcv.json', encoding='utf-8'))
+              except Exception:
+                  prev = {}
+
           req = urllib.request.Request('https://www.bcv.org.ve/', headers={'User-Agent': 'Mozilla/5.0'})
           txt = urllib.request.urlopen(req, timeout=25, context=ctx).read().decode('utf-8', errors='ignore')
           def parse_bcv(cid):
@@ -33,16 +40,39 @@ jobs:
           eur = parse_bcv('euro')
           m_date = re.search(r'Fecha Valor:.*?<span[^>]*>(.*?)</span>', txt, re.S)
           fv = re.sub(r'\s+', ' ', m_date.group(1)).strip() if m_date else ''
+
+          cop_cucuta = prev.get('copCucuta')
+          try:
+              req_c = urllib.request.Request('https://cambiosalvador.com/', headers={'User-Agent': 'Mozilla/5.0'})
+              txt_c = urllib.request.urlopen(req_c, timeout=25, context=ctx).read().decode('utf-8', errors='ignore')
+              m_json = re.search(r'var\s+CST_DATA\s*=\s*(\{.*?\});', txt_c, re.S)
+              if m_json:
+                  cst = json.loads(m_json.group(1))
+                  usd_row = next((r for r in cst.get('rates', []) if r.get('code') == 'USD'), None)
+                  if usd_row and usd_row.get('buy') and usd_row.get('sell'):
+                      compra = round(float(usd_row['buy']))
+                      venta = round(float(usd_row['sell']))
+                      cop_cucuta = {
+                          'compra': compra,
+                          'venta': venta,
+                          'promedio': round((compra + venta) / 2),
+                          'fuente': 'Cambios Salvador Torres (Cúcuta)',
+                          'url': 'https://cambiosalvador.com/'
+                      }
+          except Exception as ex:
+              print('Aviso: no se pudo actualizar Cúcuta, usando valor previo:', ex)
+
           out = {
               'usd': usd,
               'eur': eur,
               'fechaValor': fv,
+              'copCucuta': cop_cucuta,
               'actualizado': datetime.datetime.utcnow().isoformat() + 'Z',
               'fuente': 'https://www.bcv.org.ve/'
           }
           with open('bcv.json', 'w', encoding='utf-8') as f:
               json.dump(out, f, ensure_ascii=False, indent=2)
-          print('BCV actualizado:', out)
+          print('Tasas actualizadas:', out)
           PY
 
       - name: Guardar cambios en bcv.json si cambió la tasa

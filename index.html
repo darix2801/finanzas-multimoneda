@@ -1025,7 +1025,7 @@
     <select id="moneda"><option value="USD">Dólares (USD)</option><option value="COP">Pesos (COP)</option><option value="Bs">Bolívares (Bs)</option></select>
   </div>
   <select id="bsSel" hidden></select>
-  <input id="tasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
+  <input id="tasa" type="number" step="any" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
   <p class="form-err" id="formErr" hidden></p>
   <button type="submit" class="guardar">Guardar movimiento</button>
 </form>
@@ -1050,7 +1050,7 @@
     <select id="fMoneda"><option value="USD">Dólares (USD)</option><option value="COP">Pesos (COP)</option><option value="Bs">Bolívares (Bs)</option></select>
   </div>
   <select id="fBsSel" hidden></select>
-  <input id="fTasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
+  <input id="fTasa" type="number" step="any" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
   <textarea id="fObs" placeholder="Observación: ¿en qué lo gastaste o de dónde viene?"></textarea>
   <label class="chk-row" id="fChkWrap">
     <input type="checkbox" id="fCrearNota" checked>
@@ -1111,7 +1111,7 @@
 const KEY = 'finanzas-multimoneda-v2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = n => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const hoy = () => iso(new Date());
 const bonito = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
@@ -2533,7 +2533,16 @@ $('form').addEventListener('submit', e => {
   const moneda = $('moneda').value;
   const monto = parseFloat($('monto').value);
   const tasa = moneda === 'USD' ? 1 : parseFloat($('tasa').value);
-  if (!monto || monto <= 0 || !tasa || tasa <= 0) return;
+  if (!monto || monto <= 0) {
+    $('formErr').textContent = 'Escribe un monto válido.';
+    $('formErr').hidden = false;
+    return;
+  }
+  if (!tasa || tasa <= 0) {
+    $('formErr').textContent = 'Escribe una tasa válida.';
+    $('formErr').hidden = false;
+    return;
+  }
   const nombreBs = moneda === 'Bs' ? $('bsSel').value : null;
   const origen = (tipoActual === 'egreso' && catActual === 'Diezmo') ? $('origenDiezmo').value : null;
 

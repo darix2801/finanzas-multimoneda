@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070A0F">
-<title>Finanzas Multimoneda — Vista Previa Personalizada</title>
+<title>Finanzas Multimoneda</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -98,7 +104,7 @@
   /* ---------- Splash y banner de versículo (Obsidiana editorial) ---------- */
   .verse-splash {
     position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
-    padding: 34px 28px; background:
+    padding: 30px 26px; overflow-y: auto; background:
       radial-gradient(520px 420px at 50% 35%, rgba(16, 185, 129, 0.16), transparent 68%),
       radial-gradient(460px 320px at 50% 78%, rgba(34, 211, 238, 0.11), transparent 70%),
       var(--bg);
@@ -169,6 +175,26 @@
   .verse-banner-foot {
     display: flex; align-items: center; justify-content: space-between; margin-top: 7px;
     font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--acc-2);
+  }
+  .dara-note {
+    max-width: 340px; margin: 8px auto 4px; padding: 0 6px;
+    text-align: center; cursor: pointer;
+  }
+  .dara-note p {
+    margin: 0; font-size: 11.5px; line-height: 1.5;
+    color: rgba(182, 204, 216, 0.54); font-style: italic;
+  }
+  .dara-sig {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 4px; font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic; font-weight: 500; font-size: 13.5px;
+    color: rgba(167, 243, 208, 0.72); letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .dara-heart {
+    width: 10.5px; height: 10.5px; stroke: rgba(52, 211, 153, 0.82);
+    fill: rgba(52, 211, 153, 0.18); stroke-width: 2;
+    vertical-align: -1px;
   }
 
   /* ---------- Cards ---------- */
@@ -645,11 +671,16 @@
   }
   .dock-btn:hover { color: var(--txt); }
   .dock-add {
-    width: 48px; height: 48px; border-radius: 16px; border: 0;
-    background: linear-gradient(135deg, var(--acc), var(--acc-2));
-    color: #070A0F; font-size: 26px; font-weight: 700; line-height: 1;
-    box-shadow: 0 8px 22px rgba(16, 185, 129, .32);
+    width: 44px; height: 44px; border-radius: 999px;
+    border: 1.5px solid rgba(34, 211, 238, 0.55);
+    background: radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.28), rgba(11, 19, 30, 0.96) 72%);
+    color: #E2F8F5; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10), 0 8px 20px rgba(0, 0, 0, .55);
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
+  .dock-add:hover { border-color: var(--acc-2); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16), 0 10px 24px rgba(0, 0, 0, .6); }
+  .dock-add:active { transform: scale(.94); }
+  .dock-add svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; }
 
   /* ---------- Modal ---------- */
   .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .68); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
@@ -694,6 +725,9 @@
     <p class="verse-splash-txt">“Y este mismo Dios quien me cuida suplirá todo lo que necesiten, de las gloriosas riquezas que nos ha dado por medio de Cristo Jesús.”</p>
     <span class="verse-splash-ref">Filipenses 4:19</span>
     <p class="verse-greet">Hola, Jeremy</p>
+    <div class="dara-note" id="daraNote">
+      <p id="daraNoteText"></p>
+    </div>
     <form class="pin-wrap" id="pinForm" autocomplete="off">
       <label class="pin-lbl" id="pinLbl" for="pinIn">Crea tu PIN de 4 dígitos</label>
       <input class="pin-in num" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
@@ -780,7 +814,10 @@
 
     <div class="wallets-head">
       <div class="wallets-title">Tus billeteras disponibles</div>
-      <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar divisa</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button type="button" class="btn-pill sec" id="btnSaldoIni">Saldo inicial</button>
+        <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar</button>
+      </div>
     </div>
     <div class="wallets" id="wallets"></div>
   </section>
@@ -950,7 +987,7 @@
 <nav class="dock">
   <button type="button" class="dock-btn on" data-tab-btn="inicio"><span><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M16 14h2"/></svg></span>Inicio</button>
   <button type="button" class="dock-btn" data-tab-btn="diezmo"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.7C1 8.8 3.2 5 6.8 5c2.1 0 3.7 1.1 5.2 2.8C13.5 6.1 15.1 5 17.2 5 20.8 5 23 8.8 21.2 12.3 19 16.6 12 21 12 21z"/></svg></span>Diezmo</button>
-  <button type="button" class="dock-add" id="abrir" aria-label="Nuevo movimiento">+</button>
+  <button type="button" class="dock-add" id="abrir" aria-label="Nuevo movimiento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="dock-btn" data-tab-btn="fondos"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>Fondos</button>
   <button type="button" class="dock-btn" data-tab-btn="tasas"><span><svg class="ico" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></span>Tasas</button>
 </nav>
@@ -1034,6 +1071,32 @@
   <p class="form-err" id="cFormErr" hidden></p>
   <button type="submit" class="guardar">Registrar cambio</button>
 </form>
+
+<form class="hoja" id="saldoIniForm">
+  <div class="hoja-top">
+    <h2>Saldo inicial (arrastrado)</h2>
+    <button type="button" class="cerrar" id="cerrarSaldoIni">×</button>
+  </div>
+  <p class="rule-note">Dinero que ya tenías de meses anteriores. Se suma directo a tus billeteras y fondos reales sin contarlo como sueldo nuevo ni cobrarle diezmo.</p>
+  <div style="font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">Billeteras</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <input id="siBilUSD" type="number" step="0.01" min="0" placeholder="USD" inputmode="decimal">
+    <input id="siBilCOP" type="number" step="0.01" min="0" placeholder="COP" inputmode="decimal">
+    <input id="siBilBs" type="number" step="0.01" min="0" placeholder="Bs" inputmode="decimal">
+  </div>
+  <div style="font-size:11.5px;font-weight:700;color:var(--ing);text-transform:uppercase;letter-spacing:.05em">Fondo de Ahorros (solo USD / COP)</div>
+  <div class="fila">
+    <input id="siAhoUSD" type="number" step="0.01" min="0" placeholder="Ahorro USD" inputmode="decimal">
+    <input id="siAhoCOP" type="number" step="0.01" min="0" placeholder="Ahorro COP" inputmode="decimal">
+  </div>
+  <div style="font-size:11.5px;font-weight:700;color:var(--acc-2);text-transform:uppercase;letter-spacing:.05em">Fondo de Inversión (iPhones)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+    <input id="siInvUSD" type="number" step="0.01" min="0" placeholder="Inv. USD" inputmode="decimal">
+    <input id="siInvCOP" type="number" step="0.01" min="0" placeholder="Inv. COP" inputmode="decimal">
+    <input id="siInvBs" type="number" step="0.01" min="0" placeholder="Inv. Bs" inputmode="decimal">
+  </div>
+  <button type="submit" class="guardar">Guardar saldo inicial</button>
+</form>
 <div class="toast-err" id="toastErr" hidden></div>
 
 <script>
@@ -1109,6 +1172,7 @@ if (!data) {
     fondosMovs: [],
     deudas: [],
     cambios: [],
+    saldosIniciales: { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } },
     porcentajes: { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 },
     movs: []
   };
@@ -1116,6 +1180,7 @@ if (!data) {
 if (!Array.isArray(data.fondosMovs)) data.fondosMovs = [];
 if (!Array.isArray(data.deudas)) data.deudas = [];
 if (!Array.isArray(data.cambios)) data.cambios = [];
+if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
 if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
 const nombresBs = () => Object.keys(data.tasas.Bs);
@@ -1186,10 +1251,24 @@ function distribuirSueldo(movs, pctAhorro) {
 function saldosDisponibles() {
   const pctAhorro = (data.porcentajes.ahorro || 0) / 100;
   const dist = distribuirSueldo(data.movs, pctAhorro);
-  const billetera = { USD: dist.disp.USD, COP: dist.disp.COP, Bs: dist.disp.Bs };
-  const ahorrosMon = { USD: dist.ahorroMon.USD, COP: dist.ahorroMon.COP };
-  const inversionMon = { USD: 0, COP: 0, Bs: 0 };
-  let ahorro = dist.ahorroUSD, inv = 0;
+  const si = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  const tasaBsRef = data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1;
+  const billetera = {
+    USD: dist.disp.USD + (si.billetera.USD || 0),
+    COP: dist.disp.COP + (si.billetera.COP || 0),
+    Bs: dist.disp.Bs + (si.billetera.Bs || 0)
+  };
+  const ahorrosMon = {
+    USD: dist.ahorroMon.USD + (si.ahorros.USD || 0),
+    COP: dist.ahorroMon.COP + (si.ahorros.COP || 0)
+  };
+  const inversionMon = {
+    USD: si.inversion.USD || 0,
+    COP: si.inversion.COP || 0,
+    Bs: si.inversion.Bs || 0
+  };
+  let ahorro = dist.ahorroUSD + (si.ahorros.USD || 0) + ((si.ahorros.COP || 0) / data.tasas.COP);
+  let inv = (si.inversion.USD || 0) + ((si.inversion.COP || 0) / data.tasas.COP) + ((si.inversion.Bs || 0) / tasaBsRef);
   data.movs.forEach(m => {
     const usd = m.monto / m.tasa;
     if (m.tipo === 'ingreso') {
@@ -1692,11 +1771,14 @@ function render() {
     }).join('')}</div>`;
   }
 
-  // 4. Fondos acumulados totales (histórico completo, fuera del Balance)
+  // 4. Fondos acumulados totales (histórico completo + saldo inicial, fuera del Balance)
   const distAll = distribuirSueldo(data.movs, pctAhorro);
+  const siF = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  const siAhoUSD = (siF.ahorros.USD || 0) + ((siF.ahorros.COP || 0) / data.tasas.COP);
+  const siInvUSD = (siF.inversion.USD || 0) + ((siF.inversion.COP || 0) / data.tasas.COP) + ((siF.inversion.Bs || 0) / tasaBsRef);
   let ahorroSueldo = distAll.ahorroUSD, ahorroPropinas = 0, ahorroDiezmo = 0, invIng = 0, invEgr = 0, invDiezmo = 0;
-  const ahorroMon = { USD: distAll.ahorroMon.USD, COP: distAll.ahorroMon.COP };
-  const invMon = { USD: 0, COP: 0, Bs: 0 };
+  const ahorroMon = { USD: distAll.ahorroMon.USD + (siF.ahorros.USD || 0), COP: distAll.ahorroMon.COP + (siF.ahorros.COP || 0) };
+  const invMon = { USD: siF.inversion.USD || 0, COP: siF.inversion.COP || 0, Bs: siF.inversion.Bs || 0 };
   data.movs.forEach(m => {
     const usd = m.monto / m.tasa;
     if (m.tipo === 'ingreso') {
@@ -1739,8 +1821,8 @@ function render() {
     .filter(n => !n.resuelta && n.autoRepone && n.autoRepone.destino === 'inversion')
     .reduce((s, n) => s + (n.autoRepone.monto / n.autoRepone.tasa), 0);
 
-  const totalAhorro = Math.max(0, ahorroSueldo + ahorroPropinas - ahorroDiezmo + ahorroManual);
-  const totalInv = Math.max(0, invIng - invEgr - invDiezmo + invManual);
+  const totalAhorro = Math.max(0, siAhoUSD + ahorroSueldo + ahorroPropinas - ahorroDiezmo + ahorroManual);
+  const totalInv = Math.max(0, siInvUSD + invIng - invEgr - invDiezmo + invManual);
   $('fondosTotal').textContent = `${fmt((totalAhorro + totalInv) * factor)} ${displayCur}`;
 
   $('fondosGrid').innerHTML = `
@@ -1757,6 +1839,7 @@ function render() {
         <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(ahorroMon.COP)} COP</b></div>
       </div>
       <div class="fondo-sources">
+        ${siAhoUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siAhoUSD * factor)} ${displayCur}</span>` : ''}
         <span class="f-chip-src blur-amt">${P.ahorro}% Sueldo: ${fmt(ahorroSueldo * factor)} ${displayCur}</span>
         <span class="f-chip-src blur-amt">Propinas: ${fmt(ahorroPropinas * factor)} ${displayCur}</span>
         ${ahorroDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo Propinas: -${fmt(ahorroDiezmo * factor)} ${displayCur}</span>` : ''}
@@ -1782,6 +1865,7 @@ function render() {
         <div class="f-cur-box"><small><i class="w-dot" style="background:var(--bs)"></i>Bs</small><b>${fmt(invMon.Bs)} Bs</b></div>
       </div>
       <div class="fondo-sources">
+        ${siInvUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siInvUSD * factor)} ${displayCur}</span>` : ''}
         <span class="f-chip-src blur-amt">Ventas iPhones: ${fmt(invIng * factor)} ${displayCur}</span>
         <span class="f-chip-src blur-amt">Invertido: -${fmt(invEgr * factor)} ${displayCur}</span>
         ${invDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo iPhones: -${fmt(invDiezmo * factor)} ${displayCur}</span>` : ''}
@@ -1933,6 +2017,7 @@ function cerrarHoja() {
   $('form').classList.remove('abierta');
   $('fondoForm').classList.remove('abierta');
   $('cambioForm').classList.remove('abierta');
+  $('saldoIniForm').classList.remove('abierta');
   $('velo').classList.remove('abierta');
 }
 
@@ -2413,9 +2498,11 @@ $('importFile').addEventListener('change', e => {
       if (!data.notas) data.notas = [];
       if (!data.fondosMovs) data.fondosMovs = [];
       if (!data.deudas) data.deudas = [];
+      if (!Array.isArray(data.cambios)) data.cambios = [];
+      if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
       if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
       guardar();
-      mostrarTasas(); renderNotas(); render();
+      actualizarPinUI(); mostrarTasas(); renderNotas(); render();
       $('bkMsg').textContent = 'Respaldo restaurado correctamente.';
       $('bkMsg').hidden = false;
     } catch (err) {
@@ -2489,7 +2576,11 @@ $('form').addEventListener('submit', e => {
 });
 
 function actualizarCambioCalc() {
-  const ori = $('cOrigen').value, dest = $('cDestino').value;
+  let ori = $('cOrigen').value, dest = $('cDestino').value;
+  if (ori === dest) {
+    dest = ori === 'USD' ? 'Bs' : 'USD';
+    $('cDestino').value = dest;
+  }
   const usaBs = ori === 'Bs' || dest === 'Bs';
   $('cBsSel').hidden = !usaBs;
   if (usaBs) {
@@ -2503,6 +2594,33 @@ function actualizarCambioCalc() {
     $('cMontoDest').value = Number(((v / tasaOf(ori)) * tasaOf(dest)).toFixed(2));
   }
 }
+$('btnSaldoIni').addEventListener('click', () => {
+  const si = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  $('siBilUSD').value = si.billetera.USD || '';
+  $('siBilCOP').value = si.billetera.COP || '';
+  $('siBilBs').value = si.billetera.Bs || '';
+  $('siAhoUSD').value = si.ahorros.USD || '';
+  $('siAhoCOP').value = si.ahorros.COP || '';
+  $('siInvUSD').value = si.inversion.USD || '';
+  $('siInvCOP').value = si.inversion.COP || '';
+  $('siInvBs').value = si.inversion.Bs || '';
+  $('saldoIniForm').classList.add('abierta');
+  $('velo').classList.add('abierta');
+});
+$('cerrarSaldoIni').addEventListener('click', cerrarHoja);
+$('saldoIniForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+  data.saldosIniciales = {
+    billetera: { USD: num('siBilUSD'), COP: num('siBilCOP'), Bs: num('siBilBs') },
+    ahorros: { USD: num('siAhoUSD'), COP: num('siAhoCOP') },
+    inversion: { USD: num('siInvUSD'), COP: num('siInvCOP'), Bs: num('siInvBs') }
+  };
+  guardar();
+  cerrarHoja();
+  render();
+});
+
 $('btnCambioDivisa').addEventListener('click', () => {
   $('cFormErr').hidden = true;
   $('cOrigen').value = 'USD';
@@ -2621,10 +2739,74 @@ $('pinForm').addEventListener('submit', e => {
 $('btnLock').addEventListener('click', () => {
   pinModo = 'normal';
   actualizarPinUI();
+  mostrarFraseDara();
   $('verseSplash').classList.remove('hide');
   setTimeout(() => $('pinIn').focus(), 100);
 });
 actualizarPinUI();
+
+const FRASES_DARA = [
+  'Admiro demasiado tu esfuerzo y tus ganas de salir adelante. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Nunca dudes de lo lejos que puedes llegar. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Cada día demuestras lo capaz que eres de lograr tus metas. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Sigue soñando en grande y dando lo mejor de ti. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Tu constancia va a dar frutos hermosos. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Me encanta ver todo el empeño que le pones a tus sueños. Qué lindo poder apoyarte',
+  'Paso a paso estás construyendo algo increíble, y qué bonito es verlo de cerca',
+  'Incluso en los días cansados, recuerda todo lo que ya has avanzado. Vas muy bien',
+  'Gracias por dejarme ser parte de tu proceso y celebrar contigo cada logro',
+  'Lo que hoy siembras con disciplina, mañana te va a llenar de paz. Sigue firme',
+  'No tienes idea de lo orgullosa que me hace ver tu determinación. Sigue así',
+  'Cuando sientas que falta mucho, mira todo lo que ya superaste. Lo estás haciendo increíble',
+  'Eres más capaz de lo que a veces crees. Gracias por permitirme recordártelo',
+  'Qué alegría acompañarte mientras haces realidad tus planes. Sigue con toda',
+  'Tu dedicación habla muchísimo de la persona tan valiosa que eres. Nunca te rindas',
+  'Cada decisión sabia de hoy es un regalo para tu futuro. Gracias por dejarme apoyarte',
+  'Dios bendice el trabajo hecho con corazón y disciplina, y tú le pones ambos. Con todo',
+  'No importa cuán pequeño parezca un avance, sigue sumando. Confío mucho en tu potencial',
+  'Gracias por permitirme estar cerca y apoyarte en cada paso importante',
+  'Mereces todo lo bueno que estás trabajando con tanto esfuerzo. Sigue adelante',
+  'Me inspira ver cómo no bajas los brazos por lo que quieres. Sigue brillando así',
+  'Un día a la vez, con fe y enfoque, todo va tomando forma. Qué bonito ver tu avance',
+  'Tu disciplina de hoy está abriendo puertas hermosas para mañana. Orgullosa de ti',
+  'Recuerda respirar, agradecer y seguir con calma: lo estás haciendo muy bien',
+  'Qué privilegio acompañarte en esta etapa y verte crecer cada día',
+  'Todo esfuerzo sincero tiene su recompensa. Gracias por dejarme apoyarte en el camino',
+  'Nunca subestimes lo mucho que vale tu constancia. Lo que estás construyendo vale oro',
+  'Confío plenamente en todo lo grande que viene para ti. Gracias por dejarme apoyarte',
+  'Gracias por permitirme ser apoyo y calma mientras construyes tus metas'
+];
+const FRASE_FIN_MES = 'Cierra el mes sabiendo que diste lo mejor de ti; yo lo veo y lo valoro muchísimo';
+const FRASE_INICIO_MES = 'Nuevo ciclo, nuevas oportunidades, y la certeza de que tienes todo para lograrlo';
+let fraseDaraIdx = -1;
+function esUltimoDiaMes(d) {
+  const manana = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  return manana.getDate() === 1;
+}
+function elegirFraseAleatoria() {
+  const k = KEY + '-frase-prev';
+  const prev = parseInt(localStorage.getItem(k), 10);
+  let idx = Math.floor(Math.random() * FRASES_DARA.length);
+  if (FRASES_DARA.length > 1 && idx === prev) idx = (idx + 1 + Math.floor(Math.random() * (FRASES_DARA.length - 1))) % FRASES_DARA.length;
+  localStorage.setItem(k, String(idx));
+  return idx;
+}
+function renderTextoDara(texto) {
+  const el = $('daraNoteText');
+  if (!el) return;
+  el.innerHTML = `${esc(texto)} <span class="dara-sig">— D<svg class="dara-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.5-9.2-8.5C1.2 9.1 2.7 5.5 6 5.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 4.8 3.6 3.2 6.5-2.2 4-9.2 8.5-9.2 8.5z" stroke-linejoin="round"/></svg></span>`;
+}
+function mostrarFraseDara(forzarAleatoria = false) {
+  const ahora = new Date();
+  if (!forzarAleatoria) {
+    if (ahora.getDate() === 1) { renderTextoDara(FRASE_INICIO_MES); return; }
+    if (esUltimoDiaMes(ahora)) { renderTextoDara(FRASE_FIN_MES); return; }
+  }
+  fraseDaraIdx = elegirFraseAleatoria();
+  renderTextoDara(FRASES_DARA[fraseDaraIdx]);
+}
+mostrarFraseDara();
+$('daraNote').addEventListener('click', () => mostrarFraseDara(true));
 
 $('ref').value = hoy();
 llenarCats();

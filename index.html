@@ -40,6 +40,7 @@
     --radius: 22px;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; min-height: 100vh; touch-action: manipulation; overflow-x: hidden; }
   body {
     background-color: var(--bg);
@@ -1049,6 +1050,11 @@
     <input id="monto" type="number" step="0.01" min="0" placeholder="Monto" required inputmode="decimal">
     <select id="moneda"><option value="USD">Dólares (USD)</option><option value="COP">Pesos (COP)</option><option value="Bs">Bolívares (Bs)</option></select>
   </div>
+  <div id="costoInvWrap" hidden style="display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.35)">
+    <label for="costoInv" style="font-size:12px;font-weight:700;color:#6EE7B7">Costo invertido en este equipo (solo USD/COP)</label>
+    <input id="costoInv" type="number" step="0.01" min="0" placeholder="Ej. 200 (lo que te costó el equipo)" inputmode="decimal">
+    <p class="rule-note" id="costoInvHint" style="margin:0"></p>
+  </div>
   <select id="bsSel" hidden></select>
   <input id="tasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
   <div id="vueltoWrap" hidden>
@@ -1084,9 +1090,18 @@
     <button type="button" class="f-modo-btn on" data-fmodo="total">Monto total pendiente</button>
     <button type="button" class="f-modo-btn" data-fmodo="parcial">Monto específico</button>
   </div>
+  <div class="f-modo-row" id="fInvTipoRow" hidden>
+    <button type="button" class="f-modo-btn on" data-invtipo="venta">Venta de iPhone</button>
+    <button type="button" class="f-modo-btn" data-invtipo="aporte">Devolución / pago</button>
+  </div>
   <div class="dos">
     <input id="fMonto" type="number" step="0.01" min="0.01" placeholder="Monto" required inputmode="decimal">
     <select id="fMoneda"><option value="USD">Dólares (USD)</option><option value="COP">Pesos (COP)</option><option value="Bs">Bolívares (Bs)</option></select>
+  </div>
+  <div id="fCostoInvWrap" hidden style="display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.35)">
+    <label for="fCostoInv" style="font-size:12px;font-weight:700;color:#6EE7B7">Costo invertido en este equipo (solo USD/COP)</label>
+    <input id="fCostoInv" type="number" step="0.01" min="0" placeholder="Ej. 200 (lo que te costó el equipo)" inputmode="decimal">
+    <p class="rule-note" id="fCostoInvHint" style="margin:0"></p>
   </div>
   <select id="fBsSel" hidden></select>
   <input id="fTasa" type="number" step="0.0001" min="0" placeholder="Tasa (unidades por 1 USD)" inputmode="decimal">
@@ -1193,7 +1208,7 @@ function getRuleHint(tipo, cat) {
   const map = {
     ingreso: {
       'Sueldo': `${P.ahorro}% Ahorro (Fondo) · ${P.diezmo}% Diezmo · ${P.disfrute}% Disfrute · ${P.fijos}% Gastos fijos${P.deudas > 0 ? ` · ${P.deudas}% Pago de deudas` : ''} = 100%.`,
-      'Ventas de iPhones': 'No aparece en Balance: va directo al Fondo de Inversión (y su 20% se suma al Diezmo semanal).',
+      'Ventas de iPhones': 'No aparece en Balance: entra al Fondo de Inversión (USD/COP) y el 20% de Diezmo sale solo de tu ganancia (venta menos costo).',
       'Propinas': 'No aparece en Balance: va directo al Fondo de Ahorros en USD o COP (y su 20% se suma al Diezmo semanal).'
     },
     egreso: {
@@ -1273,6 +1288,14 @@ function usdNeto(m) {
   }
   return bruto;
 }
+function baseDiezmoUSD(m) {
+  if (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones' && m.costo > 0) {
+    return Math.max(0, m.monto - m.costo) / m.tasa;
+  }
+  return m.monto / m.tasa;
+}
+function redondearCOP(n) { return Math.round((Number(n) || 0) / 100) * 100; }
+function redondearMon(val, mon) { return mon === 'COP' ? redondearCOP(val) : Number(val.toFixed(2)); }
 function distribuirSueldo(movs, pctAhorro) {
   const ing = { USD: 0, COP: 0, Bs: 0 };
   let totalUSD = 0, hardUSD = 0;
@@ -1287,16 +1310,18 @@ function distribuirSueldo(movs, pctAhorro) {
   const ahorroMetaUSD = totalUSD * pctAhorro;
   const ratioHard = hardUSD > 0 ? Math.min(1, ahorroMetaUSD / hardUSD) : 0;
   const ahorroHardUSD = hardUSD * ratioHard;
+  const ahorroCOP = redondearCOP(ing.COP * ratioHard);
+  const dispCOP = Math.max(0, ing.COP - ahorroCOP);
   return {
     totalUSD,
     ahorroUSD: ahorroHardUSD,
     ahorroMon: {
       USD: ing.USD * ratioHard,
-      COP: ing.COP * ratioHard
+      COP: ahorroCOP
     },
     disp: {
       USD: ing.USD * (1 - ratioHard),
-      COP: ing.COP * (1 - ratioHard),
+      COP: dispCOP,
       Bs: ing.Bs
     }
   };
@@ -1372,7 +1397,7 @@ function saldosDisponibles() {
 
 function convertirDesdeUSD(usd, cur) {
   if (cur === 'USD') return usd;
-  if (cur === 'COP') return usd * data.tasas.COP;
+  if (cur === 'COP') return redondearCOP(usd * data.tasas.COP);
   return usd * (data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0]);
 }
 
@@ -1454,9 +1479,10 @@ function tasaUnidad(label) {
 }
 function actualizarConversor() {
   const a = parseFloat($('convA').value) || 0;
+  const monB = $('convMonB').value;
   const tA = tasaUnidad($('convMonA').value);
-  const tB = tasaUnidad($('convMonB').value);
-  if (tA > 0 && tB > 0) $('convB').value = Number(((a / tA) * tB).toFixed(2));
+  const tB = tasaUnidad(monB);
+  if (tA > 0 && tB > 0) $('convB').value = redondearMon((a / tA) * tB, monB);
 }
 
 /* ---------- Notas pendientes ---------- */
@@ -1605,7 +1631,7 @@ function render() {
   let diezmoPagadoSem = 0;
   movsSemana.forEach(m => {
     const usd = m.monto / m.tasa;
-    if (m.tipo === 'ingreso') ingSem[m.cat] = (ingSem[m.cat] || 0) + usd;
+    if (m.tipo === 'ingreso') ingSem[m.cat] = (ingSem[m.cat] || 0) + baseDiezmoUSD(m);
     else if (m.cat === 'Diezmo') {
       diezmoPagadoSem += usd;
       const ori = (m.origen === 'inversion' || m.origen === 'ahorros') ? m.origen : 'balance';
@@ -1618,7 +1644,7 @@ function render() {
 
   const tasaBsRef = data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0];
   const srcOrigin = { 'Sueldo': 'balance', 'Ventas de iPhones': 'inversion', 'Propinas': 'ahorros' };
-  const srcDestTxt = { 'Sueldo': 'Balance', 'Ventas de iPhones': 'Fondo Inversión', 'Propinas': 'Fondo Ahorros' };
+  const srcDestTxt = { 'Sueldo': 'Balance', 'Ventas de iPhones': 'Fondo Inversión · sobre ganancia', 'Propinas': 'Fondo Ahorros' };
   const pendPorSrc = [];
   const deudaDiosPorOri = { balance: 0, inversion: 0, ahorros: 0 };
   data.notas.forEach(n => {
@@ -1653,7 +1679,7 @@ function render() {
       <div class="d-row">
         <div class="d-row-info">
           <strong>${icono('ingreso', src)} ${src} <span style="font-weight:500;color:var(--mut);font-size:11px">· ${srcDestTxt[src]}</span></strong>
-          <small class="num blur-amt"><span class="eq-usd">${fmt(refAmt)} USD</span> · <span class="eq-cop">${fmt(refAmt * data.tasas.COP)} COP</span> · <span class="eq-bs">${fmt(refAmt * tasaBsRef)} Bs</span></small>
+          <small class="num blur-amt"><span class="eq-usd">${fmt(refAmt)} USD</span> · <span class="eq-cop">${fmt(redondearCOP(refAmt * data.tasas.COP))} COP</span> · <span class="eq-bs">${fmt(refAmt * tasaBsRef)} Bs</span></small>
         </div>
         <div class="d-row-acts">${estado}</div>
       </div>`;
@@ -1667,7 +1693,7 @@ function render() {
   $('diezmoProgPct').textContent = `${pctDiezmo}%`;
   $('diezmoBarFill').style.width = `${pctDiezmo}%`;
   $('diezmoEquiv').innerHTML = diezmoPendUSD > 0.005
-    ? `<span>Pendiente total:</span> <span class="usd">${fmt(diezmoPendUSD)} USD</span> · <span class="cop">${fmt(diezmoPendUSD * data.tasas.COP)} COP</span> · <span class="bs">${fmt(diezmoPendUSD * tasaBsRef)} Bs</span>`
+    ? `<span>Pendiente total:</span> <span class="usd">${fmt(diezmoPendUSD)} USD</span> · <span class="cop">${fmt(redondearCOP(diezmoPendUSD * data.tasas.COP))} COP</span> · <span class="bs">${fmt(diezmoPendUSD * tasaBsRef)} Bs</span>`
     : `<span>Total pagado esta semana:</span> <span class="usd">${fmt(diezmoPagadoSem)} USD</span>`;
   window._diezmoPendPorSrc = pendPorSrc;
   window._deudaDispPorOri = deudaDispPorOri;
@@ -1988,7 +2014,7 @@ function render() {
         </div>
         <div class="mov-amt ${cls} num blur-amt">
           <b>${ing ? '+' : '-'}${fmt(m.monto)} ${m.moneda}</b>
-          <small>${m.vuelto && m.vuelto.monto > 0 ? `Vuelto +${fmt(m.vuelto.monto)} ${m.vuelto.moneda} · Neto ≈ ${fmt(usdNeto(m))} USD` : `≈ ${fmt(m.monto / m.tasa)} USD`}</small>
+          <small>${m.vuelto && m.vuelto.monto > 0 ? `Vuelto +${fmt(m.vuelto.monto)} ${m.vuelto.moneda} · Neto ≈ ${fmt(usdNeto(m))} USD` : (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones' && m.costo > 0 ? `Costo ${fmt(m.costo)} ${m.moneda} · Ganancia ${fmt(Math.max(0, m.monto - m.costo))} ${m.moneda}` : `≈ ${fmt(m.monto / m.tasa)} USD`)}</small>
         </div>
         <button type="button" class="del-btn" data-del="${m.id}">×</button>
       </div>`;
@@ -2022,7 +2048,7 @@ function llenarCats() {
     || (tipoActual === 'ingreso' && (catActual === 'Propinas' || catActual === 'Ventas de iPhones'))
     || (tipoActual === 'egreso' && catActual === 'Inversión');
   aplicarMonedaSoloUsdCop($('moneda'), soloUsdCopMov, () => cargarTasa(true));
-  if (soloUsdCopMov) {
+  if (soloUsdCopMov && !(tipoActual === 'ingreso' && catActual === 'Ventas de iPhones')) {
     $('ruleNote').textContent = 'En Fondo de Ahorros, Propinas e Inversión (iPhones) solo se usan Dólares (USD) o Pesos (COP).';
   }
   const esDeuda = tipoActual === 'egreso' && catActual === 'Pago de deuda' && data.deudas.length > 0;
@@ -2032,6 +2058,10 @@ function llenarCats() {
     $('deudaSel').innerHTML = data.deudas.map(d => `<option value="${d.id}">Abonar a: ${esc(d.nombre)}</option>`).join('');
     if (data.deudas.some(d => String(d.id) === String(prevD))) $('deudaSel').value = prevD;
   }
+  const esVentaIphone = tipoActual === 'ingreso' && catActual === 'Ventas de iPhones';
+  $('costoInvWrap').hidden = !esVentaIphone;
+  if (!esVentaIphone) $('costoInv').value = '';
+  actualizarCostoInvUI();
   const saleDeFondoMov = catActual === 'Inversión' || (esDiezmo && ($('origenDiezmo').value === 'inversion' || $('origenDiezmo').value === 'ahorros'));
   const permiteVuelto = tipoActual === 'egreso' && !saleDeFondoMov;
   $('vueltoWrap').hidden = !permiteVuelto;
@@ -2040,6 +2070,24 @@ function llenarCats() {
     $('vueltoMonto').value = '';
   }
   actualizarVueltoUI();
+}
+function actualizarCostoInvUI() {
+  if ($('costoInvWrap').hidden) { $('costoInvHint').textContent = ''; return; }
+  const mon = $('moneda').value;
+  const venta = parseFloat($('monto').value) || 0;
+  const costo = parseFloat($('costoInv').value) || 0;
+  if (venta > 0 && costo > 0) {
+    if (costo > venta) {
+      $('costoInvHint').textContent = 'El costo no puede ser mayor que el monto de la venta.';
+    } else {
+      const gan = venta - costo;
+      $('costoInvHint').textContent = `Ganancia: ${fmt(gan)} ${mon} · Diezmo (20%): ${fmt(gan * 0.20)} ${mon}. (Al fondo entran los ${fmt(venta)} ${mon} completos.)`;
+    }
+  } else if (venta > 0) {
+    $('costoInvHint').textContent = `Si no pones costo, el 20% de diezmo (${fmt(venta * 0.20)} ${mon}) se calcula sobre los ${fmt(venta)} ${mon}.`;
+  } else {
+    $('costoInvHint').textContent = 'Pon cuánto invertiste en este equipo (ej. 200) para que el 20% de diezmo salga solo de la ganancia.';
+  }
 }
 function tasaDeMoneda(m, bsNom) {
   if (m === 'USD') return 1;
@@ -2093,9 +2141,12 @@ function cargarTasa(autoConvert = false) {
   $('tasa').disabled = m === 'USD';
   if (autoConvert && prevTasa > 0 && newTasa > 0) {
     const val = parseFloat($('monto').value);
-    if (val > 0) $('monto').value = Number(((val / prevTasa) * newTasa).toFixed(2));
+    if (val > 0) $('monto').value = redondearMon((val / prevTasa) * newTasa, m);
+    const cVal = parseFloat($('costoInv').value);
+    if (cVal > 0 && !$('costoInvWrap').hidden) $('costoInv').value = redondearMon((cVal / prevTasa) * newTasa, m);
   }
   formPrevTasa = newTasa;
+  actualizarCostoInvUI();
 }
 function abrirHoja(presetTipo, presetCat, presetMonto, presetDesc, presetMoneda, presetOrigen, presetDeudaId) {
   if (presetTipo) { tipoActual = presetTipo; $('form').dataset.tipo = presetTipo; }
@@ -2108,6 +2159,8 @@ function abrirHoja(presetTipo, presetCat, presetMonto, presetDesc, presetMoneda,
   $('fecha').value = hoy();
   $('monto').value = presetMonto || '';
   $('desc').value = presetDesc || '';
+  $('costoInv').value = '';
+  actualizarCostoInvUI();
   $('tieneVuelto').checked = false;
   $('vueltoMonto').value = '';
   actualizarVueltoUI();
@@ -2130,12 +2183,13 @@ let fPrevTasa = 1;
 function aplicarModoMontoDeuda(modo) {
   fondoCtx.montoModo = modo;
   document.querySelectorAll('#fMontoModo .f-modo-btn').forEach(b => b.classList.toggle('on', b.dataset.fmodo === modo));
-  const tasa = $('fMoneda').value === 'USD' ? 1 : (parseFloat($('fTasa').value) || 1);
+  const mon = $('fMoneda').value;
+  const tasa = mon === 'USD' ? 1 : (parseFloat($('fTasa').value) || 1);
   if (modo === 'total' && fondoCtx.pendUSD > 0) {
-    $('fMonto').value = Number((fondoCtx.pendUSD * tasa).toFixed(2));
+    $('fMonto').value = redondearMon(fondoCtx.pendUSD * tasa, mon);
   } else if (modo === 'parcial') {
     $('fMonto').value = '';
-    $('fMonto').placeholder = `Monto gastado (hasta ${fmt(fondoCtx.pendUSD * tasa)} ${$('fMoneda').value})`;
+    $('fMonto').placeholder = `Monto gastado (hasta ${fmt(redondearMon(fondoCtx.pendUSD * tasa, mon))} ${mon})`;
     $('fMonto').focus();
   }
 }
@@ -2156,15 +2210,54 @@ function cargarTasaFondo(autoConvert = false) {
   $('fTasa').disabled = m === 'USD';
   if (autoConvert && prevTasa > 0 && newTasa > 0) {
     const val = parseFloat($('fMonto').value);
-    if (val > 0) $('fMonto').value = Number(((val / prevTasa) * newTasa).toFixed(2));
+    if (val > 0) $('fMonto').value = redondearMon((val / prevTasa) * newTasa, m);
+    const cVal = parseFloat($('fCostoInv').value);
+    if (cVal > 0 && !$('fCostoInvWrap').hidden) $('fCostoInv').value = redondearMon((cVal / prevTasa) * newTasa, m);
   }
   fPrevTasa = newTasa;
+  actualizarFCostoInvUI();
+}
+function actualizarFCostoInvUI() {
+  if ($('fCostoInvWrap').hidden) { $('fCostoInvHint').textContent = ''; return; }
+  const mon = $('fMoneda').value;
+  const venta = parseFloat($('fMonto').value) || 0;
+  const costo = parseFloat($('fCostoInv').value) || 0;
+  if (venta > 0 && costo > 0) {
+    if (costo > venta) {
+      $('fCostoInvHint').textContent = 'El costo no puede ser mayor que el monto de la venta.';
+    } else {
+      const gan = venta - costo;
+      $('fCostoInvHint').textContent = `Ganancia: ${fmt(gan)} ${mon} · Diezmo (20%): ${fmt(gan * 0.20)} ${mon}. (Al fondo entran los ${fmt(venta)} ${mon} completos.)`;
+    }
+  } else if (venta > 0) {
+    $('fCostoInvHint').textContent = `Si no pones costo, el 20% de diezmo (${fmt(venta * 0.20)} ${mon}) se calcula sobre los ${fmt(venta)} ${mon}.`;
+  } else {
+    $('fCostoInvHint').textContent = 'Pon cuánto invertiste en este equipo (ej. 200) para que el 20% de diezmo salga solo de la ganancia.';
+  }
+}
+function aplicarTipoAgregarInv(tipo) {
+  fondoCtx.invTipo = tipo;
+  document.querySelectorAll('#fInvTipoRow .f-modo-btn').forEach(b => b.classList.toggle('on', b.dataset.invtipo === tipo));
+  const esVenta = tipo === 'venta';
+  $('fCostoInvWrap').hidden = !esVenta;
+  if (!esVenta) $('fCostoInv').value = '';
+  $('fModalHint').textContent = esVenta
+    ? 'La venta completa entra al Fondo de Inversión (USD/COP) y el 20% de Diezmo se calcula solo sobre tu ganancia (venta menos costo).'
+    : 'Se suma directo al Fondo de Inversión (devolución, pago recibido o aporte extra) sin cobrar diezmo ni aparecer en tu Balance.';
+  $('fObs').placeholder = esVenta
+    ? 'Equipo vendido (ej. iPhone 14 Pro)'
+    : 'Observación (ej. Devolución, pago recibido, aporte extra)';
+  $('fGuardarBtn').textContent = esVenta ? 'Registrar venta de iPhone' : 'Agregar al fondo';
+  actualizarFCostoInvUI();
 }
 function abrirFondoModal(modo, destino, presetMontoUSD = '', presetOrigen = null) {
   const pendVal = parseFloat(presetMontoUSD) || 0;
-  fondoCtx = { modo, destino, pendUSD: pendVal, montoModo: 'total' };
+  fondoCtx = { modo, destino, pendUSD: pendVal, montoModo: 'total', invTipo: 'venta' };
   const nombreFondo = destino === 'ahorros' ? 'Fondo de Ahorros' : 'Fondo de Inversión';
   $('fMonto').placeholder = 'Monto';
+  $('fInvTipoRow').hidden = true;
+  $('fCostoInvWrap').hidden = true;
+  $('fCostoInv').value = '';
   if (destino === 'diezmo') {
     $('fModalTit').textContent = 'Deuda con Dios (Diezmo)';
     $('fModalHint').textContent = 'Se descuenta ahora mismo de la billetera o fondo elegido (porque ese dinero ya se gastó) y crea la nota "Deuda con Dios". Para iPhones o Propinas, al resolverla (✓) el dinero regresa a su fondo y el diezmo sigue pendiente hasta que lo pagues.';
@@ -2179,22 +2272,34 @@ function abrirFondoModal(modo, destino, presetMontoUSD = '', presetOrigen = null
     $('fOrigenDiezmo').hidden = true;
     $('fMontoModo').hidden = true;
     $('fModalTit').textContent = `+ Agregar a ${nombreFondo}`;
-    $('fModalHint').textContent = `Este dinero se suma directo al ${nombreFondo} sin aparecer en tu Balance.`;
-    $('fObs').placeholder = 'Observación opcional (ej. Aporte extra)';
     $('fObs').required = false;
     $('fChkWrap').hidden = true;
-    $('fGuardarBtn').textContent = 'Agregar al fondo';
+    if (destino === 'inversion') {
+      $('fInvTipoRow').hidden = false;
+      aplicarTipoAgregarInv('venta');
+    } else {
+      $('fModalHint').textContent = `Este dinero se suma directo al ${nombreFondo} sin aparecer en tu Balance.`;
+      $('fObs').placeholder = 'Observación opcional (ej. Aporte extra)';
+      $('fGuardarBtn').textContent = 'Agregar al fondo';
+    }
   } else {
     $('fOrigenDiezmo').hidden = true;
     $('fMontoModo').hidden = true;
-    $('fModalTit').textContent = `− Retirar de ${nombreFondo}`;
-    $('fModalHint').textContent = `Se descuenta del ${nombreFondo}. Si activas la nota, te recordará reponerlo y al marcarla resuelta volverá automáticamente al fondo.`;
-    $('fObs').placeholder = 'Observación: ¿en qué lo gastaste? (ej. Emergencia, compra...)';
+    const esInv = destino === 'inversion';
+    $('fModalTit').textContent = esInv ? '− Invertir / Retirar de Fondo de Inversión' : `− Retirar de ${nombreFondo}`;
+    $('fModalHint').textContent = esInv
+      ? 'Si compras uno o varios iPhones, desmarca "Deuda conmigo" (es capital invertido; luego registras cada equipo vendido en "+ Venta iPhone" con su costo). Si fue un gasto personal, déjala marcada para reponerlo.'
+      : `Se descuenta del ${nombreFondo}. Si activas la nota, te recordará reponerlo y al marcarla resuelta volverá automáticamente al fondo.`;
+    $('fObs').placeholder = esInv
+      ? 'Observación (ej. Compra lote 3 iPhones, iPhone 14 Pro...)'
+      : 'Observación: ¿en qué lo gastaste? (ej. Emergencia, compra...)';
     $('fObs').required = true;
     $('fChkWrap').hidden = false;
-    $('fCrearNota').checked = true;
-    $('fChkLbl').innerHTML = `Crear nota de <b>Deuda conmigo</b> al inicio (al marcarla resuelta se repone automáticamente al ${nombreFondo})`;
-    $('fGuardarBtn').textContent = 'Registrar retiro';
+    $('fCrearNota').checked = !esInv;
+    $('fChkLbl').innerHTML = esInv
+      ? 'Crear nota de <b>Deuda conmigo</b> (solo si fue retiro personal, no compra de equipos)'
+      : `Crear nota de <b>Deuda conmigo</b> al inicio (al marcarla resuelta se repone automáticamente al ${nombreFondo})`;
+    $('fGuardarBtn').textContent = esInv ? 'Registrar salida del fondo' : 'Registrar retiro';
   }
   $('fMoneda').value = 'USD';
   const soloUsdCopFondo = destino === 'ahorros' || destino === 'inversion' || (destino === 'diezmo' && ($('fOrigenDiezmo').value === 'ahorros' || $('fOrigenDiezmo').value === 'inversion'));
@@ -2460,6 +2565,14 @@ $('fondosGrid').addEventListener('click', e => {
   if (!b) return;
   abrirFondoModal(b.dataset.fondoAct, b.dataset.fondo);
 });
+$('fInvTipoRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-invtipo]');
+  if (!b) return;
+  aplicarTipoAgregarInv(b.dataset.invtipo);
+});
+$('fMonto').addEventListener('input', actualizarFCostoInvUI);
+$('fCostoInv').addEventListener('input', actualizarFCostoInvUI);
+$('fMoneda').addEventListener('change', actualizarFCostoInvUI);
 $('cerrarFondo').addEventListener('click', cerrarHoja);
 $('fMontoModo').addEventListener('click', e => {
   const b = e.target.closest('[data-fmodo]');
@@ -2549,6 +2662,18 @@ $('fondoForm').addEventListener('submit', e => {
       resuelta: false,
       autoRepone: { destino: 'diezmo', origen, monto, moneda, tasa, tasaNombre, obs, yaDescontado: true }
     });
+  } else if (modo === 'agregar' && destino === 'inversion' && fondoCtx.invTipo === 'venta') {
+    const cVal = parseFloat($('fCostoInv').value) || 0;
+    if (cVal > monto) {
+      $('fFormErr').textContent = 'El costo invertido no puede ser mayor que el monto de la venta.';
+      $('fFormErr').hidden = false;
+      return;
+    }
+    data.movs.push({
+      id: Date.now() + 1, tipo: 'ingreso', fecha: hoy(), cat: 'Ventas de iPhones',
+      origen: null, deudaId: null, vuelto: null, costo: cVal > 0 ? cVal : 0,
+      desc: obs || 'Venta de iPhone', monto, moneda, tasa, tasaNombre
+    });
   } else {
     const nombreFondo = destino === 'ahorros' ? 'Fondo de Ahorros' : 'Fondo de Inversión';
     const notaId = (modo === 'retirar' && $('fCrearNota').checked) ? Date.now() : null;
@@ -2623,7 +2748,8 @@ document.querySelectorAll('.tipo button').forEach(b => b.addEventListener('click
 $('cats').addEventListener('click', e => { const b = e.target.closest('.cat-op'); if (!b) return; catActual = b.dataset.c; llenarCats(); });
 $('moneda').addEventListener('change', () => { cargarTasa(true); llenarCats(); });
 $('bsSel').addEventListener('change', () => { cargarTasa(true); actualizarVueltoUI(); });
-$('monto').addEventListener('input', actualizarVueltoUI);
+$('monto').addEventListener('input', () => { actualizarVueltoUI(); actualizarCostoInvUI(); });
+$('costoInv').addEventListener('input', actualizarCostoInvUI);
 $('tasa').addEventListener('input', actualizarVueltoUI);
 $('tieneVuelto').addEventListener('change', actualizarVueltoUI);
 $('vueltoMoneda').addEventListener('change', actualizarVueltoUI);
@@ -2692,12 +2818,25 @@ $('form').addEventListener('submit', e => {
     vuelto = { monto: vMonto, moneda: vMon, tasa: vTasa, tasaNombre: vBsNom };
   }
 
+  let costo = 0;
+  if (tipoActual === 'ingreso' && catActual === 'Ventas de iPhones') {
+    const cVal = parseFloat($('costoInv').value);
+    if (cVal > 0) {
+      if (cVal > monto) {
+        $('formErr').textContent = 'El costo invertido no puede ser mayor que el monto de la venta.';
+        $('formErr').hidden = false;
+        return;
+      }
+      costo = cVal;
+    }
+  }
+
   const deudaId = (tipoActual === 'egreso' && catActual === 'Pago de deuda' && !$('deudaSel').hidden) ? +$('deudaSel').value : null;
   data.movs.push({
-    id: Date.now(), tipo: tipoActual, fecha: $('fecha').value, cat: catActual, origen, deudaId, vuelto,
+    id: Date.now(), tipo: tipoActual, fecha: $('fecha').value, cat: catActual, origen, deudaId, vuelto, costo,
     desc: $('desc').value.trim(), monto, moneda, tasa, tasaNombre: nombreBs
   });
-  guardar(); $('desc').value = ''; $('monto').value = ''; $('tieneVuelto').checked = false; $('vueltoMonto').value = '';
+  guardar(); $('desc').value = ''; $('monto').value = ''; $('costoInv').value = ''; $('tieneVuelto').checked = false; $('vueltoMonto').value = '';
   cerrarHoja(); render();
 });
 
@@ -2717,7 +2856,7 @@ function actualizarCambioCalc() {
   const tasaOf = m => m === 'USD' ? 1 : (m === 'COP' ? data.tasas.COP : data.tasas.Bs[$('cBsSel').value] || Object.values(data.tasas.Bs)[0]);
   const v = parseFloat($('cMontoOri').value);
   if (v > 0 && ori !== dest) {
-    $('cMontoDest').value = Number(((v / tasaOf(ori)) * tasaOf(dest)).toFixed(2));
+    $('cMontoDest').value = redondearMon((v / tasaOf(ori)) * tasaOf(dest), dest);
   }
 }
 $('btnSaldoIni').addEventListener('click', () => {

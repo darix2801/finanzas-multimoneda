@@ -690,36 +690,48 @@
   .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .68); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
   .velo.abierta { opacity: 1; pointer-events: auto; }
   .hoja {
-    position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; z-index: 61;
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 100%; max-width: 520px; z-index: 61;
     background: #0F141D; border: 1px solid var(--border); border-bottom: 0;
-    border-radius: 26px 26px 0 0; padding: 18px 16px 24px; max-height: 92vh; overflow-y: auto;
-    transform: translateY(105%); transition: transform .25s ease; display: grid; gap: 10px;
+    border-radius: 22px 22px 0 0; padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+    max-height: 86vh; max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translateY(105%); transition: transform .25s ease;
+    display: flex; flex-direction: column; gap: 8px;
   }
   .hoja.abierta { transform: translateY(0); }
-  .hoja-top { display: flex; justify-content: space-between; align-items: center; }
-  .hoja-top h2 { margin: 0; font-size: 16px; }
-  .cerrar { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: var(--txt); font-size: 18px; }
-  .tipo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(255, 255, 255, .05); border-radius: 12px; padding: 4px; }
-  .tipo button { border: 0; background: transparent; color: var(--mut); border-radius: 9px; padding: 10px; font-weight: 700; }
+  .hoja-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .hoja-top h2 { margin: 0; font-size: 15px; font-weight: 700; }
+  .cerrar { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: var(--txt); font-size: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .tipo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(255, 255, 255, .05); border-radius: 11px; padding: 3px; }
+  .tipo button { border: 0; background: transparent; color: var(--mut); border-radius: 8px; padding: 8px; font-size: 13.5px; font-weight: 700; }
   .hoja[data-tipo="egreso"] .tipo button[data-t="egreso"] { background: var(--egr); color: #070A0F; }
   .hoja[data-tipo="ingreso"] .tipo button[data-t="ingreso"] { background: var(--ing); color: #070A0F; }
-  .hoja input, .hoja select {
-    width: 100%; padding: 11px 12px; border-radius: 10px;
+  .hoja input, .hoja select, .hoja textarea {
+    width: 100%; max-width: 100%; min-width: 0; padding: 9px 11px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--surface-2); color: var(--txt);
-    font-size: 14px; outline: none; color-scheme: dark;
+    font-size: 16px; line-height: 1.3; outline: none; color-scheme: dark;
   }
+  .hoja input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 40px; }
   .hoja select option { background: #0F141D; color: #fff; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cats { display: flex; flex-wrap: wrap; gap: 7px; }
+  .dos, .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .dos > *, .fila > * { min-width: 0; }
+  .cats { display: flex; flex-wrap: wrap; gap: 6px; }
   .cat-op {
-    display: flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 5px;
     border: 1px solid var(--border); background: var(--surface-2);
-    color: var(--txt); border-radius: 999px; padding: 7px 11px; font-size: 13px;
+    color: var(--txt); border-radius: 999px; padding: 6px 10px; font-size: 12.5px;
   }
   .cat-op.sel { border-color: var(--acc); background: var(--acc-soft); font-weight: 700; }
-  .rule-note { font-size: 12px; color: var(--acc-2); background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 10px; padding: 8px 10px; margin: 0; }
-  .guardar { border: 0; border-radius: 12px; padding: 13px; font-weight: 700; font-size: 15px; background: var(--egr); color: #070A0F; }
+  .rule-note { font-size: 11.5px; line-height: 1.4; color: var(--acc-2); background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 10px; padding: 7px 10px; margin: 0; }
+  .guardar { border: 0; border-radius: 12px; padding: 11px; font-weight: 700; font-size: 14.5px; background: var(--egr); color: #070A0F; margin-top: 2px; }
   .hoja[data-tipo="ingreso"] .guardar { background: var(--ing); }
+  @media (max-width: 480px) {
+    .hoja { border-radius: 20px 20px 0 0; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)); gap: 7px; max-height: 84dvh; }
+    .hoja-top h2 { font-size: 14.5px; }
+    .hoja input, .hoja select, .hoja textarea { padding: 8px 10px; font-size: 16px; }
+    .cat-op { padding: 5px 9px; font-size: 12px; }
+    .guardar { padding: 10px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>

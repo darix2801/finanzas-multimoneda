@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070A0F">
-<title>Finanzas Multimoneda — Vista Previa Personalizada</title>
+<title>Finanzas Multimoneda</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -98,7 +104,7 @@
   /* ---------- Splash y banner de versículo (Obsidiana editorial) ---------- */
   .verse-splash {
     position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
-    padding: 34px 28px; background:
+    padding: 30px 26px; overflow-y: auto; background:
       radial-gradient(520px 420px at 50% 35%, rgba(16, 185, 129, 0.16), transparent 68%),
       radial-gradient(460px 320px at 50% 78%, rgba(34, 211, 238, 0.11), transparent 70%),
       var(--bg);
@@ -169,6 +175,26 @@
   .verse-banner-foot {
     display: flex; align-items: center; justify-content: space-between; margin-top: 7px;
     font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--acc-2);
+  }
+  .dara-note {
+    max-width: 340px; margin: 8px auto 4px; padding: 0 6px;
+    text-align: center; cursor: pointer;
+  }
+  .dara-note p {
+    margin: 0; font-size: 11.5px; line-height: 1.5;
+    color: rgba(182, 204, 216, 0.54); font-style: italic;
+  }
+  .dara-sig {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 4px; font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic; font-weight: 500; font-size: 13.5px;
+    color: rgba(167, 243, 208, 0.72); letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .dara-heart {
+    width: 10.5px; height: 10.5px; stroke: rgba(52, 211, 153, 0.82);
+    fill: rgba(52, 211, 153, 0.18); stroke-width: 2;
+    vertical-align: -1px;
   }
 
   /* ---------- Cards ---------- */
@@ -699,6 +725,9 @@
     <p class="verse-splash-txt">“Y este mismo Dios quien me cuida suplirá todo lo que necesiten, de las gloriosas riquezas que nos ha dado por medio de Cristo Jesús.”</p>
     <span class="verse-splash-ref">Filipenses 4:19</span>
     <p class="verse-greet">Hola, Jeremy</p>
+    <div class="dara-note" id="daraNote">
+      <p id="daraNoteText"></p>
+    </div>
     <form class="pin-wrap" id="pinForm" autocomplete="off">
       <label class="pin-lbl" id="pinLbl" for="pinIn">Crea tu PIN de 4 dígitos</label>
       <input class="pin-in num" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
@@ -2701,10 +2730,74 @@ $('pinForm').addEventListener('submit', e => {
 $('btnLock').addEventListener('click', () => {
   pinModo = 'normal';
   actualizarPinUI();
+  mostrarFraseDara();
   $('verseSplash').classList.remove('hide');
   setTimeout(() => $('pinIn').focus(), 100);
 });
 actualizarPinUI();
+
+const FRASES_DARA = [
+  'Admiro demasiado tu esfuerzo y tus ganas de salir adelante. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Nunca dudes de lo lejos que puedes llegar. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Cada día demuestras lo capaz que eres de lograr tus metas. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Sigue soñando en grande y dando lo mejor de ti. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Tu constancia va a dar frutos hermosos. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',
+  'Me encanta ver todo el empeño que le pones a tus sueños. Qué lindo poder apoyarte',
+  'Paso a paso estás construyendo algo increíble, y qué bonito es verlo de cerca',
+  'Incluso en los días cansados, recuerda todo lo que ya has avanzado. Vas muy bien',
+  'Gracias por dejarme ser parte de tu proceso y celebrar contigo cada logro',
+  'Lo que hoy siembras con disciplina, mañana te va a llenar de paz. Sigue firme',
+  'No tienes idea de lo orgullosa que me hace ver tu determinación. Sigue así',
+  'Cuando sientas que falta mucho, mira todo lo que ya superaste. Lo estás haciendo increíble',
+  'Eres más capaz de lo que a veces crees. Gracias por permitirme recordártelo',
+  'Qué alegría acompañarte mientras haces realidad tus planes. Sigue con toda',
+  'Tu dedicación habla muchísimo de la persona tan valiosa que eres. Nunca te rindas',
+  'Cada decisión sabia de hoy es un regalo para tu futuro. Gracias por dejarme apoyarte',
+  'Dios bendice el trabajo hecho con corazón y disciplina, y tú le pones ambos. Con todo',
+  'No importa cuán pequeño parezca un avance, sigue sumando. Confío mucho en tu potencial',
+  'Gracias por permitirme estar cerca y apoyarte en cada paso importante',
+  'Mereces todo lo bueno que estás trabajando con tanto esfuerzo. Sigue adelante',
+  'Me inspira ver cómo no bajas los brazos por lo que quieres. Sigue brillando así',
+  'Un día a la vez, con fe y enfoque, todo va tomando forma. Qué bonito ver tu avance',
+  'Tu disciplina de hoy está abriendo puertas hermosas para mañana. Orgullosa de ti',
+  'Recuerda respirar, agradecer y seguir con calma: lo estás haciendo muy bien',
+  'Qué privilegio acompañarte en esta etapa y verte crecer cada día',
+  'Todo esfuerzo sincero tiene su recompensa. Gracias por dejarme apoyarte en el camino',
+  'Nunca subestimes lo mucho que vale tu constancia. Lo que estás construyendo vale oro',
+  'Confío plenamente en todo lo grande que viene para ti. Gracias por dejarme apoyarte',
+  'Gracias por permitirme ser apoyo y calma mientras construyes tus metas'
+];
+const FRASE_FIN_MES = 'Cierra el mes sabiendo que diste lo mejor de ti; yo lo veo y lo valoro muchísimo';
+const FRASE_INICIO_MES = 'Nuevo ciclo, nuevas oportunidades, y la certeza de que tienes todo para lograrlo';
+let fraseDaraIdx = -1;
+function esUltimoDiaMes(d) {
+  const manana = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  return manana.getDate() === 1;
+}
+function elegirFraseAleatoria() {
+  const k = KEY + '-frase-prev';
+  const prev = parseInt(localStorage.getItem(k), 10);
+  let idx = Math.floor(Math.random() * FRASES_DARA.length);
+  if (FRASES_DARA.length > 1 && idx === prev) idx = (idx + 1 + Math.floor(Math.random() * (FRASES_DARA.length - 1))) % FRASES_DARA.length;
+  localStorage.setItem(k, String(idx));
+  return idx;
+}
+function renderTextoDara(texto) {
+  const el = $('daraNoteText');
+  if (!el) return;
+  el.innerHTML = `${esc(texto)} <span class="dara-sig">— D<svg class="dara-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.5-9.2-8.5C1.2 9.1 2.7 5.5 6 5.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 4.8 3.6 3.2 6.5-2.2 4-9.2 8.5-9.2 8.5z" stroke-linejoin="round"/></svg></span>`;
+}
+function mostrarFraseDara(forzarAleatoria = false) {
+  const ahora = new Date();
+  if (!forzarAleatoria) {
+    if (ahora.getDate() === 1) { renderTextoDara(FRASE_INICIO_MES); return; }
+    if (esUltimoDiaMes(ahora)) { renderTextoDara(FRASE_FIN_MES); return; }
+  }
+  fraseDaraIdx = elegirFraseAleatoria();
+  renderTextoDara(FRASES_DARA[fraseDaraIdx]);
+}
+mostrarFraseDara();
+$('daraNote').addEventListener('click', () => mostrarFraseDara(true));
 
 $('ref').value = hoy();
 llenarCats();

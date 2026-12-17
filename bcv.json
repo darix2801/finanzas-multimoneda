@@ -3,12 +3,12 @@
   "eur": 1005.04,
   "fechaValor": "Jueves, 17 Diciembre 2026",
   "copCucuta": {
-    "compra": 3450,
-    "venta": 3500,
-    "promedio": 3475,
+    "compra": 3440,
+    "venta": 3490,
+    "promedio": 3465,
     "fuente": "Cambios Salvador Torres (Cúcuta)",
     "url": "https://cambiosalvador.com/"
   },
-  "actualizado": "2026-12-17T15:50:04.737928Z",
+  "actualizado": "2026-12-17T20:35:36.209375Z",
   "fuente": "https://www.bcv.org.ve/"
 }

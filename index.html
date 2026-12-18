@@ -89,6 +89,10 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .bk-btn.pri { border-color: rgba(16, 185, 129, 0.42); background: rgba(16, 185, 129, 0.12); color: #6EE7B7; }
+  .bk-btn.danger {
+    width: 100%; margin-top: 8px;
+    border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.10); color: #FDA4AF;
+  }
   .bk-msg { margin: 8px 0 0; font-size: 12px; color: var(--ing); font-weight: 600; }
   .bk-msg[hidden] { display: none; }
   .wallets-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -1013,6 +1017,7 @@
       <button type="button" class="bk-btn pri" id="btnExportData">Exportar respaldo</button>
       <button type="button" class="bk-btn" id="btnImportData">Restaurar respaldo</button>
     </div>
+    <button type="button" class="bk-btn danger" id="btnResetData">Borrar movimientos y dejar saldo en $0</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
     <p class="bk-msg" id="bkMsg" hidden></p>
   </section>
@@ -2751,6 +2756,21 @@ $('importFile').addEventListener('change', e => {
     $('importFile').value = '';
   };
   r.readAsText(f);
+});
+$('btnResetData').addEventListener('click', () => {
+  if (!confirm('¿Borrar TODOS los movimientos, cambios, deudas, notas y saldos iniciales para dejar la app en $0?\n\nTu PIN, tasas y porcentajes se conservan.')) return;
+  if (!confirm('Confirmación final: esta acción no se puede deshacer (a menos que tengas un respaldo exportado). ¿Dejar todo en $0?')) return;
+  data.movs = [];
+  data.fondosMovs = [];
+  data.cambios = [];
+  data.deudas = [];
+  data.notas = [];
+  data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
+  guardar();
+  renderNotas();
+  render();
+  $('bkMsg').textContent = 'Todos los movimientos fueron borrados y los saldos quedaron en $0.';
+  $('bkMsg').hidden = false;
 });
 $('abrir').addEventListener('click', () => abrirHoja());
 $('cerrar').addEventListener('click', cerrarHoja);

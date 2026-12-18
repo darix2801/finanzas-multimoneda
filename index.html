@@ -2758,6 +2758,7 @@ $('importFile').addEventListener('change', e => {
   r.readAsText(f);
 });
 $('btnResetData').addEventListener('click', () => {
+  if (!$('verseSplash').classList.contains('hide')) return;
   if (!confirm('¿Borrar TODOS los movimientos, cambios, deudas, notas y saldos iniciales para dejar la app en $0?\n\nTu PIN, tasas y porcentajes se conservan.')) return;
   if (!confirm('Confirmación final: esta acción no se puede deshacer (a menos que tengas un respaldo exportado). ¿Dejar todo en $0?')) return;
   data.movs = [];

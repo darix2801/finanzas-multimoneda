@@ -93,6 +93,51 @@
     width: 100%; margin-top: 8px;
     border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.10); color: #FDA4AF;
   }
+  .pend-bs-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .pend-bs-wrap[hidden] { display: none; }
+  .pend-bs-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 11px; border-radius: 12px;
+    background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
+    font-size: 12px; color: #FDE68A;
+  }
+  .pend-bs-row b { color: #FEF3C7; }
+  .pend-bs-acts { display: flex; align-items: center; gap: 6px; }
+  .pend-bs-btn {
+    border: 1px solid rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.16); color: #6EE7B7;
+    border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700;
+  }
+  .pend-bs-del {
+    border: 1px solid rgba(255,255,255,0.12); background: transparent; color: var(--mut);
+    border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700;
+  }
+  .sm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .sm-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .sm-field label { font-size: 11px; font-weight: 700; color: var(--mut); }
+  .im-row {
+    display: grid; grid-template-columns: 36px minmax(0, 1fr) 72px auto; gap: 6px; align-items: center;
+  }
+  .im-row[hidden] { display: none; }
+  .im-cur { font-size: 12px; font-weight: 700; color: var(--txt); }
+  .im-pct { text-align: center; padding-left: 6px !important; padding-right: 6px !important; }
+  .im-pend-lbl {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #FDE68A;
+    white-space: nowrap; cursor: pointer;
+  }
+  .im-pend-lbl input { width: 16px; height: 16px; accent-color: #FBBF24; margin: 0; }
+  .im-falta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 9px; border-radius: 9px; font-size: 11.5px;
+    background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.32); color: #FDE68A;
+  }
+  .im-falta[hidden] { display: none; }
+  .im-falta.ok { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.35); color: #A7F3D0; }
+  .im-falta.over { background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.35); color: #FDA4AF; }
+  .im-fill-acts { display: flex; gap: 4px; }
+  .im-fill-btn {
+    border: 1px solid rgba(251,191,36,0.45); background: rgba(251,191,36,0.18); color: #FEF3C7;
+    border-radius: 7px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
   .bk-msg { margin: 8px 0 0; font-size: 12px; color: var(--ing); font-weight: 600; }
   .bk-msg[hidden] { display: none; }
   .wallets-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -640,9 +685,10 @@
   .f-chip[hidden] { display: none; }
 
   .mov {
-    display: flex; align-items: center; gap: 11px;
+    display: flex; flex-direction: column; gap: 0;
     padding: 10px 6px; border-radius: 12px; border-bottom: 1px solid var(--border);
   }
+  .mov-main { display: flex; align-items: center; gap: 11px; width: 100%; }
   .mov:last-child { border-bottom: 0; }
   .mov-ico {
     width: 36px; height: 36px; border-radius: 10px; flex: none;
@@ -655,6 +701,23 @@
   .mov-meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; color: var(--mut); margin-top: 3px; }
   .mov-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; color: var(--txt); }
   .mov-dest { background: rgba(34, 211, 238, 0.12); color: var(--acc-2); border-radius: 999px; padding: 1px 7px; font-weight: 600; }
+  .mov-dest-btn {
+    border: 1px solid rgba(34, 211, 238, .28); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    font-family: inherit; font-size: 11px; line-height: 1.4; transition: background .15s, border-color .15s;
+  }
+  .mov-dest-btn:hover, .mov-dest-btn.open { background: rgba(34, 211, 238, .22); border-color: rgba(34, 211, 238, .55); }
+  .mov-dest-btn .chev { display: inline-block; font-size: 10px; transition: transform .18s; }
+  .mov-dest-btn.open .chev { transform: rotate(180deg); }
+  .mov-split {
+    margin: 8px 0 2px 47px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(15, 23, 42, .65); border: 1px solid rgba(34, 211, 238, .22);
+    display: flex; flex-direction: column; gap: 5px; font-size: 11.5px;
+  }
+  .mov-split[hidden] { display: none; }
+  .mov-split-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mov-split-row span { color: var(--mut); }
+  .mov-split-row b { font-size: 12px; white-space: nowrap; overflow: visible; text-overflow: clip; }
+  .mov-split-note { font-size: 10.5px; color: var(--acc-2); opacity: .9; border-top: 1px solid var(--border); padding-top: 4px; margin-top: 2px; }
   .mov-amt { text-align: right; flex: none; }
   .mov-amt b { display: block; font-size: 13px; }
   .mov-amt small { font-size: 11px; color: var(--mut); }
@@ -855,6 +918,7 @@
       </div>
     </div>
     <div class="wallets" id="wallets"></div>
+    <div class="pend-bs-wrap" id="sueldoPendBanner" hidden></div>
   </section>
 
   <!-- 3. DIEZMO DE ESTA SEMANA (20% DE CADA INGRESO) -->
@@ -1051,7 +1115,50 @@
   </select>
   <select id="deudaSel" hidden></select>
   <input id="desc" placeholder="Descripción (ej. Quincena, Venta iPhone 14, Propinas turno)" required>
-  <div class="dos">
+  <div id="ingMultiWrap" hidden style="display:flex;flex-direction:column;gap:8px">
+    <div class="f-modo-row" id="ingModoRow">
+      <button type="button" class="f-modo-btn on" data-ingmodo="simple">Una moneda</button>
+      <button type="button" class="f-modo-btn" data-ingmodo="multi">Varias monedas / %</button>
+    </div>
+    <div id="ingMultiBox" hidden style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28)">
+      <div class="sm-field" id="imTotalWrap">
+        <label for="imTotalUSD">Total del ingreso (USD)</label>
+        <input id="imTotalUSD" type="number" step="0.01" min="0" placeholder="Ej. 100" inputmode="decimal">
+      </div>
+      <div class="im-row" id="imRowUSD">
+        <span class="im-cur">USD</span>
+        <input id="imValUSD" type="number" step="0.01" min="0" placeholder="Monto USD" inputmode="decimal">
+        <input id="imPctUSD" class="im-pct" type="number" step="0.1" min="0" max="100" placeholder="%" inputmode="decimal">
+        <label class="im-pend-lbl"><input type="checkbox" id="imPendUSD">Pend.</label>
+      </div>
+      <div class="im-row" id="imRowCOP">
+        <span class="im-cur">COP</span>
+        <input id="imValCOP" type="number" step="100" min="0" placeholder="Monto COP" inputmode="decimal">
+        <input id="imPctCOP" class="im-pct" type="number" step="0.1" min="0" max="100" placeholder="%" inputmode="decimal">
+        <label class="im-pend-lbl"><input type="checkbox" id="imPendCOP">Pend.</label>
+      </div>
+      <div class="im-row" id="imRowBs">
+        <span class="im-cur">Bs</span>
+        <input id="imValBs" type="number" step="0.01" min="0" placeholder="Monto Bs" inputmode="decimal">
+        <input id="imPctBs" class="im-pct" type="number" step="0.1" min="0" max="100" placeholder="%" inputmode="decimal">
+        <label class="im-pend-lbl"><input type="checkbox" id="imPendBs">Pend.</label>
+      </div>
+      <div id="imFaltaRow" class="im-falta" hidden></div>
+      <select id="imBsSel"></select>
+      <div class="sm-grid" id="imTasasGrid">
+        <div class="sm-field">
+          <label for="imTasaCOP">Tasa COP (por 1 USD)</label>
+          <input id="imTasaCOP" type="number" step="any" min="0" inputmode="decimal">
+        </div>
+        <div class="sm-field" id="imTasaBsWrap">
+          <label for="imTasaBs">Tasa Bs (por 1 USD)</label>
+          <input id="imTasaBs" type="number" step="any" min="0" inputmode="decimal">
+        </div>
+      </div>
+      <p class="rule-note" id="ingMultiHint" style="margin:0"></p>
+    </div>
+  </div>
+  <div class="dos" id="montoRow">
     <input id="monto" type="number" step="0.01" min="0" placeholder="Monto" required inputmode="decimal">
     <select id="moneda"><option value="USD">Dólares (USD)</option><option value="COP">Pesos (COP)</option><option value="Bs">Bolívares (Bs)</option></select>
   </div>
@@ -1238,6 +1345,7 @@ if (!data) {
     fondosMovs: [],
     deudas: [],
     cambios: [],
+    sueldoPendientes: [],
     saldosIniciales: { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } },
     porcentajes: { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 },
     movs: []
@@ -1246,6 +1354,7 @@ if (!data) {
 if (!Array.isArray(data.fondosMovs)) data.fondosMovs = [];
 if (!Array.isArray(data.deudas)) data.deudas = [];
 if (!Array.isArray(data.cambios)) data.cambios = [];
+if (!Array.isArray(data.sueldoPendientes)) data.sueldoPendientes = [];
 if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
 if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
@@ -1301,39 +1410,58 @@ function baseDiezmoUSD(m) {
 }
 function redondearCOP(n) { return Math.round((Number(n) || 0) / 100) * 100; }
 function redondearMon(val, mon) { return mon === 'COP' ? redondearCOP(val) : Number(val.toFixed(2)); }
-function distribuirSueldo(movs, pctAhorro) {
-  const ing = { USD: 0, COP: 0, Bs: 0 };
-  let totalUSD = 0, hardUSD = 0;
+function distribuirSueldo(movs, pctAhorro, pendBsUSD = 0) {
+  const ingNorm = { USD: 0, COP: 0 };
+  const ingCob = { USD: 0, COP: 0 };
+  let ingBs = 0, totalUSD = 0, hardNormUSD = 0, hardCobUSD = 0;
   movs.forEach(m => {
     if (m.tipo === 'ingreso' && m.cat === 'Sueldo') {
       const usd = m.monto / m.tasa;
-      totalUSD += usd;
-      ing[m.moneda] += m.monto;
-      if (m.moneda !== 'Bs') hardUSD += usd;
+      const usdParaAhorro = (m.ahorroYaReservado && m.pendOrigUSD > 0) ? m.pendOrigUSD : usd;
+      totalUSD += usdParaAhorro;
+      if (m.moneda === 'Bs') {
+        ingBs += m.monto;
+      } else if (m.ahorroYaReservado) {
+        ingCob[m.moneda] += m.monto;
+        hardCobUSD += usd;
+      } else {
+        ingNorm[m.moneda] += m.monto;
+        hardNormUSD += usd;
+      }
     }
   });
-  const ahorroMetaUSD = totalUSD * pctAhorro;
-  const ratioHard = hardUSD > 0 ? Math.min(1, ahorroMetaUSD / hardUSD) : 0;
-  const ahorroHardUSD = hardUSD * ratioHard;
-  const ahorroCOP = redondearCOP(ing.COP * ratioHard);
-  const dispCOP = Math.max(0, ing.COP - ahorroCOP);
+  const ahorroMetaUSD = (totalUSD + Math.max(0, pendBsUSD || 0)) * pctAhorro;
+  const ratioNorm = hardNormUSD > 0 ? Math.min(1, ahorroMetaUSD / hardNormUSD) : 0;
+  const ahorroNormUSD = hardNormUSD * ratioNorm;
+  const faltaUSD = Math.max(0, ahorroMetaUSD - ahorroNormUSD);
+  const ratioCob = (hardCobUSD > 0 && faltaUSD > 0.005) ? Math.min(1, faltaUSD / hardCobUSD) : 0;
+  const ahorroHardUSD = ahorroNormUSD + hardCobUSD * ratioCob;
+  const ahorroCOPNorm = redondearCOP(ingNorm.COP * ratioNorm);
+  const ahorroCOPCob = redondearCOP(ingCob.COP * ratioCob);
+  const ahorroCOP = ahorroCOPNorm + ahorroCOPCob;
+  const dispCOP = Math.max(0, ingNorm.COP - ahorroCOPNorm) + Math.max(0, ingCob.COP - ahorroCOPCob);
   return {
     totalUSD,
+    ratioHard: ratioNorm,
+    ratioCob,
     ahorroUSD: ahorroHardUSD,
     ahorroMon: {
-      USD: ing.USD * ratioHard,
+      USD: ingNorm.USD * ratioNorm + ingCob.USD * ratioCob,
       COP: ahorroCOP
     },
     disp: {
-      USD: ing.USD * (1 - ratioHard),
+      USD: ingNorm.USD * (1 - ratioNorm) + ingCob.USD * (1 - ratioCob),
       COP: dispCOP,
-      Bs: ing.Bs
+      Bs: ingBs
     }
   };
 }
 function saldosDisponibles() {
   const pctAhorro = (data.porcentajes.ahorro || 0) / 100;
-  const dist = distribuirSueldo(data.movs, pctAhorro);
+  const pendBsUSD = (data.sueldoPendientes || [])
+    .filter(p => !p.cat || p.cat === 'Sueldo')
+    .reduce((s, p) => s + (Number(p.montoUSD) || 0), 0);
+  const dist = distribuirSueldo(data.movs, pctAhorro, pendBsUSD);
   const si = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
   const tasaBsRef = data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1;
   const billetera = {
@@ -1408,17 +1536,25 @@ function convertirDesdeUSD(usd, cur) {
 
 /* ---------- Tasas automáticas del día ---------- */
 async function actualizarTasasAuto() {
-  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas (BCV, Binance y Cúcuta)...';
-  let ok = 0, bcvDirecto = false, copCucutaOk = false, bcvFecha = '';
+  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas (Monitor Dólar Vzla y Cúcuta)...';
+  let ok = 0, monitorOk = false, bcvDirecto = false, copCucutaOk = false, bcvFecha = '';
   try {
-    const [rBcv, rDol, rEur, rBin, rCop] = await Promise.allSettled([
+    const [rMon, rBcv, rDol, rEur, rBin, rCop] = await Promise.allSettled([
+      fetch('https://monitordolarve.com/api/v1/tasas?web=1').then(r => r.ok ? r.json() : null),
       fetch(`./bcv.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
       fetch('https://ve.dolarapi.com/v1/dolares').then(r => r.json()),
       fetch('https://ve.dolarapi.com/v1/euros').then(r => r.json()),
       fetch('https://criptoya.com/api/binancep2p/usdt/ves').then(r => r.json()),
       fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json())
     ]);
-    if (rBcv.status === 'fulfilled' && rBcv.value && rBcv.value.usd > 0) {
+    if (rMon.status === 'fulfilled' && rMon.value && Array.isArray(rMon.value.tasas)) {
+      const byKey = {};
+      rMon.value.tasas.forEach(t => { if (t && t.clave && t.precio > 0) byKey[t.clave] = Number(Number(t.precio).toFixed(2)); });
+      if (byKey.bcv) { data.tasas.Bs['BCV Dólar'] = byKey.bcv; ok++; monitorOk = true; }
+      if (byKey.euro) { data.tasas.Bs['BCV Euro'] = byKey.euro; ok++; }
+      if (byKey.binance) { data.tasas.Bs['Binance'] = byKey.binance; ok++; }
+    }
+    if (!monitorOk && rBcv.status === 'fulfilled' && rBcv.value && rBcv.value.usd > 0) {
       data.tasas.Bs['BCV Dólar'] = Number(Number(rBcv.value.usd).toFixed(2)); ok++;
       if (rBcv.value.eur > 0) { data.tasas.Bs['BCV Euro'] = Number(Number(rBcv.value.eur).toFixed(2)); ok++; }
       bcvDirecto = true;
@@ -1430,17 +1566,17 @@ async function actualizarTasasAuto() {
       copCucutaOk = true;
       ok++;
     }
-    if (rDol.status === 'fulfilled' && Array.isArray(rDol.value)) {
+    if (!monitorOk && rDol.status === 'fulfilled' && Array.isArray(rDol.value)) {
       const bcv = rDol.value.find(x => x.fuente === 'oficial');
       const bin = rDol.value.find(x => x.fuente === 'paralelo');
       if (!bcvDirecto && bcv && bcv.promedio) { data.tasas.Bs['BCV Dólar'] = Number(bcv.promedio.toFixed(2)); ok++; }
       if (bin && bin.promedio) { data.tasas.Bs['Binance'] = Number(bin.promedio.toFixed(2)); ok++; }
     }
-    if (rBin.status === 'fulfilled' && rBin.value && rBin.value.bid && rBin.value.ask) {
+    if (!monitorOk && rBin.status === 'fulfilled' && rBin.value && rBin.value.bid && rBin.value.ask) {
       data.tasas.Bs['Binance'] = Number((((rBin.value.bid + rBin.value.ask) / 2)).toFixed(2));
       ok++;
     }
-    if (!bcvDirecto && rEur.status === 'fulfilled' && Array.isArray(rEur.value)) {
+    if (!monitorOk && !bcvDirecto && rEur.status === 'fulfilled' && Array.isArray(rEur.value)) {
       const eur = rEur.value.find(x => x.fuente === 'oficial');
       if (eur && eur.promedio) { data.tasas.Bs['BCV Euro'] = Number(eur.promedio.toFixed(2)); ok++; }
     }
@@ -1456,7 +1592,10 @@ async function actualizarTasasAuto() {
     mostrarTasas();
     render();
     const copTag = copCucutaOk ? 'Cúcuta (Cambios Salvador)' : 'COP';
-    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bcvDirecto ? `bcv.org.ve${bcvFecha ? ` (${bcvFecha})` : ''}` : 'BCV'} / Binance / ${copTag}`;
+    const bsTag = monitorOk
+      ? 'Monitor Dólar Vzla (BCV / Euro / Binance)'
+      : (bcvDirecto ? `bcv.org.ve${bcvFecha ? ` (${bcvFecha})` : ''} / Binance` : 'BCV / Binance');
+    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bsTag} · ${copTag}`;
   } else {
     $('tasasEstado').textContent = 'Usando últimas tasas guardadas (editable manualmente)';
   }
@@ -1529,19 +1668,49 @@ function recordatorioDeuda10() {
     if (m.tipo === 'ingreso' && m.cat === 'Sueldo') sueldoUSD += usd;
     if (m.tipo === 'egreso' && m.cat === 'Pago de deuda') pagadoPerUSD += usd;
   });
+  (data.sueldoPendientes || []).forEach(p => {
+    const pf = p.fecha || hoy();
+    if ((!p.cat || p.cat === 'Sueldo') && pf >= a && pf <= b) {
+      sueldoUSD += Number(p.montoUSD) || 0;
+    }
+  });
   const disp = Math.max(0, sueldoUSD * (pDeuda / 100) - pagadoPerUSD);
   if (disp <= 0.01) return null;
   return { tipo: 'abonar', pct: pDeuda, montoUSD: Math.min(disp, totalPend), deuda: primera };
 }
 function renderNotas() {
   const rec10 = recordatorioDeuda10();
+  const pendsIng = data.sueldoPendientes || [];
   const pend = data.notas.filter(n => !n.resuelta);
   const res = data.notas.filter(n => n.resuelta);
-  const totalPendCount = pend.length + (rec10 ? 1 : 0);
+  const totalPendCount = pend.length + pendsIng.length + (rec10 ? 1 : 0);
   $('secNotas').classList.toggle('vacia', totalPendCount === 0);
   $('notasCount').textContent = totalPendCount ? `${totalPendCount} pendiente${totalPendCount > 1 ? 's' : ''}` : 'Al día ✓';
   $('btnVerResueltas').hidden = res.length === 0;
   $('btnVerResueltas').textContent = mostrarResueltas ? `Ocultar (${res.length})` : `Resueltas (${res.length})`;
+
+  const pendIngHtml = pendsIng.map(p => {
+    const pCat = p.cat || 'Sueldo';
+    const pMon = p.moneda || 'Bs';
+    const pMontoTxt = p.monto > 0 ? `${fmt(p.monto)} ${pMon}` : `~$${fmt(p.montoUSD)} USD en ${pMon}`;
+    const subTxt = pCat === 'Sueldo' ? 'Ahorro y diezmo ya reservados · se quita al cobrar' : 'Diezmo ya reservado · se quita al cobrar';
+    return `
+    <div class="nota-item" style="border-color:rgba(251,191,36,.42)">
+      <span class="nota-check" style="border-color:rgba(251,191,36,.55);color:#FDE68A;font-size:10px;font-weight:700;cursor:default">${esc(pMon)}</span>
+      <div class="nota-body">
+        <div class="nota-txt">Pendiente (${esc(pCat)}): <b class="num blur-amt">${pMontoTxt}</b>${p.desc ? ` · ${esc(p.desc)}` : ''}</div>
+        <div class="nota-meta">
+          <span class="nota-tag Pendiente">Pendiente</span>
+          <span>${bonito(p.fecha || hoy())}</span>
+          <span class="nota-auto">${subTxt}</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="pend-bs-btn" data-cobrar-pend="${p.id}">Cobrar</button>
+        <button type="button" class="del-btn" data-del-pend="${p.id}" title="Quitar pendiente">×</button>
+      </div>
+    </div>`;
+  }).join('');
 
   const factor = convertirDesdeUSD(1, displayCur);
   const rec10Html = rec10 ? (rec10.tipo === 'saldada' ? `
@@ -1583,7 +1752,7 @@ function renderNotas() {
       </div>
       <button type="button" class="del-btn" data-del-nota="${n.id}">×</button>
     </div>`;
-  $('notasPendientes').innerHTML = rec10Html + pend.map(row).join('');
+  $('notasPendientes').innerHTML = pendIngHtml + rec10Html + pend.map(row).join('');
   $('notasResueltas').hidden = !mostrarResueltas || res.length === 0;
   $('notasResueltas').innerHTML = res.map(row).join('');
 }
@@ -1605,12 +1774,15 @@ function render() {
   // 1. Billeteras disponibles (saldo real acumulado en mano, sincronizado con validaciones)
   const P = data.porcentajes;
   const pctAhorro = (P.ahorro || 0) / 100;
-  const distPer = distribuirSueldo(listaPeriodo, pctAhorro);
+  const pendSueldoPerUSD = (data.sueldoPendientes || [])
+    .filter(p => (!p.cat || p.cat === 'Sueldo') && (p.fecha || hoy()) >= a && (p.fecha || hoy()) <= b)
+    .reduce((s, p) => s + (Number(p.montoUSD) || 0), 0);
+  const distPer = distribuirSueldo(listaPeriodo, pctAhorro, pendSueldoPerUSD);
   const sReal = saldosDisponibles();
   const billetera = sReal.billetera;
   const ingDispMon = { USD: distPer.disp.USD, COP: distPer.disp.COP, Bs: distPer.disp.Bs };
   const egrBalMon = { USD: 0, COP: 0, Bs: 0 };
-  const sueldoTotalUSD = distPer.totalUSD;
+  const sueldoTotalUSD = distPer.totalUSD + pendSueldoPerUSD;
   let gastadoFijos = 0, gastadoDisfrute = 0, gastadoDiezmoSueldo = 0, gastadoDeudas = 0;
 
   listaPeriodo.forEach(m => {
@@ -1638,6 +1810,10 @@ function render() {
       </div>
     </button>`).join('');
 
+  const pendEl = $('sueldoPendBanner');
+  pendEl.hidden = true;
+  pendEl.innerHTML = '';
+
   // 2. Diezmo de ESTA SEMANA (20% de CADA ingreso: Sueldo, Ventas de iPhones, Propinas)
   const [sa, sb] = rango(refStr, 'semana');
   $('diezmoRango').textContent = `${bonito(sa)} – ${bonito(sb)}`;
@@ -1652,6 +1828,16 @@ function render() {
       diezmoPagadoSem += usd;
       const ori = (m.origen === 'inversion' || m.origen === 'ahorros') ? m.origen : 'balance';
       pagadoOri[ori] += usd;
+    }
+  });
+  (data.sueldoPendientes || []).forEach(p => {
+    const pf = p.fecha || hoy();
+    if (pf >= sa && pf <= sb) {
+      const pCat = p.cat || 'Sueldo';
+      const baseP = (pCat === 'Ventas de iPhones' && p.costo > 0 && p.tasa > 0)
+        ? Math.max(0, (p.monto || 0) - p.costo) / p.tasa
+        : (Number(p.montoUSD) || (p.tasa > 0 ? (p.monto || 0) / p.tasa : 0));
+      ingSem[pCat] = (ingSem[pCat] || 0) + baseP;
     }
   });
   const totalIngSem = Object.values(ingSem).reduce((s, v) => s + v, 0);
@@ -1830,8 +2016,11 @@ function render() {
   const refAnio = refStr.slice(0, 4);
   const [ma, mb] = resumenModo === 'anio' ? [`${refAnio}-01-01`, `${refAnio}-12-31`] : rango(refStr, 'mes');
   const mesMovs = data.movs.filter(m => m.fecha >= ma && m.fecha <= mb);
-  const distMes = distribuirSueldo(mesMovs, pctAhorro);
-  let mSueldo = 0, mIphone = 0, mPropina = 0, mInvEgr = 0, mGastos = 0;
+  const pendSueldoMesUSD = (data.sueldoPendientes || [])
+    .filter(p => (!p.cat || p.cat === 'Sueldo') && (p.fecha || hoy()) >= ma && (p.fecha || hoy()) <= mb)
+    .reduce((s, p) => s + (Number(p.montoUSD) || 0), 0);
+  const distMes = distribuirSueldo(mesMovs, pctAhorro, pendSueldoMesUSD);
+  let mSueldo = pendSueldoMesUSD, mIphone = 0, mPropina = 0, mInvEgr = 0, mGastos = 0;
   const porMes = {};
   mesMovs.forEach(m => {
     const usd = m.tipo === 'egreso' ? usdNeto(m) : (m.monto / m.tasa);
@@ -1870,7 +2059,10 @@ function render() {
   }
 
   // 4. Fondos acumulados totales (histórico completo + saldo inicial, fuera del Balance)
-  const distAll = distribuirSueldo(data.movs, pctAhorro);
+  const pendSueldoAllUSD = (data.sueldoPendientes || [])
+    .filter(p => !p.cat || p.cat === 'Sueldo')
+    .reduce((s, p) => s + (Number(p.montoUSD) || 0), 0);
+  const distAll = distribuirSueldo(data.movs, pctAhorro, pendSueldoAllUSD);
   const siF = data.saldosIniciales || { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
   const siAhoUSD = (siF.ahorros.USD || 0) + ((siF.ahorros.COP || 0) / data.tasas.COP);
   const siInvUSD = (siF.inversion.USD || 0) + ((siF.inversion.COP || 0) / data.tasas.COP) + ((siF.inversion.Bs || 0) / tasaBsRef);
@@ -2007,7 +2199,11 @@ function render() {
   const destLabel = m => {
     if (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones') return '→ Fondo Inversión';
     if (m.tipo === 'ingreso' && m.cat === 'Propinas') return '→ Fondo Ahorros';
-    if (m.tipo === 'ingreso' && m.cat === 'Sueldo') return `${100 - (P.ahorro || 0)}% Balance · ${P.ahorro || 0}% Ahorro`;
+    if (m.tipo === 'ingreso' && m.cat === 'Sueldo') {
+      if (m.moneda === 'Bs') return '→ 100% Billetera Bs';
+      if (m.ahorroYaReservado && !(distAll.ratioCob > 0.001)) return `→ 100% Billetera ${m.moneda} (ahorro ya reservado)`;
+      return '→ Billetera + Fondo Ahorros';
+    }
     if (m.tipo === 'egreso' && m.cat === 'Inversión') return '← Fondo Inversión';
     if (m.tipo === 'egreso' && m.cat === 'Diezmo' && m.origen === 'inversion') return '← Fondo Inversión';
     if (m.tipo === 'egreso' && m.cat === 'Diezmo' && m.origen === 'ahorros') return '← Fondo Ahorros';
@@ -2017,22 +2213,38 @@ function render() {
   $('lista').innerHTML = filtrados.length ? filtrados.map(m => {
     const ing = m.tipo === 'ingreso';
     const cls = ing ? 'ing' : 'egr';
+    const rH = m.ahorroYaReservado ? (distAll.ratioCob || 0) : (distAll.ratioHard || 0);
+    const esSueldoDiv = ing && m.cat === 'Sueldo' && m.moneda !== 'Bs' && (!m.ahorroYaReservado || rH > 0.001);
+    const ahoM = esSueldoDiv ? (m.moneda === 'COP' ? redondearCOP(m.monto * rH) : m.monto * rH) : 0;
+    const bilM = esSueldoDiv ? Math.max(0, m.monto - ahoM) : 0;
+    const destEl = esSueldoDiv
+      ? `<button type="button" class="mov-dest mov-dest-btn" data-mov-split="${m.id}" aria-expanded="false">${destLabel(m)} <span class="chev">▾</span></button>`
+      : `<span class="mov-dest">${destLabel(m)}</span>`;
+    const splitEl = esSueldoDiv ? `
+      <div class="mov-split num blur-amt" id="movSplit_${m.id}" hidden>
+        <div class="mov-split-row"><span>Billetera ${m.moneda}</span><b>${fmt(bilM)} ${m.moneda}${m.moneda !== 'USD' ? ` (≈ $${fmt(bilM / m.tasa)})` : ''}</b></div>
+        <div class="mov-split-row"><span>Fondo de Ahorros</span><b style="color:var(--ing)">${fmt(ahoM)} ${m.moneda}${m.moneda !== 'USD' ? ` (≈ $${fmt(ahoM / m.tasa)})` : ''}</b></div>
+        ${rH > pctAhorro + 0.001 ? `<div class="mov-split-note">Incluye la reserva del ${P.ahorro}% de ahorro correspondiente a tu parte en Bs</div>` : ''}
+      </div>` : '';
     return `
       <div class="mov">
-        <span class="mov-ico ${cls}">${icono(m.tipo, m.cat)}</span>
-        <div class="mov-info">
-          <b>${esc(m.desc)}</b>
-          <div class="mov-meta">
-            <span class="mov-chip">${esc(m.cat)}</span>
-            <span class="mov-dest">${destLabel(m)}</span>
-            <span>${bonito(m.fecha)}</span>
+        <div class="mov-main">
+          <span class="mov-ico ${cls}">${icono(m.tipo, m.cat)}</span>
+          <div class="mov-info">
+            <b>${esc(m.desc)}</b>
+            <div class="mov-meta">
+              <span class="mov-chip">${esc(m.cat)}</span>
+              ${destEl}
+              <span>${bonito(m.fecha)}</span>
+            </div>
           </div>
+          <div class="mov-amt ${cls} num blur-amt">
+            <b>${ing ? '+' : '-'}${fmt(m.monto)} ${m.moneda}</b>
+            <small>${m.vuelto && m.vuelto.monto > 0 ? `Vuelto +${fmt(m.vuelto.monto)} ${m.vuelto.moneda} · Neto ≈ ${fmt(usdNeto(m))} USD` : (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones' && m.costo > 0 ? `Costo ${fmt(m.costo)} ${m.moneda} · Ganancia ${fmt(Math.max(0, m.monto - m.costo))} ${m.moneda}` : `≈ ${fmt(m.monto / m.tasa)} USD`)}</small>
+          </div>
+          <button type="button" class="del-btn" data-del="${m.id}">×</button>
         </div>
-        <div class="mov-amt ${cls} num blur-amt">
-          <b>${ing ? '+' : '-'}${fmt(m.monto)} ${m.moneda}</b>
-          <small>${m.vuelto && m.vuelto.monto > 0 ? `Vuelto +${fmt(m.vuelto.monto)} ${m.vuelto.moneda} · Neto ≈ ${fmt(usdNeto(m))} USD` : (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones' && m.costo > 0 ? `Costo ${fmt(m.costo)} ${m.moneda} · Ganancia ${fmt(Math.max(0, m.monto - m.costo))} ${m.moneda}` : `≈ ${fmt(m.monto / m.tasa)} USD`)}</small>
-        </div>
-        <button type="button" class="del-btn" data-del="${m.id}">×</button>
+        ${splitEl}
       </div>`;
   }).join('') : '<p class="vacio">No hay movimientos en este periodo.</p>';
   renderNotas();
@@ -2078,6 +2290,10 @@ function llenarCats() {
   $('costoInvWrap').hidden = !esVentaIphone;
   if (!esVentaIphone) $('costoInv').value = '';
   actualizarCostoInvUI();
+  const esIngreso = tipoActual === 'ingreso';
+  $('ingMultiWrap').hidden = !esIngreso || !!formPendienteId;
+  if (!esIngreso || formPendienteId) ingModo = 'simple';
+  actualizarIngMultiUI();
   const saleDeFondoMov = catActual === 'Inversión' || (esDiezmo && ($('origenDiezmo').value === 'inversion' || $('origenDiezmo').value === 'ahorros'));
   const permiteVuelto = tipoActual === 'egreso' && !saleDeFondoMov;
   $('vueltoWrap').hidden = !permiteVuelto;
@@ -2087,13 +2303,187 @@ function llenarCats() {
   }
   actualizarVueltoUI();
 }
+let formPendienteId = null;
+let ingModo = 'simple';
+function tasasIngMulti() {
+  const bNom = $('imBsSel').value || nombresBs()[0];
+  const tBsDef = data.tasas.Bs[bNom] || Object.values(data.tasas.Bs)[0] || 1;
+  const tBsIn = parseFloat($('imTasaBs').value);
+  const tBs = (tBsIn > 0) ? tBsIn : tBsDef;
+  const tCopIn = parseFloat($('imTasaCOP').value);
+  const tCop = (tCopIn > 0) ? tCopIn : (data.tasas.COP || 1);
+  return { bNom, tBs, tCop };
+}
+function monedasActivasMulti() {
+  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+  return soloUsdCop ? ['USD', 'COP'] : ['USD', 'COP', 'Bs'];
+}
+function calcularPartesIngMulti() {
+  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+  const { bNom, tBs, tCop } = tasasIngMulti();
+  const u = parseFloat($('imValUSD').value) || 0;
+  const c = parseFloat($('imValCOP').value) || 0;
+  const b = soloUsdCop ? 0 : (parseFloat($('imValBs').value) || 0);
+  const pU = parseFloat($('imPctUSD').value) || 0;
+  const pC = parseFloat($('imPctCOP').value) || 0;
+  const pB = soloUsdCop ? 0 : (parseFloat($('imPctBs').value) || 0);
+  const totRefUSD = parseFloat($('imTotalUSD').value) || 0;
+  const partes = [
+    { moneda: 'USD', monto: u, usd: u, pct: pU, tasa: 1, tasaNombre: null, pend: $('imPendUSD').checked },
+    { moneda: 'COP', monto: c, usd: c / tCop, pct: pC, tasa: tCop, tasaNombre: null, pend: $('imPendCOP').checked }
+  ];
+  if (!soloUsdCop) {
+    partes.push({ moneda: 'Bs', monto: b, usd: b / tBs, pct: pB, tasa: tBs, tasaNombre: bNom, pend: $('imPendBs').checked });
+  }
+  const asigUSD = partes.reduce((s, p) => s + p.usd, 0);
+  const pctSum = Number(partes.reduce((s, p) => s + p.pct, 0).toFixed(2));
+  return { partes, soloUsdCop, totRefUSD, asigUSD, pctSum, tBs, tCop, bNom };
+}
+function syncDesdePct(mon) {
+  const mons = monedasActivasMulti();
+  const otrosPct = mons.filter(m => m !== mon).reduce((s, m) => s + (parseFloat($('imPct' + m).value) || 0), 0);
+  const maxPct = Math.max(0, Number((100 - otrosPct).toFixed(1)));
+  let pct = parseFloat($('imPct' + mon).value);
+  if (isNaN(pct) || pct < 0) pct = 0;
+  if (pct > maxPct) {
+    pct = maxPct;
+    $('imPct' + mon).value = pct > 0 ? pct : '';
+  }
+  const tot = parseFloat($('imTotalUSD').value) || 0;
+  const { tBs, tCop } = tasasIngMulti();
+  if (tot > 0) {
+    const usdParte = tot * (pct / 100);
+    if (pct <= 0) {
+      $('imVal' + mon).value = '';
+    } else if (mon === 'USD') {
+      $('imValUSD').value = Number(usdParte.toFixed(2));
+    } else if (mon === 'COP') {
+      $('imValCOP').value = redondearCOP(usdParte * tCop);
+    } else {
+      $('imValBs').value = Number((usdParte * tBs).toFixed(2));
+    }
+  }
+  actualizarIngMultiUI();
+}
+function syncDesdeMonto(mon) {
+  const tot = parseFloat($('imTotalUSD').value) || 0;
+  const { tBs, tCop } = tasasIngMulti();
+  const val = parseFloat($('imVal' + mon).value) || 0;
+  if (tot > 0) {
+    const mons = monedasActivasMulti();
+    const otrosPct = mons.filter(m => m !== mon).reduce((s, m) => s + (parseFloat($('imPct' + m).value) || 0), 0);
+    const maxPct = Math.max(0, Number((100 - otrosPct).toFixed(1)));
+    const usdParte = mon === 'USD' ? val : (mon === 'COP' ? val / tCop : val / tBs);
+    let pct = val > 0 ? Number(((usdParte / tot) * 100).toFixed(1)) : 0;
+    if (pct > maxPct) {
+      pct = maxPct;
+      const usdCap = tot * (pct / 100);
+      $('imVal' + mon).value = pct <= 0 ? '' : (mon === 'USD' ? Number(usdCap.toFixed(2)) : (mon === 'COP' ? redondearCOP(usdCap * tCop) : Number((usdCap * tBs).toFixed(2))));
+    }
+    $('imPct' + mon).value = pct > 0 ? pct : '';
+  }
+  actualizarIngMultiUI();
+}
+function syncDesdeTotal() {
+  const tot = parseFloat($('imTotalUSD').value) || 0;
+  const { tBs, tCop } = tasasIngMulti();
+  if (tot > 0) {
+    monedasActivasMulti().forEach(mon => {
+      const pct = parseFloat($('imPct' + mon).value) || 0;
+      const val = parseFloat($('imVal' + mon).value) || 0;
+      if (pct > 0) {
+        const usdParte = tot * (pct / 100);
+        $('imVal' + mon).value = mon === 'USD' ? Number(usdParte.toFixed(2)) : (mon === 'COP' ? redondearCOP(usdParte * tCop) : Number((usdParte * tBs).toFixed(2)));
+      } else if (val > 0) {
+        const usdParte = mon === 'USD' ? val : (mon === 'COP' ? val / tCop : val / tBs);
+        $('imPct' + mon).value = Number(Math.min(100, (usdParte / tot) * 100).toFixed(1));
+      }
+    });
+  }
+  actualizarIngMultiUI();
+}
+function actualizarIngMultiUI() {
+  const showWrap = !$('ingMultiWrap').hidden;
+  const multiOn = showWrap && ingModo === 'multi';
+  document.querySelectorAll('#ingModoRow .f-modo-btn').forEach(b => b.classList.toggle('on', b.dataset.ingmodo === ingModo));
+  $('ingMultiBox').hidden = !multiOn;
+  $('montoRow').hidden = multiOn;
+  $('monto').required = !multiOn;
+  if (multiOn) {
+    $('bsSel').hidden = true;
+    $('tasa').hidden = true;
+    const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+    $('imRowBs').hidden = soloUsdCop;
+    $('imBsSel').hidden = soloUsdCop;
+    $('imTasaBsWrap').hidden = soloUsdCop;
+    if (soloUsdCop) { $('imValBs').value = ''; $('imPctBs').value = ''; $('imPendBs').checked = false; }
+    const cur = nombresBs().includes($('imBsSel').value) ? $('imBsSel').value : nombresBs()[0];
+    $('imBsSel').innerHTML = nombresBs().map(n => `<option value="${esc(n)}">Tasa Bs: ${esc(n)} (${data.tasas.Bs[n]})</option>`).join('');
+    $('imBsSel').value = cur;
+    if (!parseFloat($('imTasaCOP').value)) $('imTasaCOP').value = data.tasas.COP;
+    if (!parseFloat($('imTasaBs').value)) $('imTasaBs').value = data.tasas.Bs[cur] || '';
+
+    const { partes, totRefUSD, asigUSD, pctSum, tBs, tCop } = calcularPartesIngMulti();
+    const faltaEl = $('imFaltaRow');
+    const faltaPct = Number((100 - pctSum).toFixed(1));
+    if (totRefUSD > 0 || pctSum > 0) {
+      const faltaUSD = Math.max(0, totRefUSD - asigUSD);
+      faltaEl.hidden = false;
+      faltaEl.classList.remove('ok', 'over');
+      if (faltaPct > 0.05) {
+        const btns = ['USD', 'COP'].concat(soloUsdCop ? [] : ['Bs'])
+          .map(m => `<button type="button" class="im-fill-btn" data-imfill="${m}">+${m}</button>`).join('');
+        const usdTxt = totRefUSD > 0 ? ` ($${fmt(faltaUSD)} USD)` : '';
+        faltaEl.innerHTML = `<span>Falta: <b>${faltaPct}%${usdTxt}</b></span><span class="im-fill-acts">${btns}</span>`;
+      } else if (faltaPct < -0.05) {
+        faltaEl.classList.add('over');
+        faltaEl.innerHTML = `<span>Los porcentajes no pueden pasar de <b>100%</b> (actual: ${pctSum}%).</span>`;
+      } else {
+        faltaEl.classList.add('ok');
+        faltaEl.innerHTML = `<span>Completo: <b>100%</b>${totRefUSD > 0 ? ` ($${fmt(totRefUSD)} USD)` : ''}</span>`;
+      }
+    } else {
+      faltaEl.hidden = true;
+      faltaEl.innerHTML = '';
+    }
+
+    const recPartes = partes.filter(p => !p.pend && p.monto > 0);
+    const pendPartes = partes.filter(p => p.pend && p.monto > 0);
+    const recUSD = recPartes.reduce((s, p) => s + p.usd, 0);
+    const pendUSD = pendPartes.reduce((s, p) => s + p.usd, 0);
+    const hardRecUSD = recPartes.filter(p => p.moneda !== 'Bs').reduce((s, p) => s + p.usd, 0);
+    if (asigUSD > 0) {
+      const pendDet = pendPartes.map(p => `${fmt(p.monto)} ${p.moneda}`).join(' + ');
+      let msg = `Recibido hoy: $${fmt(recUSD)} USD`;
+      if (pendUSD > 0) msg += ` · Pendiente: $${fmt(pendUSD)} USD (${pendDet})`;
+      if (catActual === 'Sueldo') {
+        const pctAh = data.porcentajes.ahorro || 0;
+        const baseSueldo = totRefUSD > 0 ? totRefUSD : asigUSD;
+        const metaAh = baseSueldo * (pctAh / 100);
+        const apartarHoy = Math.min(hardRecUSD, metaAh);
+        msg += ` · Fondo de Ahorros (${pctAh}% en USD/COP): $${fmt(apartarHoy)} USD.`;
+      }
+      $('ingMultiHint').textContent = msg;
+    } else {
+      $('ingMultiHint').textContent = 'Pon el total en USD y el % (o monto) en cada moneda hasta completar exacto 100%. Marca Pend. en lo que aún no te pagan.';
+    }
+  } else {
+    $('tasa').hidden = false;
+    $('bsSel').hidden = $('moneda').value !== 'Bs';
+    $('ingMultiHint').textContent = '';
+  }
+  actualizarCostoInvUI();
+}
 function actualizarCostoInvUI() {
   if ($('costoInvWrap').hidden) { $('costoInvHint').textContent = ''; return; }
-  const mon = $('moneda').value;
-  const venta = parseFloat($('monto').value) || 0;
+  const multiOn = !$('ingMultiWrap').hidden && ingModo === 'multi';
+  const mon = multiOn ? 'USD' : $('moneda').value;
+  const venta = multiOn
+    ? calcularPartesIngMulti().asigUSD
+    : (parseFloat($('monto').value) || 0);
   const costo = parseFloat($('costoInv').value) || 0;
   if (venta > 0 && costo > 0) {
-    if (costo > venta) {
+    if (costo > venta + 0.005) {
       $('costoInvHint').textContent = 'El costo no puede ser mayor que el monto de la venta.';
     } else {
       const gan = venta - costo;
@@ -2102,7 +2492,9 @@ function actualizarCostoInvUI() {
   } else if (venta > 0) {
     $('costoInvHint').textContent = `Si no pones costo, el 20% de diezmo (${fmt(venta * 0.20)} ${mon}) se calcula sobre los ${fmt(venta)} ${mon}.`;
   } else {
-    $('costoInvHint').textContent = 'Pon cuánto invertiste en este equipo (ej. 200) para que el 20% de diezmo salga solo de la ganancia.';
+    $('costoInvHint').textContent = multiOn
+      ? 'Pon el costo total del equipo en USD (ej. 200) para que el 20% de diezmo salga solo de la ganancia.'
+      : 'Pon cuánto invertiste en este equipo (ej. 200) para que el 20% de diezmo salga solo de la ganancia.';
   }
 }
 function tasaDeMoneda(m, bsNom) {
@@ -2164,18 +2556,42 @@ function cargarTasa(autoConvert = false) {
   formPrevTasa = newTasa;
   actualizarCostoInvUI();
 }
-function abrirHoja(presetTipo, presetCat, presetMonto, presetDesc, presetMoneda, presetOrigen, presetDeudaId) {
+function abrirHoja(presetTipo, presetCat, presetMonto, presetDesc, presetMoneda, presetOrigen, presetDeudaId, presetPendId, presetCosto, presetFecha) {
+  formPendienteId = presetPendId || null;
+  ingModo = 'simple';
   if (presetTipo) { tipoActual = presetTipo; $('form').dataset.tipo = presetTipo; }
   if (presetCat) catActual = presetCat;
   if (presetMoneda) $('moneda').value = presetMoneda;
   if (presetOrigen) $('origenDiezmo').value = presetOrigen;
+  $('imTotalUSD').value = '';
+  $('imValUSD').value = ''; $('imValCOP').value = ''; $('imValBs').value = '';
+  $('imPctUSD').value = ''; $('imPctCOP').value = ''; $('imPctBs').value = '';
+  $('imPendUSD').checked = false; $('imPendCOP').checked = false; $('imPendBs').checked = false;
+  $('imTasaCOP').value = data.tasas.COP;
+  const defBs = nombresBs()[0];
+  $('imTasaBs').value = data.tasas.Bs[defBs] || '';
   llenarCats();
   if (presetDeudaId) $('deudaSel').value = String(presetDeudaId);
   cargarTasa(false);
-  $('fecha').value = hoy();
+  if (formPendienteId) {
+    const pCob = (data.sueldoPendientes || []).find(x => x.id === formPendienteId);
+    if (pCob) {
+      if ($('moneda').value === 'Bs' && pCob.tasaNombre && nombresBs().includes(pCob.tasaNombre)) {
+        $('bsSel').value = pCob.tasaNombre;
+      }
+      if (pCob.tasa > 0 && $('moneda').value !== 'USD') {
+        $('tasa').value = pCob.tasa;
+        formPrevTasa = pCob.tasa;
+      } else if ($('moneda').value === 'Bs' && pCob.tasaNombre && data.tasas.Bs[pCob.tasaNombre]) {
+        $('tasa').value = data.tasas.Bs[pCob.tasaNombre];
+        formPrevTasa = data.tasas.Bs[pCob.tasaNombre];
+      }
+    }
+  }
+  $('fecha').value = presetFecha || hoy();
   $('monto').value = presetMonto || '';
   $('desc').value = presetDesc || '';
-  $('costoInv').value = '';
+  $('costoInv').value = presetCosto > 0 ? presetCosto : '';
   actualizarCostoInvUI();
   $('tieneVuelto').checked = false;
   $('vueltoMonto').value = '';
@@ -2410,6 +2826,28 @@ $('secNotas').addEventListener('click', e => {
     }
     return;
   }
+  const bDelPend = e.target.closest('[data-del-pend]');
+  if (bDelPend) {
+    const pid = +bDelPend.dataset.delPend;
+    data.sueldoPendientes = (data.sueldoPendientes || []).filter(p => p.id !== pid);
+    guardar(); renderNotas(); render();
+    return;
+  }
+  const bCobPend = e.target.closest('[data-cobrar-pend]');
+  if (bCobPend) {
+    const pid = +bCobPend.dataset.cobrarPend;
+    const p = (data.sueldoPendientes || []).find(x => x.id === pid);
+    if (!p) return;
+    const pCat = p.cat || 'Sueldo';
+    const pMon = p.moneda || 'Bs';
+    let montoSug = p.monto || 0;
+    if (pMon === 'Bs' && p.montoUSD > 0) {
+      const tBs = (p.tasa > 0) ? p.tasa : (data.tasas.Bs[p.tasaNombre] || data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1);
+      montoSug = Number((p.montoUSD * tBs).toFixed(2));
+    }
+    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy());
+    return;
+  }
   const del = e.target.closest('[data-del-nota]');
   if (del) {
     if (!confirm('¿Eliminar esta nota?')) return;
@@ -2437,7 +2875,20 @@ $('filterBar').addEventListener('click', e => {
 });
 $('buscador').addEventListener('input', render);
 $('ref').addEventListener('change', render);
-$('lista').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; if (!confirm('¿Eliminar este movimiento?')) return; data.movs = data.movs.filter(m => m.id !== +b.dataset.del); guardar(); renderNotas(); render(); });
+$('lista').addEventListener('click', e => {
+  const sp = e.target.closest('[data-mov-split]');
+  if (sp) {
+    const box = document.getElementById('movSplit_' + sp.dataset.movSplit);
+    if (box) {
+      const open = box.hidden;
+      box.hidden = !open;
+      sp.classList.toggle('open', open);
+      sp.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    return;
+  }
+  const b = e.target.closest('[data-del]'); if (!b) return; if (!confirm('¿Eliminar este movimiento?')) return; data.movs = data.movs.filter(m => m.id !== +b.dataset.del); guardar(); renderNotas(); render();
+});
 $('btnSyncTasas').addEventListener('click', actualizarTasasAuto);
 $('tasasGrid').addEventListener('input', e => {
   const i = e.target.closest('input[data-t]'); if (!i) return;
@@ -2744,6 +3195,7 @@ $('importFile').addEventListener('change', e => {
       if (!data.fondosMovs) data.fondosMovs = [];
       if (!data.deudas) data.deudas = [];
       if (!Array.isArray(data.cambios)) data.cambios = [];
+      if (!Array.isArray(data.sueldoPendientes)) data.sueldoPendientes = [];
       if (!data.saldosIniciales) data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
       if (!data.porcentajes) data.porcentajes = { fijos: 15, disfrute: 20, ahorro: 35, diezmo: 20, deudas: 10 };
       guardar();
@@ -2764,6 +3216,7 @@ $('btnResetData').addEventListener('click', () => {
   data.movs = [];
   data.fondosMovs = [];
   data.cambios = [];
+  data.sueldoPendientes = [];
   data.deudas = [];
   data.notas = [];
   data.saldosIniciales = { billetera: { USD: 0, COP: 0, Bs: 0 }, ahorros: { USD: 0, COP: 0 }, inversion: { USD: 0, COP: 0, Bs: 0 } };
@@ -2788,9 +3241,119 @@ $('vueltoMoneda').addEventListener('change', actualizarVueltoUI);
 $('vueltoMonto').addEventListener('input', actualizarVueltoUI);
 $('vueltoBsSel').addEventListener('change', actualizarVueltoUI);
 $('origenDiezmo').addEventListener('change', llenarCats);
+$('ingModoRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-ingmodo]');
+  if (!b) return;
+  ingModo = b.dataset.ingmodo;
+  actualizarIngMultiUI();
+});
+$('imTotalUSD').addEventListener('input', syncDesdeTotal);
+['USD', 'COP', 'Bs'].forEach(mon => {
+  $('imVal' + mon).addEventListener('input', () => syncDesdeMonto(mon));
+  $('imPct' + mon).addEventListener('input', () => syncDesdePct(mon));
+});
+['imPendUSD', 'imPendCOP', 'imPendBs'].forEach(id => $(id).addEventListener('change', actualizarIngMultiUI));
+$('imBsSel').addEventListener('change', () => {
+  const n = $('imBsSel').value;
+  if (data.tasas.Bs[n]) $('imTasaBs').value = data.tasas.Bs[n];
+  syncDesdeTotal();
+});
+$('imTasaCOP').addEventListener('input', syncDesdeTotal);
+$('imTasaBs').addEventListener('input', syncDesdeTotal);
+$('imFaltaRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-imfill]');
+  if (!b) return;
+  const mon = b.dataset.imfill;
+  const { pctSum } = calcularPartesIngMulti();
+  const faltaPct = Math.max(0, Number((100 - pctSum).toFixed(1)));
+  if (faltaPct <= 0) return;
+  const prevPct = parseFloat($('imPct' + mon).value) || 0;
+  $('imPct' + mon).value = Number((prevPct + faltaPct).toFixed(1));
+  syncDesdePct(mon);
+});
+$('sueldoPendBanner').addEventListener('click', e => {
+  const bDel = e.target.closest('[data-del-pend]');
+  if (bDel) {
+    const id = +bDel.dataset.delPend;
+    data.sueldoPendientes = (data.sueldoPendientes || []).filter(p => p.id !== id);
+    guardar(); render();
+    return;
+  }
+  const bCob = e.target.closest('[data-cobrar-pend]');
+  if (bCob) {
+    const id = +bCob.dataset.cobrarPend;
+    const p = (data.sueldoPendientes || []).find(x => x.id === id);
+    if (!p) return;
+    const pCat = p.cat || 'Sueldo';
+    const pMon = p.moneda || 'Bs';
+    let montoSug = p.monto || 0;
+    if (pMon === 'Bs' && p.montoUSD > 0) {
+      const tBs = (p.tasa > 0) ? p.tasa : (data.tasas.Bs[p.tasaNombre] || data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1);
+      montoSug = Number((p.montoUSD * tBs).toFixed(2));
+    }
+    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy());
+  }
+});
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   $('formErr').hidden = true;
+  if (tipoActual === 'ingreso' && !$('ingMultiWrap').hidden && ingModo === 'multi') {
+    const { partes, totRefUSD, asigUSD, pctSum, tCop } = calcularPartesIngMulti();
+    if (!totRefUSD || totRefUSD <= 0) {
+      $('formErr').textContent = 'Escribe el total del ingreso en USD.';
+      $('formErr').hidden = false;
+      return;
+    }
+    if (Math.abs(pctSum - 100) > 0.05) {
+      $('formErr').textContent = pctSum < 100
+        ? `Los porcentajes deben sumar exacto 100% (te falta ${Number((100 - pctSum).toFixed(1))}%).`
+        : `Los porcentajes no pueden pasar de 100% (actualmente suman ${pctSum}%).`;
+      $('formErr').hidden = false;
+      return;
+    }
+    const activas = partes.filter(p => p.monto > 0);
+    if (!activas.length) {
+      $('formErr').textContent = 'Escribe al menos un porcentaje mayor a 0.';
+      $('formErr').hidden = false;
+      return;
+    }
+    const costoTotalUSD = (catActual === 'Ventas de iPhones') ? (parseFloat($('costoInv').value) || 0) : 0;
+    if (costoTotalUSD > asigUSD + 0.005) {
+      $('formErr').textContent = 'El costo invertido no puede ser mayor que el total de la venta.';
+      $('formErr').hidden = false;
+      return;
+    }
+    const baseId = Date.now();
+    const fecha = $('fecha').value;
+    const descBase = $('desc').value.trim();
+    let idx = 0;
+    activas.forEach(p => {
+      const costoParteMon = (costoTotalUSD > 0 && asigUSD > 0)
+        ? redondearMon((costoTotalUSD * (p.usd / asigUSD)) * p.tasa, p.moneda)
+        : 0;
+      if (p.pend) {
+        data.sueldoPendientes.push({
+          id: baseId + (++idx), fecha, cat: catActual, desc: descBase,
+          moneda: p.moneda, monto: p.monto, montoUSD: Number(p.usd.toFixed(2)),
+          tasa: p.tasa, tasaNombre: p.tasaNombre, costo: costoParteMon
+        });
+      } else {
+        data.movs.push({
+          id: baseId + (++idx), tipo: 'ingreso', fecha, cat: catActual,
+          origen: null, deudaId: null, vuelto: null, costo: costoParteMon,
+          desc: descBase, monto: p.monto, moneda: p.moneda, tasa: p.tasa, tasaNombre: p.tasaNombre
+        });
+      }
+    });
+    guardar();
+    $('desc').value = ''; $('costoInv').value = '';
+    $('imTotalUSD').value = ''; $('imValUSD').value = ''; $('imValCOP').value = ''; $('imValBs').value = '';
+    $('imPctUSD').value = ''; $('imPctCOP').value = ''; $('imPctBs').value = '';
+    $('imPendUSD').checked = false; $('imPendCOP').checked = false; $('imPendBs').checked = false;
+    ingModo = 'simple';
+    cerrarHoja(); renderNotas(); render();
+    return;
+  }
   const moneda = $('moneda').value;
   const monto = parseFloat($('monto').value);
   const tasa = moneda === 'USD' ? 1 : parseFloat($('tasa').value);
@@ -2864,12 +3427,20 @@ $('form').addEventListener('submit', e => {
   }
 
   const deudaId = (tipoActual === 'egreso' && catActual === 'Pago de deuda' && !$('deudaSel').hidden) ? +$('deudaSel').value : null;
+  const pCobSave = (formPendienteId && tipoActual === 'ingreso') ? (data.sueldoPendientes || []).find(x => x.id === formPendienteId) : null;
+  const esCobroPendSueldo = !!(pCobSave && catActual === 'Sueldo');
   data.movs.push({
     id: Date.now(), tipo: tipoActual, fecha: $('fecha').value, cat: catActual, origen, deudaId, vuelto, costo,
+    ahorroYaReservado: esCobroPendSueldo || undefined,
+    pendOrigUSD: esCobroPendSueldo ? (Number(pCobSave.montoUSD) || 0) : undefined,
     desc: $('desc').value.trim(), monto, moneda, tasa, tasaNombre: nombreBs
   });
+  if (formPendienteId && tipoActual === 'ingreso') {
+    data.sueldoPendientes = (data.sueldoPendientes || []).filter(p => p.id !== formPendienteId);
+    formPendienteId = null;
+  }
   guardar(); $('desc').value = ''; $('monto').value = ''; $('costoInv').value = ''; $('tieneVuelto').checked = false; $('vueltoMonto').value = '';
-  cerrarHoja(); render();
+  cerrarHoja(); renderNotas(); render();
 });
 
 function actualizarCambioCalc() {

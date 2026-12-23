@@ -1,4 +1,4 @@
-name: Actualizar tasas BCV oficiales
+name: Actualizar tasas oficiales (Monitor Dólar Vzla y Cúcuta)
 
 on:
   schedule:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Consultar bcv.org.ve y cambiosalvador.com (Cúcuta) para generar bcv.json
+      - name: Consultar monitordolarve.com (respaldo bcv.org.ve) y cambiosalvador.com (Cúcuta) para generar bcv.json
         run: |
           python3 - <<'PY'
           import urllib.request, ssl, re, json, datetime, os
@@ -26,21 +26,51 @@ jobs:
               except Exception:
                   prev = {}
 
-          req = urllib.request.Request('https://www.bcv.org.ve/', headers={'User-Agent': 'Mozilla/5.0'})
-          txt = urllib.request.urlopen(req, timeout=25, context=ctx).read().decode('utf-8', errors='ignore')
-          def parse_bcv(cid):
-              idx = txt.find(f'id="{cid}"')
-              if idx == -1:
-                  raise RuntimeError(f'No se encontró id={cid} en bcv.org.ve')
-              m = re.search(r'<strong[^>]*>\s*([\d.,]+)\s*</strong>', txt[idx:idx+900])
-              if not m:
-                  raise RuntimeError(f'No se encontró valor para {cid}')
-              return round(float(m.group(1).replace('.', '').replace(',', '.')), 2)
-          usd = parse_bcv('dolar')
-          eur = parse_bcv('euro')
-          m_date = re.search(r'Fecha Valor:.*?<span[^>]*>(.*?)</span>', txt, re.S)
-          fv = re.sub(r'\s+', ' ', m_date.group(1)).strip() if m_date else ''
+          usd = prev.get('usd')
+          eur = prev.get('eur')
+          binance = prev.get('binance')
+          fv = prev.get('fechaValor', '')
+          fuente_bs = prev.get('fuente', 'https://monitordolarve.com/')
 
+          # 1. Fuente principal Bs: @monitordolarvzla (monitordolarve.com)
+          monitor_ok = False
+          try:
+              req_m = urllib.request.Request('https://monitordolarve.com/api/v1/tasas?web=1', headers={'User-Agent': 'Mozilla/5.0'})
+              m_data = json.loads(urllib.request.urlopen(req_m, timeout=25, context=ctx).read().decode('utf-8', errors='ignore'))
+              by_key = {}
+              for t in (m_data.get('tasas') or []):
+                  if t and t.get('clave') and (t.get('precio') or 0) > 0:
+                      by_key[t['clave']] = round(float(t['precio']), 2)
+              if by_key.get('bcv'):
+                  usd = by_key['bcv']
+                  monitor_ok = True
+                  fuente_bs = 'https://monitordolarve.com/'
+              if by_key.get('euro'):
+                  eur = by_key['euro']
+              if by_key.get('binance'):
+                  binance = by_key['binance']
+          except Exception as ex:
+              print('Aviso: no se pudo consultar monitordolarve.com, intentando respaldo bcv.org.ve:', ex)
+
+          # 2. Respaldo oficial Bs: bcv.org.ve
+          if not monitor_ok:
+              req = urllib.request.Request('https://www.bcv.org.ve/', headers={'User-Agent': 'Mozilla/5.0'})
+              txt = urllib.request.urlopen(req, timeout=25, context=ctx).read().decode('utf-8', errors='ignore')
+              def parse_bcv(cid):
+                  idx = txt.find(f'id="{cid}"')
+                  if idx == -1:
+                      raise RuntimeError(f'No se encontró id={cid} en bcv.org.ve')
+                  m = re.search(r'<strong[^>]*>\s*([\d.,]+)\s*</strong>', txt[idx:idx+900])
+                  if not m:
+                      raise RuntimeError(f'No se encontró valor para {cid}')
+                  return round(float(m.group(1).replace('.', '').replace(',', '.')), 2)
+              usd = parse_bcv('dolar')
+              eur = parse_bcv('euro')
+              m_date = re.search(r'Fecha Valor:.*?<span[^>]*>(.*?)</span>', txt, re.S)
+              fv = re.sub(r'\s+', ' ', m_date.group(1)).strip() if m_date else fv
+              fuente_bs = 'https://www.bcv.org.ve/'
+
+          # 3. Fuente principal USD/COP: Cambios Salvador Torres (Cúcuta)
           cop_cucuta = prev.get('copCucuta')
           try:
               req_c = urllib.request.Request('https://cambiosalvador.com/', headers={'User-Agent': 'Mozilla/5.0'})
@@ -65,10 +95,11 @@ jobs:
           out = {
               'usd': usd,
               'eur': eur,
+              'binance': binance,
               'fechaValor': fv,
               'copCucuta': cop_cucuta,
               'actualizado': datetime.datetime.utcnow().isoformat() + 'Z',
-              'fuente': 'https://www.bcv.org.ve/'
+              'fuente': fuente_bs
           }
           with open('bcv.json', 'w', encoding='utf-8') as f:
               json.dump(out, f, ensure_ascii=False, indent=2)
@@ -81,8 +112,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet bcv.json; then
             git add bcv.json
-            git commit -m "chore: actualizar tasas BCV oficiales"
+            git commit -m "chore: actualizar tasas Monitor Dólar Vzla y Cúcuta"
             git push
           else
-            echo "Sin cambios en las tasas BCV."
+            echo "Sin cambios en las tasas."
           fi

@@ -1,15 +1,15 @@
 {
   "usd": 948.97,
   "eur": 1015.76,
-  "binance": 1122.28,
+  "binance": 1119.08,
   "fechaValor": "Lunes, 28 Diciembre 2026",
   "copCucuta": {
-    "compra": 3400,
-    "venta": 3480,
-    "promedio": 3440,
+    "compra": 3440,
+    "venta": 3500,
+    "promedio": 3470,
     "fuente": "Cambios Salvador Torres (Cúcuta)",
     "url": "https://cambiosalvador.com/"
   },
-  "actualizado": "2026-12-26T16:27:58.462315Z",
+  "actualizado": "2026-12-26T20:56:29.488742Z",
   "fuente": "https://monitordolarve.com/"
 }

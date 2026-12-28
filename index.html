@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070A0F">
+<meta name="theme-color" content="#F3F4F6">
 <title>Finanzas</title>
 <meta name="apple-mobile-web-app-title" content="Finanzas">
 <meta property="og:title" content="Finanzas">
@@ -811,23 +811,386 @@
     .pct-field input { width: 56px; }
     .conv-in select { font-size: 16px !important; }
   }
+
+  /* =========================================================
+     ENFOQUE · BLANCO GRAFITO (SOBRIO, MINIMALISTA, DESPLEGABLE)
+     ========================================================= */
+  :root {
+    --bg: #F3F4F6;
+    --surface: #FFFFFF;
+    --surface-2: #E9ECEF;
+    --surface-hover: #E0E4EA;
+    --border: rgba(17, 19, 24, 0.09);
+    --border-strong: rgba(17, 19, 24, 0.22);
+    --txt: #111318;
+    --mut: #646B78;
+    --acc: #111318;
+    --acc-2: #374151;
+    --acc-soft: rgba(17, 19, 24, 0.06);
+    --ing: #15803D;
+    --egr: #B91C1C;
+    --warn: #A16207;
+    --usd: #15803D;
+    --cop: #646B78;
+    --bs: #646B78;
+    --radius: 18px;
+  }
+  body {
+    background-color: var(--bg) !important;
+    background-image: none !important;
+    color: var(--txt) !important;
+  }
+  main { max-width: 520px; padding: 12px 14px 110px; }
+
+  /* Portada PIN estilo Enfoque Blanco Grafito */
+  .verse-splash {
+    background: #F3F4F6 !important;
+    backdrop-filter: none !important;
+    padding: 24px 20px !important;
+  }
+  .verse-splash-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 0 !important;
+    max-width: 320px !important;
+    width: 100% !important;
+    display: flex; flex-direction: column; align-items: center;
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
+  .pin-logo {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: #111318; color: #FFFFFF;
+    display: grid; place-items: center; font-size: 20px; font-weight: 700;
+    margin: 0 auto 14px;
+  }
+  .pin-brand { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #111318; margin: 0; }
+  .pin-sub { font-size: 12.5px; color: var(--mut); margin: 3px 0 0; }
+  .dara-note {
+    background: transparent !important; border: 0 !important; padding: 0 !important;
+    margin: 18px auto 0 !important; max-width: 280px; cursor: pointer;
+  }
+  .dara-note p { color: #525965 !important; font-size: 12.5px !important; line-height: 1.5 !important; margin: 0 !important; text-align: center; }
+  .dara-sig { color: #111318 !important; font-weight: 600; }
+  .dara-heart { stroke: #111318 !important; }
+  .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 24px 0 8px; }
+  .pin-dots i {
+    width: 11px; height: 11px; border-radius: 50%; display: block;
+    border: 1.5px solid rgba(17,19,24,.24); background: transparent; transition: .12s;
+  }
+  .pin-dots i.on { background: #111318; border-color: #111318; }
+  .pin-lbl { color: var(--mut) !important; font-size: 12px !important; margin-bottom: 4px !important; display: block; text-align: center; }
+  .pin-in { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .pin-pad {
+    width: 100%; max-width: 256px; margin: 18px auto 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .pin-key {
+    height: 60px; border-radius: 16px;
+    background: #FFFFFF; border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(17,19,24,.04);
+    color: #111318; font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 600;
+    display: grid; place-items: center; transition: .1s;
+  }
+  .pin-key:active { background: #E5E7EB; transform: scale(.96); }
+  .pin-key.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--mut); font-family: inherit; font-size: 17px; }
+  .pin-err { color: #B91C1C !important; font-size: 12px !important; margin: 6px 0 0 !important; text-align: center; }
+  .pin-links { margin-top: 16px !important; justify-content: center; }
+  .pin-link { color: var(--mut) !important; font-size: 11.5px !important; }
+
+  /* Header fijo limpio */
+  .enfoque-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 6px 2px 14px;
+  }
+  .enfoque-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .enfoque-logo {
+    width: 32px; height: 32px; border-radius: 10px; flex: none;
+    background: #111318; color: #FFFFFF;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  .enfoque-brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; color: #111318; line-height: 1.15; }
+  .enfoque-brand span { display: block; font-size: 11px; color: var(--mut); font-weight: 500; }
+  .enfoque-hdr-acts { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    background: #FFFFFF !important; border: 1px solid var(--border) !important;
+    color: var(--mut) !important; border-radius: 10px !important;
+    width: 34px !important; height: 34px !important;
+  }
+  .icon-btn:hover, .icon-btn.on { color: #111318 !important; border-color: var(--border-strong) !important; }
+  .date-in {
+    background: #FFFFFF !important; border: 1px solid var(--border) !important;
+    color: #111318 !important; border-radius: 10px !important;
+    font-size: 12px !important; padding: 6px 8px !important; height: 34px;
+  }
+
+  /* Sub-pestañas en Inicio */
+  .enfoque-subtabs {
+    display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px;
+  }
+  .enfoque-subtabs button {
+    border: 0; background: transparent; color: var(--mut);
+    padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    white-space: nowrap; transition: .15s;
+  }
+  .enfoque-subtabs button.on {
+    background: #FFFFFF; color: #111318;
+    box-shadow: inset 0 0 0 1px var(--border), 0 1px 3px rgba(17,19,24,.05);
+  }
+
+  /* Tarjetas limpias */
+  .card, .notas-card, .hero, .diezmo-card {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035) !important;
+    margin-bottom: 12px !important;
+  }
+  .hero::before, .hero::after, .card::before, .card::after,
+  .notas-card::before, .notas-card::after, .diezmo-card::before, .diezmo-card::after {
+    display: none !important; content: none !important; background: none !important;
+  }
+  .hero { padding: 14px 16px !important; }
+  .card, .notas-card { padding: 14px 16px !important; }
+  .sec-ico { display: none !important; }
+  .card-head h2, .notas-title h2 { font-size: 14px !important; font-weight: 700 !important; color: #111318 !important; }
+  .pill-tag {
+    background: #F3F4F6 !important; color: #374151 !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  /* Etiquetas de sección */
+  .enfoque-sec-lbl {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 700; color: var(--mut);
+    letter-spacing: .06em; text-transform: uppercase;
+    margin: 2px 4px 8px;
+  }
+
+  /* Billeteras en 3 filas limpias */
+  .wallets {
+    display: flex !important; flex-direction: column !important; gap: 0 !important;
+    margin: 0 -16px !important;
+  }
+  .wallet {
+    display: flex !important; justify-content: space-between !important; align-items: center !important;
+    width: 100% !important; text-align: left !important;
+    background: transparent !important; border: 0 !important;
+    border-bottom: 1px solid var(--border) !important; border-radius: 0 !important;
+    padding: 13px 16px !important; box-shadow: none !important;
+  }
+  .wallet:last-child { border-bottom: 0 !important; }
+  .wallet.sel { background: #F8F9FA !important; }
+  .wallet-left { display: flex; align-items: center; gap: 10px; }
+  .w-dot { width: 7px !important; height: 7px !important; border-radius: 50%; flex: none; }
+  .wallet-name { font-size: 14px; font-weight: 600; color: #111318; display: block; }
+  .wallet-code { font-size: 11px; color: var(--mut); display: block; margin-top: 1px; }
+  .wallet-right { text-align: right; }
+  .wallet-amt { font-size: 18.5px !important; font-weight: 700 !important; color: #111318 !important; display: block; line-height: 1.15; }
+  .wallet-amt small { font-size: 11.5px; font-weight: 500; color: var(--mut); margin-left: 3px; }
+  .wallet-sub { font-size: 10.5px !important; margin-top: 3px !important; justify-content: flex-end !important; gap: 8px !important; }
+  .w-in { color: var(--ing) !important; }
+  .w-out { color: var(--egr) !important; }
+  .w-z { color: #9CA3AF !important; }
+  .wallets-foot {
+    display: flex; gap: 8px; padding-top: 12px; margin-top: 2px;
+    border-top: 1px solid var(--border);
+  }
+  .wallets-foot .btn-pill { flex: 1; justify-content: center; text-align: center; }
+
+  /* Acordeones desplegables (cerrados por defecto) */
+  .acc-card { padding: 0 !important; overflow: hidden; }
+  .acc-toggle {
+    width: 100%; border: 0; background: transparent; color: #111318;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 15px 16px; text-align: left;
+  }
+  .acc-toggle-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .acc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mut); flex: none; }
+  .acc-dot.warn { background: var(--warn); }
+  .acc-dot.ok { background: var(--ing); }
+  .acc-title { font-size: 14px; font-weight: 600; color: #111318; display: block; }
+  .acc-sub { font-size: 11.5px; color: var(--mut); display: block; margin-top: 2px; }
+  .acc-chev { width: 16px; height: 16px; stroke: var(--mut); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s; flex: none; }
+  .acc-toggle[aria-expanded="true"] .acc-chev { transform: rotate(180deg); stroke: #111318; }
+  .acc-panel { padding: 2px 16px 15px; border-top: 1px solid var(--border); }
+  .acc-panel[hidden] { display: none !important; }
+
+  /* Botones sobrios en claro */
+  .btn-pill {
+    background: #111318 !important; color: #FFFFFF !important;
+    border: 1px solid #111318 !important; border-radius: 10px !important;
+    font-weight: 600 !important; padding: 6px 11px !important; font-size: 12px !important;
+  }
+  .btn-pill.sec {
+    background: #F3F4F6 !important; color: #111318 !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  /* Notas, Pendientes, Diezmo, Plan, Resumen */
+  .nota-item { background: #F8F9FA !important; border: 1px solid var(--border) !important; color: #111318 !important; }
+  .nota-txt { color: #111318 !important; }
+  .nota-tag { background: #E9ECEF !important; color: #374151 !important; border: 0 !important; }
+  .notas-badge { background: #111318 !important; color: #FFFFFF !important; }
+  .pend-bs-row {
+    background: #FEF9E7 !important; border: 1px solid rgba(161, 98, 7, 0.25) !important;
+    color: #78350F !important;
+  }
+  .pend-bs-row b { color: #451A03 !important; }
+  .pend-bs-btn {
+    background: #111318 !important; color: #FFFFFF !important;
+    border: 0 !important;
+  }
+  .pend-bs-del { border-color: var(--border) !important; color: var(--mut) !important; }
+
+  .diezmo-prog { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .diezmo-bar { background: #E5E7EB !important; }
+  .diezmo-bar i { background: #15803D !important; }
+  .diezmo-equiv-line { color: #374151 !important; }
+  .diezmo-equiv-line .usd { color: #111318 !important; font-weight: 700; }
+  .diezmo-equiv-line .cop, .diezmo-equiv-line .bs { color: #4B5563 !important; }
+  .d-row { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .d-row-info strong { color: #111318 !important; }
+  .d-row-info small, .eq-usd, .eq-cop, .eq-bs { color: #4B5563 !important; }
+  .d-pay-btn { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
+  .d-deuda-btn { background: #FFFFFF !important; color: #A16207 !important; border: 1px solid rgba(161,98,7,.3) !important; }
+  .d-paid-tag { background: rgba(21,128,61,.1) !important; color: #15803D !important; border: 1px solid rgba(21,128,61,.25) !important; }
+  .diezmo-cta { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
+  .diezmo-deuda-pill { background: #FEF9E7 !important; color: #78350F !important; border: 1px solid rgba(161,98,7,.25) !important; }
+
+  .display-cur { background: #F3F4F6 !important; border: 1px solid var(--border) !important; }
+  .display-cur button { color: var(--mut) !important; }
+  .display-cur button.sel { background: #FFFFFF !important; color: #111318 !important; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .budget-item { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .budget-bar { background: #E5E7EB !important; }
+  .anti-dev-tip { background: #F3F4F6 !important; border: 1px solid var(--border) !important; color: #374151 !important; }
+  .deuda-ok-banner { background: rgba(21,128,61,.08) !important; border: 1px solid rgba(21,128,61,.25) !important; color: #15803D !important; }
+  .mes-box { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .mes-box b { color: #111318 !important; }
+
+  /* Fondos, Deudas, Tasas, Movimientos */
+  .fondo-card { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .fondo-total { color: #15803D !important; }
+  .fondo-card.inv .fondo-total { color: #111318 !important; }
+  .fondo-cur-chip { background: #FFFFFF !important; border: 1px solid var(--border) !important; color: #111318 !important; }
+  .fondo-btn.add { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
+  .fondo-btn.ret { background: #E5E7EB !important; color: #111318 !important; border: 0 !important; }
+  .f-hist-row { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+
+  .deuda-item { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .deuda-bar { background: #E5E7EB !important; }
+  .deuda-bar i { background: #111318 !important; }
+
+  .rate-box { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .rate-box input { background: #FFFFFF !important; border: 1px solid var(--border) !important; color: #111318 !important; }
+  .conv-box { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .conv-in { background: #FFFFFF !important; border: 1px solid var(--border) !important; }
+  .conv-in input, .conv-in select { color: #111318 !important; background: transparent !important; }
+  .swap-btn { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
+
+  .tabs { background: #E9ECEF !important; border: 1px solid var(--border) !important; margin-bottom: 10px !important; }
+  .tabs button { color: var(--mut) !important; }
+  .tabs button.activo { background: #FFFFFF !important; color: #111318 !important; box-shadow: 0 1px 3px rgba(0,0,0,.06) !important; }
+  .search-in { background: #F8F9FA !important; border: 1px solid var(--border) !important; color: #111318 !important; }
+  .f-chip { background: #F3F4F6 !important; border: 1px solid var(--border) !important; color: var(--mut) !important; }
+  .f-chip.sel { background: #111318 !important; color: #FFFFFF !important; border-color: #111318 !important; }
+  .mov { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .mov-split { background: #FFFFFF !important; border: 1px solid var(--border) !important; color: #374151 !important; }
+  .mov-split b { color: #111318 !important; }
+  .mov-split-btn { background: rgba(21,128,61,.08) !important; color: #15803D !important; border-color: rgba(21,128,61,.25) !important; }
+
+  .bk-btn { background: #F3F4F6 !important; color: #111318 !important; border: 1px solid var(--border) !important; }
+  .bk-btn.pri { background: #111318 !important; color: #FFFFFF !important; border-color: #111318 !important; }
+  .bk-btn.danger { background: rgba(185,28,28,.07) !important; color: #B91C1C !important; border-color: rgba(185,28,28,.25) !important; }
+
+  /* Dock inferior Blanco Grafito */
+  .dock {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 8px 26px rgba(17, 19, 24, 0.09) !important;
+  }
+  .dock-btn { color: var(--mut) !important; }
+  .dock-btn.on { color: #111318 !important; }
+  .dock-btn.on span { background: #F3F4F6 !important; color: #111318 !important; }
+  .dock-add {
+    background: #111318 !important; color: #FFFFFF !important;
+    border: 0 !important; box-shadow: 0 6px 18px rgba(17, 19, 24, 0.22) !important;
+  }
+  .dock-add svg { stroke: #FFFFFF !important; }
+
+  /* Modales / Hojas inferiores en Blanco Grafito */
+  .velo { background: rgba(17, 19, 24, 0.45) !important; }
+  .hoja {
+    background: #FFFFFF !important; color: #111318 !important;
+    border-top: 1px solid var(--border) !important;
+    box-shadow: 0 -10px 32px rgba(17, 19, 24, 0.12) !important;
+  }
+  .hoja input, .hoja select, .hoja textarea,
+  .nota-form input, .nota-form select,
+  .deuda-form input, .deuda-form select,
+  .pct-field input {
+    background: #F3F4F6 !important; border: 1px solid var(--border) !important;
+    color: #111318 !important;
+  }
+  .cerrar { background: #F3F4F6 !important; color: #111318 !important; border: 1px solid var(--border) !important; }
+  .tipo { background: #F3F4F6 !important; border: 1px solid var(--border) !important; }
+  .tipo button { color: var(--mut) !important; }
+  .hoja[data-tipo="egreso"] .tipo button[data-t="egreso"],
+  .hoja[data-tipo="ingreso"] .tipo button[data-t="ingreso"] {
+    background: #111318 !important; color: #FFFFFF !important;
+  }
+  .cat-op { background: #F3F4F6 !important; color: #374151 !important; border: 1px solid var(--border) !important; }
+  .cat-op.sel { background: #111318 !important; color: #FFFFFF !important; border-color: #111318 !important; }
+  .f-modo-row { background: #F3F4F6 !important; border: 1px solid var(--border) !important; }
+  .f-modo-btn { color: var(--mut) !important; }
+  .f-modo-btn.on { background: #FFFFFF !important; color: #111318 !important; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  #ingMultiBox, #costoInvWrap, #fCostoInvWrap, #vueltoBox {
+    background: #F8F9FA !important; border: 1px solid var(--border) !important;
+  }
+  #costoInvWrap label, #fCostoInvWrap label { color: #15803D !important; }
+  .rule-note {
+    background: #F3F4F6 !important; border: 1px solid var(--border) !important;
+    color: #374151 !important;
+  }
+  .guardar, .hoja[data-tipo="ingreso"] .guardar,
+  .nota-form button[type="submit"], .deuda-form button[type="submit"], .pct-save {
+    background: #111318 !important; color: #FFFFFF !important;
+  }
+  .im-falta { background: #FEF9E7 !important; border-color: rgba(161,98,7,.25) !important; color: #78350F !important; }
+  .im-falta button { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
+  .toast-err { background: #111318 !important; color: #FFFFFF !important; }
 </style>
 </head>
 <body>
-<div class="verse-splash" id="verseSplash" role="dialog" aria-label="Versículo de bienvenida">
+<div class="verse-splash" id="verseSplash" role="dialog" aria-label="Acceso con PIN">
   <div class="verse-splash-card">
-    <div class="verse-orn" aria-hidden="true"><i></i><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/></svg><i></i></div>
-    <p class="verse-splash-txt">“Y este mismo Dios quien me cuida suplirá todo lo que necesiten, de las gloriosas riquezas que nos ha dado por medio de Cristo Jesús.”</p>
-    <span class="verse-splash-ref">Filipenses 4:19</span>
-    <p class="verse-greet">Hola, Jeremy</p>
-    <div class="dara-note" id="daraNote">
+    <h1 class="pin-brand">Finanzas</h1>
+    <p class="pin-sub">Con propósito y fe</p>
+    <div class="dara-note" id="daraNote" title="Toca para otra frase">
       <p id="daraNoteText"></p>
     </div>
-    <form class="pin-wrap" id="pinForm" autocomplete="off">
+    <form class="pin-wrap" id="pinForm" autocomplete="off" style="width:100%">
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
       <label class="pin-lbl" id="pinLbl" for="pinIn">Crea tu PIN de 4 dígitos</label>
-      <input class="pin-in num" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
+      <input class="pin-in num" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" tabindex="-1">
       <p class="pin-err" id="pinErr" hidden></p>
-      <button type="submit" class="verse-splash-btn" id="btnCerrarSplash">Entrar</button>
+      <button type="submit" id="btnCerrarSplash" hidden>Entrar</button>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" class="pin-key" data-k="1">1</button>
+        <button type="button" class="pin-key" data-k="2">2</button>
+        <button type="button" class="pin-key" data-k="3">3</button>
+        <button type="button" class="pin-key" data-k="4">4</button>
+        <button type="button" class="pin-key" data-k="5">5</button>
+        <button type="button" class="pin-key" data-k="6">6</button>
+        <button type="button" class="pin-key" data-k="7">7</button>
+        <button type="button" class="pin-key" data-k="8">8</button>
+        <button type="button" class="pin-key" data-k="9">9</button>
+        <button type="button" class="pin-key ghost" disabled></button>
+        <button type="button" class="pin-key" data-k="0">0</button>
+        <button type="button" class="pin-key ghost" data-k="del" aria-label="Borrar">⌫</button>
+      </div>
       <div class="pin-links">
         <button type="button" class="pin-link" id="btnCambiarPin" hidden>Cambiar PIN</button>
         <button type="button" class="pin-link" id="btnResetPin" hidden>Olvidé mi PIN</button>
@@ -837,162 +1200,182 @@
 </div>
 
 <main>
-  <!-- 0. VERSÍCULO SUPERIOR -->
-  <section class="verse-banner tab-sec" data-tab="inicio" aria-label="Versículo">
-    <p>“Y este mismo Dios quien me cuida suplirá todo lo que necesiten, de las gloriosas riquezas que nos ha dado por medio de Cristo Jesús.”</p>
-    <div class="verse-banner-foot">
-      <span>Filipenses 4:19</span>
-      <svg class="ico" style="width:13px;height:13px;color:var(--ing)" viewBox="0 0 24 24"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/></svg>
-    </div>
-  </section>
-
-  <!-- 1. NOTAS PENDIENTES AL INICIO -->
-  <section class="notas-card tab-sec" data-tab="inicio" id="secNotas">
-    <div class="notas-head">
-      <div class="notas-title">
-        <h2><span class="sec-ico am"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M9 12h6M9 16h4"/></svg></span>Notas pendientes</h2>
-        <span class="notas-badge" id="notasCount">0</span>
-      </div>
-      <div class="notas-actions">
-        <button type="button" class="btn-pill sec" id="btnVerResueltas" hidden>Resueltas (0)</button>
-        <button type="button" class="btn-pill" id="btnNuevaNota">+ Nota</button>
+  <!-- ENCABEZADO FIJO ENFOQUE -->
+  <header class="enfoque-hdr">
+    <div class="enfoque-brand">
+      <div>
+        <h1>Finanzas</h1>
+        <span>Con propósito y fe</span>
       </div>
     </div>
-    <form class="nota-form" id="notaForm" hidden>
-      <input id="notaTxt" placeholder="Ej. Entregar diezmo el domingo, comprar lote iPhone..." maxlength="140" required>
-      <select id="notaTag">
-        <option value="Pendiente">Pendiente</option>
-        <option value="Pago">Pago</option>
-        <option value="Cobro">Cobro</option>
-        <option value="Recordatorio">Recordatorio</option>
-      </select>
-      <button type="submit">Guardar</button>
-    </form>
-    <div class="notas-list" id="notasPendientes"></div>
-    <div class="notas-resueltas" id="notasResueltas" hidden></div>
-  </section>
-
-  <!-- 2. HERO: BALANCE DISPONIBLE & BILLETERAS -->
-  <section class="hero tab-sec" data-tab="inicio" id="secResumen">
-    <div class="hero-top">
-      <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="fmGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#10B981"/>
-              <stop offset="100%" stop-color="#22D3EE"/>
-            </linearGradient>
-          </defs>
-          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0B131E" stroke="url(#fmGrad)" stroke-width="2"/>
-          <path d="M11 25.5L17.2 18.8L21.8 22.6L29 14.5" stroke="url(#fmGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24.2 14.5H29V19.3" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="11" cy="25.5" r="2.1" fill="#10B981"/>
-        </svg>
-        <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
-          <h1>Finanzas</h1>
-          <span style="font-size:10.5px;color:var(--acc-2);letter-spacing:.06em;opacity:.85;font-weight:500">Con propósito y fe</span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <button class="icon-btn" id="btnPriv" title="Modo privacidad" aria-label="Modo privacidad"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <button class="icon-btn" id="btnLock" title="Bloquear con PIN" aria-label="Bloquear con PIN"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
-        <input class="date-in" type="date" id="ref" aria-label="Fecha de referencia">
-      </div>
+    <div class="enfoque-hdr-acts">
+      <button class="icon-btn" id="btnPriv" title="Modo privacidad" aria-label="Modo privacidad"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="icon-btn" id="btnLock" title="Bloquear con PIN" aria-label="Bloquear con PIN"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+      <input class="date-in" type="date" id="ref" aria-label="Fecha de referencia">
     </div>
+  </header>
 
-    <div class="tabs" id="tabs">
-      <button data-p="dia" class="activo">Hoy</button>
-      <button data-p="semana">Semana</button>
-      <button data-p="mes">Mes</button>
-    </div>
+  <!-- SUB-PESTAÑAS DE INICIO -->
+  <div class="enfoque-subtabs" id="enfoqueSubTabs">
+    <button type="button" data-sub-btn="resumen" class="on">Resumen y Notas</button>
+    <button type="button" data-sub-btn="plan">Diezmo y Plan</button>
+    <button type="button" data-sub-btn="movs">Movimientos</button>
+  </div>
 
-    <div class="rango-row">
-      <span id="rango"></span>
-    </div>
-
-    <div class="wallets-head">
-      <div class="wallets-title">Tus billeteras disponibles</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-        <button type="button" class="btn-pill sec" id="btnSaldoIni">Saldo inicial</button>
-        <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar divisa</button>
-      </div>
-    </div>
+  <!-- 1. TUS BILLETERAS (SALDOS SEPARADOS) -->
+  <div class="enfoque-sec-lbl tab-sec" data-tab="inicio" data-sub="resumen"><span>Tus billeteras</span><span>Saldos separados</span></div>
+  <section class="hero tab-sec" data-tab="inicio" data-sub="resumen" id="secResumen">
     <div class="wallets" id="wallets"></div>
     <div class="pend-bs-wrap" id="sueldoPendBanner" hidden></div>
+    <div class="wallets-foot">
+      <button type="button" class="btn-pill sec" id="btnSaldoIni">Saldo inicial</button>
+      <button type="button" class="btn-pill" id="btnCambioDivisa">⇄ Cambiar divisa</button>
+    </div>
   </section>
 
-  <!-- 3. DIEZMO DE ESTA SEMANA (20% DE CADA INGRESO) -->
-  <section class="card diezmo-card tab-sec" data-tab="diezmo" id="secDiezmo" hidden>
-    <div class="card-head">
-      <h2><span class="sec-ico vi"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.7C1 8.8 3.2 5 6.8 5c2.1 0 3.7 1.1 5.2 2.8C13.5 6.1 15.1 5 17.2 5 20.8 5 23 8.8 21.2 12.3 19 16.6 12 21 12 21z"/></svg></span>Diezmo de esta semana (20%)</h2>
-      <span class="pill-tag" id="diezmoRango">Esta semana</span>
-    </div>
-    <div class="diezmo-prog">
-      <div class="diezmo-prog-top">
-        <b id="diezmoProgTxt">0 de 3 pagados</b>
-        <span class="num" id="diezmoProgPct">0%</span>
+  <!-- 2. NOTAS Y PENDIENTES (DESPLEGABLE CERRADO POR DEFECTO) -->
+  <section class="notas-card acc-card tab-sec" data-tab="inicio" data-sub="resumen" id="secNotas">
+    <button type="button" class="acc-toggle" data-acc-target="accNotasPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <span class="acc-dot warn" id="accNotasDot"></span>
+        <div>
+          <span class="acc-title">Notas y pendientes</span>
+          <span class="acc-sub" id="accNotasSub">Al día · toca para ver</span>
+        </div>
       </div>
-      <div class="diezmo-bar"><i id="diezmoBarFill" style="width:0%"></i></div>
-      <div class="diezmo-equiv-line num blur-amt" id="diezmoEquiv"></div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accNotasPanel" hidden>
+      <div class="notas-head" style="margin-top:10px">
+        <div class="notas-title">
+          <h2>Notas pendientes</h2>
+          <span class="notas-badge" id="notasCount">0</span>
+        </div>
+        <div class="notas-actions">
+          <button type="button" class="btn-pill sec" id="btnVerResueltas" hidden>Resueltas (0)</button>
+          <button type="button" class="btn-pill" id="btnNuevaNota">+ Nota</button>
+        </div>
+      </div>
+      <form class="nota-form" id="notaForm" hidden>
+        <input id="notaTxt" placeholder="Ej. Entregar diezmo el domingo, comprar lote iPhone..." maxlength="140" required>
+        <select id="notaTag">
+          <option value="Pendiente">Pendiente</option>
+          <option value="Pago">Pago</option>
+          <option value="Cobro">Cobro</option>
+          <option value="Recordatorio">Recordatorio</option>
+        </select>
+        <button type="submit">Guardar</button>
+      </form>
+      <div class="notas-list" id="notasPendientes"></div>
+      <div class="notas-resueltas" id="notasResueltas" hidden></div>
     </div>
-    <div class="diezmo-rows" id="diezmoRows"></div>
-    <div id="diezmoDeudaBox"></div>
-    <button type="button" class="diezmo-cta" id="btnPagarDiezmo">✓ Pagar diezmo completo</button>
   </section>
 
-  <!-- 4. DISTRIBUCIÓN DEL SUELDO POR PORCENTAJES -->
-  <section class="card tab-sec" data-tab="inicio" id="secPresupuesto">
-    <div class="card-head">
-      <h2><span class="sec-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Distribución del sueldo</h2>
-      <div style="display:flex;align-items:center;gap:6px">
-        <span class="pill-tag num blur-amt" id="sueldoBase">Sueldo: 0,00 USD</span>
-        <button type="button" class="btn-pill" id="btnEditPct" style="display:inline-flex;align-items:center;gap:4px"><svg class="ico" style="width:13px;height:13px;vertical-align:0" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>%</button>
+  <!-- 3. DIEZMO DE ESTA SEMANA (DESPLEGABLE POR FUENTE) -->
+  <section class="card diezmo-card acc-card tab-sec" data-tab="inicio" data-sub="plan" id="secDiezmo" hidden>
+    <button type="button" class="acc-toggle" data-acc-target="accDiezmoPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <div>
+          <span class="acc-title">Diezmo semanal (20%)</span>
+          <span class="acc-sub blur-amt" id="accDiezmoSub">Toca para ver por fuente (Sueldo, iPhones, Propinas)</span>
+        </div>
       </div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accDiezmoPanel" hidden>
+      <div class="card-head" style="margin-top:10px">
+        <h2>Desglose por fuente</h2>
+        <span class="pill-tag" id="diezmoRango">Esta semana</span>
+      </div>
+      <div class="diezmo-prog">
+        <div class="diezmo-prog-top">
+          <b id="diezmoProgTxt">0 de 3 pagados</b>
+          <span class="num" id="diezmoProgPct">0%</span>
+        </div>
+        <div class="diezmo-bar"><i id="diezmoBarFill" style="width:0%"></i></div>
+        <div class="diezmo-equiv-line num blur-amt" id="diezmoEquiv"></div>
+      </div>
+      <div class="diezmo-rows" id="diezmoRows"></div>
+      <div id="diezmoDeudaBox"></div>
+      <button type="button" class="diezmo-cta" id="btnPagarDiezmo">✓ Pagar diezmo completo</button>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-      <span style="font-size:11.5px;color:var(--mut)">Ver equivalentes en:</span>
-      <div class="display-cur" id="displayCur">
-        <button type="button" data-c="USD" class="sel">USD</button>
-        <button type="button" data-c="COP">COP</button>
-        <button type="button" data-c="Bs">Bs</button>
-      </div>
-    </div>
-    <div class="anti-dev-tip" id="antiDevTip" hidden></div>
-    <div class="deuda-ok-banner" id="deudaSaldadaBanner" hidden></div>
-    <form class="pct-editor" id="pctEditor" hidden>
-      <div class="pct-grid">
-        <label class="pct-field"><span>Gastos fijos</span><span><input id="pFijos" type="number" min="0" max="100" step="1">%</span></label>
-        <label class="pct-field"><span>Disfrute</span><span><input id="pDisfrute" type="number" min="0" max="100" step="1">%</span></label>
-        <label class="pct-field"><span>Ahorro</span><span><input id="pAhorro" type="number" min="0" max="100" step="1">%</span></label>
-        <label class="pct-field"><span>Diezmo</span><span><input id="pDiezmo" type="number" min="0" max="100" step="1">%</span></label>
-        <label class="pct-field"><span>Deudas</span><span><input id="pDeudas" type="number" min="0" max="100" step="1">%</span></label>
-      </div>
-      <div class="pct-foot">
-        <span class="pct-sum ok" id="pctSum">Total: 100% ✓</span>
-        <button type="submit" class="pct-save" id="btnSavePct">Guardar %</button>
-      </div>
-    </form>
-    <div class="budget-list" id="budgetList"></div>
   </section>
 
-  <!-- 4a. RESUMEN MENSUAL Y ANUAL -->
-  <section class="card tab-sec" data-tab="inicio" id="secResumenMes">
-    <div class="card-head">
-      <h2 id="resumenTit"><span class="sec-ico em"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Resumen del mes</h2>
-      <div class="display-cur" id="resumenModo">
-        <button type="button" data-rm="mes" class="sel">Mes</button>
-        <button type="button" data-rm="anio">Año</button>
+  <!-- 4. PLAN DEL SUELDO (DESPLEGABLE CERRADO POR DEFECTO) -->
+  <section class="card acc-card tab-sec" data-tab="inicio" data-sub="plan" id="secPresupuesto" hidden>
+    <button type="button" class="acc-toggle" data-acc-target="accPlanPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <div>
+          <span class="acc-title">Plan del sueldo</span>
+          <span class="acc-sub blur-amt" id="accPlanSub">Base 0,00 USD · toca para abrir</span>
+        </div>
       </div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accPlanPanel" hidden>
+      <div class="card-head" style="margin-top:10px">
+        <h2>Distribución</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill-tag num blur-amt" id="sueldoBase">Sueldo: 0,00 USD</span>
+          <button type="button" class="btn-pill sec" id="btnEditPct" style="display:inline-flex;align-items:center;gap:4px">%</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:11.5px;color:var(--mut)">Ver equivalentes en:</span>
+        <div class="display-cur" id="displayCur">
+          <button type="button" data-c="USD" class="sel">USD</button>
+          <button type="button" data-c="COP">COP</button>
+          <button type="button" data-c="Bs">Bs</button>
+        </div>
+      </div>
+      <div class="anti-dev-tip" id="antiDevTip" hidden></div>
+      <div class="deuda-ok-banner" id="deudaSaldadaBanner" hidden></div>
+      <form class="pct-editor" id="pctEditor" hidden>
+        <div class="pct-grid">
+          <label class="pct-field"><span>Gastos fijos</span><span><input id="pFijos" type="number" min="0" max="100" step="1">%</span></label>
+          <label class="pct-field"><span>Disfrute</span><span><input id="pDisfrute" type="number" min="0" max="100" step="1">%</span></label>
+          <label class="pct-field"><span>Ahorro</span><span><input id="pAhorro" type="number" min="0" max="100" step="1">%</span></label>
+          <label class="pct-field"><span>Diezmo</span><span><input id="pDiezmo" type="number" min="0" max="100" step="1">%</span></label>
+          <label class="pct-field"><span>Deudas</span><span><input id="pDeudas" type="number" min="0" max="100" step="1">%</span></label>
+        </div>
+        <div class="pct-foot">
+          <span class="pct-sum ok" id="pctSum">Total: 100% ✓</span>
+          <button type="submit" class="pct-save" id="btnSavePct">Guardar %</button>
+        </div>
+      </form>
+      <div class="budget-list" id="budgetList"></div>
     </div>
-    <p style="margin:0 0 8px;font-size:11.5px;color:var(--mut)" id="mesTit">Mes actual</p>
-    <div class="mes-grid" id="mesGrid"></div>
-    <div id="anioMeses" style="margin-top:10px" hidden></div>
+  </section>
+
+  <!-- 4a. RESUMEN MENSUAL Y ANUAL (DESPLEGABLE CERRADO POR DEFECTO) -->
+  <section class="card acc-card tab-sec" data-tab="inicio" data-sub="plan" id="secResumenMes" hidden>
+    <button type="button" class="acc-toggle" data-acc-target="accResumenPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <div>
+          <span class="acc-title">Resumen del mes</span>
+          <span class="acc-sub" id="accResumenSub">Mes y año · toca para abrir</span>
+        </div>
+      </div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accResumenPanel" hidden>
+      <div class="card-head" style="margin-top:10px">
+        <h2 id="resumenTit">Resumen del mes</h2>
+        <div class="display-cur" id="resumenModo">
+          <button type="button" data-rm="mes" class="sel">Mes</button>
+          <button type="button" data-rm="anio">Año</button>
+        </div>
+      </div>
+      <p style="margin:0 0 8px;font-size:11.5px;color:var(--mut)" id="mesTit">Mes actual</p>
+      <div class="mes-grid" id="mesGrid"></div>
+      <div id="anioMeses" style="margin-top:10px" hidden></div>
+    </div>
   </section>
 
   <!-- 4b. DEUDAS -->
-  <section class="card tab-sec" data-tab="diezmo" id="secDeudas" hidden>
+  <section class="card tab-sec" data-tab="deudas" id="secDeudas" hidden>
     <div class="card-head">
-      <h2 id="deudasTit"><span class="sec-ico ro"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span>Deudas (10% del sueldo)</h2>
+      <h2 id="deudasTit">Deudas (10% del sueldo)</h2>
       <div style="display:flex;align-items:center;gap:6px">
         <span class="pill-tag num blur-amt" id="deudasPendTotal">0,00 USD</span>
         <button type="button" class="btn-pill" id="btnNuevaDeuda">+ Deuda</button>
@@ -1013,27 +1396,38 @@
   <!-- 5. FONDOS (NO APARECEN EN BALANCE) -->
   <section class="card tab-sec" data-tab="fondos" id="secFondos" hidden>
     <div class="card-head">
-      <h2><span class="sec-ico em"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>Fondos (fuera del balance)</h2>
+      <h2>Fondos (fuera del balance)</h2>
       <span class="pill-tag num blur-amt" id="fondosTotal">0,00 USD</span>
     </div>
     <div class="fondos-grid" id="fondosGrid"></div>
   </section>
 
-  <!-- 5b. HISTORIAL DE FONDOS -->
-  <section class="card tab-sec" data-tab="fondos" id="secFondosHist" hidden>
-    <div class="card-head">
-      <h2><span class="sec-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Historial de fondos</h2>
-      <span class="pill-tag" id="fondosHistCount">0</span>
+  <!-- 5b. HISTORIAL DE FONDOS (DESPLEGABLE CERRADO POR DEFECTO) -->
+  <section class="card acc-card tab-sec" data-tab="fondos" id="secFondosHist" hidden>
+    <button type="button" class="acc-toggle" data-acc-target="accFondosHistPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <div>
+          <span class="acc-title">Historial de fondos</span>
+          <span class="acc-sub" id="accFondosHistSub">0 registros · toca para ver</span>
+        </div>
+      </div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accFondosHistPanel" hidden>
+      <div class="card-head" style="margin-top:10px">
+        <h2>Movimientos manuales</h2>
+        <span class="pill-tag" id="fondosHistCount">0</span>
+      </div>
+      <div class="f-hist-list" id="fondosHistList"></div>
     </div>
-    <div class="f-hist-list" id="fondosHistList"></div>
   </section>
 
   <!-- 6. TASAS AUTOMÁTICAS DEL DÍA -->
   <section class="card tab-sec" data-tab="tasas" id="secTasas" hidden>
     <div class="card-head">
-      <h2><span class="sec-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></span>Tasas automáticas del día</h2>
+      <h2>Tasas automáticas del día</h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn-pill sec" id="btnCambioDivisaTasas">⇄ Cambiar divisa</button>
+        <button type="button" class="btn-pill sec" id="btnCambioDivisaTasas">⇄ Cambiar</button>
         <button type="button" class="btn-pill" id="btnSyncTasas">↻ Actualizar</button>
       </div>
     </div>
@@ -1054,10 +1448,18 @@
     </div>
   </section>
 
-  <!-- 7. MOVIMIENTOS -->
-  <section class="card tab-sec" data-tab="tasas" id="secMovs" hidden>
+  <!-- 7. MOVIMIENTOS (SUB-PESTAÑA EN INICIO) -->
+  <section class="card tab-sec" data-tab="inicio" data-sub="movs" id="secMovs" hidden>
+    <div class="tabs" id="tabs">
+      <button data-p="dia" class="activo">Hoy</button>
+      <button data-p="semana">Semana</button>
+      <button data-p="mes">Mes</button>
+    </div>
+    <div class="rango-row" style="margin-bottom:10px">
+      <span id="rango"></span>
+    </div>
     <div class="card-head">
-      <h2><span class="sec-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Movimientos del periodo</h2>
+      <h2>Movimientos del periodo</h2>
       <span class="pill-tag" id="movCount">0</span>
     </div>
     <input class="search-in" id="buscador" placeholder="Buscar descripción o categoría...">
@@ -1070,29 +1472,36 @@
     <div id="lista"></div>
   </section>
 
-  <!-- 8. RESPALDO DE DATOS -->
-  <section class="card tab-sec" data-tab="tasas" id="secBackup" hidden>
-    <div class="card-head">
-      <h2><span class="sec-ico em"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>Respaldo de datos</h2>
-      <span class="pill-tag">Local</span>
+  <!-- 8. RESPALDO DE DATOS (DESPLEGABLE CERRADO POR DEFECTO) -->
+  <section class="card acc-card tab-sec" data-tab="tasas" id="secBackup" hidden>
+    <button type="button" class="acc-toggle" data-acc-target="accBackupPanel" aria-expanded="false">
+      <div class="acc-toggle-l">
+        <div>
+          <span class="acc-title">Respaldo y saldo en $0</span>
+          <span class="acc-sub">Exportar, restaurar o reiniciar datos</span>
+        </div>
+      </div>
+      <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel" id="accBackupPanel" hidden>
+      <p style="margin:10px 0 10px;font-size:12px;color:var(--mut);line-height:1.4">Guarda una copia de tus movimientos, notas, fondos y deudas por si cambias de teléfono o limpias el navegador.</p>
+      <div class="bk-row">
+        <button type="button" class="bk-btn pri" id="btnExportData">Exportar respaldo</button>
+        <button type="button" class="bk-btn" id="btnImportData">Restaurar respaldo</button>
+      </div>
+      <button type="button" class="bk-btn danger" id="btnResetData">Borrar movimientos y dejar saldo en $0</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <p class="bk-msg" id="bkMsg" hidden></p>
     </div>
-    <p style="margin:0 0 10px;font-size:12px;color:var(--mut);line-height:1.4">Guarda una copia de tus movimientos, notas, fondos y deudas por si cambias de teléfono o limpias el navegador.</p>
-    <div class="bk-row">
-      <button type="button" class="bk-btn pri" id="btnExportData">Exportar respaldo</button>
-      <button type="button" class="bk-btn" id="btnImportData">Restaurar respaldo</button>
-    </div>
-    <button type="button" class="bk-btn danger" id="btnResetData">Borrar movimientos y dejar saldo en $0</button>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <p class="bk-msg" id="bkMsg" hidden></p>
   </section>
 </main>
 
 <nav class="dock">
-  <button type="button" class="dock-btn on" data-tab-btn="inicio"><span><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M16 14h2"/></svg></span>Inicio</button>
-  <button type="button" class="dock-btn" data-tab-btn="diezmo"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-8.7C1 8.8 3.2 5 6.8 5c2.1 0 3.7 1.1 5.2 2.8C13.5 6.1 15.1 5 17.2 5 20.8 5 23 8.8 21.2 12.3 19 16.6 12 21 12 21z"/></svg></span>Diezmo</button>
+  <button type="button" class="dock-btn on" data-tab-btn="inicio"><span><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Inicio</button>
+  <button type="button" class="dock-btn" data-tab-btn="fondos"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3z"/></svg></span>Fondos</button>
   <button type="button" class="dock-add" id="abrir" aria-label="Nuevo movimiento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button type="button" class="dock-btn" data-tab-btn="fondos"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3.5V12c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>Fondos</button>
-  <button type="button" class="dock-btn" data-tab-btn="tasas"><span><svg class="ico" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></span>Tasas</button>
+  <button type="button" class="dock-btn" data-tab-btn="deudas"><span><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span>Deudas</button>
+  <button type="button" class="dock-btn" data-tab-btn="tasas"><span><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>Tasas</button>
 </nav>
 
 <div class="velo" id="velo"></div>
@@ -1686,6 +2095,8 @@ function renderNotas() {
   const totalPendCount = pend.length + pendsIng.length + (rec10 ? 1 : 0);
   $('secNotas').classList.toggle('vacia', totalPendCount === 0);
   $('notasCount').textContent = totalPendCount ? `${totalPendCount} pendiente${totalPendCount > 1 ? 's' : ''}` : 'Al día ✓';
+  if ($('accNotasSub')) $('accNotasSub').textContent = totalPendCount ? `${totalPendCount} pendiente${totalPendCount > 1 ? 's' : ''} · toca para ver` : 'Al día · toca para agregar nota';
+  if ($('accNotasDot')) $('accNotasDot').className = 'acc-dot ' + (totalPendCount ? 'warn' : 'ok');
   $('btnVerResueltas').hidden = res.length === 0;
   $('btnVerResueltas').textContent = mostrarResueltas ? `Ocultar (${res.length})` : `Resueltas (${res.length})`;
 
@@ -1798,15 +2209,23 @@ function render() {
     if (m.cat === 'Pago de deuda') gastadoDeudas += usd;
   });
 
-  const wLabels = { USD: 'Billetera Dólares', COP: 'Billetera Pesos', Bs: 'Billetera Bs' };
+  const wLabels = { USD: 'Dólares', COP: 'Pesos', Bs: 'Bolívares' };
   const wCols = { USD: 'var(--usd)', COP: 'var(--cop)', Bs: 'var(--bs)' };
   $('wallets').innerHTML = ['USD', 'COP', 'Bs'].map(m => `
     <button type="button" class="wallet${filtroMoneda === m ? ' sel' : ''}" data-w="${m}">
-      <div class="wallet-top"><span><i class="w-dot" style="background:${wCols[m]}"></i>${wLabels[m]}</span></div>
-      <b class="num blur-amt">${fmt(billetera[m])} ${m}</b>
-      <div class="wallet-sub num blur-amt">
-        <span class="${ingDispMon[m] === 0 ? 'w-z' : 'w-in'}">↗ ${fmt(ingDispMon[m])}</span>
-        <span class="${egrBalMon[m] === 0 ? 'w-z' : 'w-out'}">↘ ${fmt(egrBalMon[m])}</span>
+      <div class="wallet-left">
+        <i class="w-dot" style="background:${wCols[m]}"></i>
+        <div>
+          <span class="wallet-name">${wLabels[m]}</span>
+          <span class="wallet-code">${m}</span>
+        </div>
+      </div>
+      <div class="wallet-right">
+        <b class="wallet-amt num blur-amt">${m === 'COP' ? fmt(billetera[m]).replace(/,00$/, '') : fmt(billetera[m])}<small>${m}</small></b>
+        <div class="wallet-sub num blur-amt">
+          <span class="${ingDispMon[m] === 0 ? 'w-z' : 'w-in'}">↗ ${fmt(ingDispMon[m])}</span>
+          <span class="${egrBalMon[m] === 0 ? 'w-z' : 'w-out'}">↘ ${fmt(egrBalMon[m])}</span>
+        </div>
       </div>
     </button>`).join('');
 
@@ -1909,9 +2328,16 @@ function render() {
   $('btnPagarDiezmo').textContent = diezmoPendUSD > 0.005
     ? `✓ Pagar diezmo completo`
     : '✓ Diezmo al día';
+  if ($('accDiezmoSub')) {
+    $('accDiezmoSub').textContent = diezmoPendUSD > 0.005
+      ? `Pendiente: $${fmt(diezmoPendUSD)} USD · ${fmt(redondearCOP(diezmoPendUSD * data.tasas.COP)).replace(/,00$/, '')} COP`
+      : (fuentesConIng === 0 ? 'Sin ingresos esta semana · toca para ver' : 'Al día esta semana ✓');
+  }
 
   // 3. Presupuesto del Sueldo total por porcentajes (editables + prioridad anti-devaluación)
   $('sueldoBase').textContent = `Sueldo total: ${fmt(sueldoTotalUSD * factor)} ${displayCur}`;
+  if ($('accPlanSub')) $('accPlanSub').textContent = `Base ${fmt(sueldoTotalUSD * factor)} ${displayCur} · toca para ver barras`;
+  if ($('accFondosHistSub')) $('accFondosHistSub').textContent = `${(data.fondosHist || []).length} registro${(data.fondosHist || []).length === 1 ? '' : 's'} · toca para ver`;
   $('deudasTit').innerHTML = `<span class="sec-ico ro">${ic('card')}</span>${P.deudas > 0 ? `Deudas (${P.deudas}% del sueldo)` : 'Deudas'}`;
   const tipEl = $('antiDevTip');
   if (billetera.Bs > 1) {
@@ -3162,13 +3588,41 @@ $('fondoForm').addEventListener('submit', e => {
   guardar(); cerrarHoja(); renderNotas(); render();
 });
 let tabActual = 'inicio';
+let subActual = 'resumen';
+function syncVisibilidad() {
+  if ($('enfoqueSubTabs')) $('enfoqueSubTabs').hidden = tabActual !== 'inicio';
+  document.querySelectorAll('.tab-sec').forEach(el => {
+    const matchTab = el.dataset.tab === tabActual;
+    const matchSub = tabActual !== 'inicio' || !el.dataset.sub || el.dataset.sub === subActual;
+    el.hidden = !(matchTab && matchSub);
+  });
+  document.querySelectorAll('.dock-btn[data-tab-btn]').forEach(b => b.classList.toggle('on', b.dataset.tabBtn === tabActual));
+  document.querySelectorAll('[data-sub-btn]').forEach(b => b.classList.toggle('on', b.dataset.subBtn === subActual));
+}
 function irATab(t) {
-  tabActual = t;
-  document.querySelectorAll('.tab-sec').forEach(el => { el.hidden = el.dataset.tab !== t; });
-  document.querySelectorAll('.dock-btn[data-tab-btn]').forEach(b => b.classList.toggle('on', b.dataset.tabBtn === t));
+  if (t === 'diezmo') { tabActual = 'inicio'; subActual = 'plan'; }
+  else { tabActual = t; }
+  syncVisibilidad();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function irASub(s) {
+  tabActual = 'inicio';
+  subActual = s;
+  syncVisibilidad();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.querySelectorAll('.dock-btn[data-tab-btn]').forEach(b => b.addEventListener('click', () => irATab(b.dataset.tabBtn)));
+document.querySelectorAll('[data-sub-btn]').forEach(b => b.addEventListener('click', () => irASub(b.dataset.subBtn)));
+document.addEventListener('click', e => {
+  const t = e.target.closest('.acc-toggle[data-acc-target]');
+  if (!t) return;
+  const panel = $(t.dataset.accTarget);
+  if (!panel) return;
+  const open = panel.hidden;
+  panel.hidden = !open;
+  t.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+syncVisibilidad();
 
 $('btnExportData').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -3555,9 +4009,39 @@ function actualizarPinUI() {
     $('btnResetPin').hidden = false;
   }
 }
+function syncPinDots() {
+  const len = ($('pinIn').value || '').length;
+  document.querySelectorAll('#pinDots i').forEach((d, i) => d.classList.toggle('on', i < len));
+}
+function pushPinKey(k) {
+  if (k === 'del') {
+    $('pinIn').value = $('pinIn').value.slice(0, -1);
+    $('pinErr').hidden = true;
+    syncPinDots();
+    return;
+  }
+  if ($('pinIn').value.length >= 4) return;
+  $('pinIn').value += k;
+  $('pinErr').hidden = true;
+  syncPinDots();
+  if ($('pinIn').value.length === 4) {
+    setTimeout(() => $('pinForm').requestSubmit(), 120);
+  }
+}
+$('pinPad').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]');
+  if (!b) return;
+  pushPinKey(b.dataset.k);
+});
+document.addEventListener('keydown', e => {
+  if ($('verseSplash').classList.contains('hide')) return;
+  if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pushPinKey(e.key); }
+  else if (e.key === 'Backspace') { e.preventDefault(); pushPinKey('del'); }
+});
 $('pinIn').addEventListener('input', () => {
   $('pinIn').value = $('pinIn').value.replace(/\D/g, '').slice(0, 4);
   $('pinErr').hidden = true;
+  syncPinDots();
 });
 $('btnCambiarPin').addEventListener('click', () => {
   pinModo = 'verificarActual';
@@ -3592,17 +4076,19 @@ $('pinForm').addEventListener('submit', e => {
       $('pinErr').textContent = 'PIN actual incorrecto.';
       $('pinErr').hidden = false;
       $('pinIn').value = '';
+      syncPinDots();
       return;
     }
     pinModo = 'nuevoPin';
     actualizarPinUI();
-    $('pinIn').focus();
+    syncPinDots();
     return;
   }
   if (val !== data.pin) {
     $('pinErr').textContent = 'PIN incorrecto. Intenta de nuevo.';
     $('pinErr').hidden = false;
     $('pinIn').value = '';
+    syncPinDots();
     return;
   }
   $('verseSplash').classList.add('hide');
@@ -3610,11 +4096,12 @@ $('pinForm').addEventListener('submit', e => {
 $('btnLock').addEventListener('click', () => {
   pinModo = 'normal';
   actualizarPinUI();
+  syncPinDots();
   mostrarFraseDara();
   $('verseSplash').classList.remove('hide');
-  setTimeout(() => $('pinIn').focus(), 100);
 });
 actualizarPinUI();
+syncPinDots();
 
 const FRASES_DARA = [
   'Admiro demasiado tu esfuerzo y tus ganas de salir adelante. Gracias por permitirme caminar contigo y apoyarte en lo que construyes',

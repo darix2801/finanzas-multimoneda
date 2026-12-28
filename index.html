@@ -2271,7 +2271,7 @@ function recordatorioDeuda10() {
   }
   if (!primera || totalPend <= 0.01) return null;
   const refStr = $('ref').value || hoy();
-  const [a, b] = rango(refStr, periodo);
+  const [a, b] = rango(refStr, periodo === 'todo' ? 'todo' : 'mes');
   let sueldoUSD = 0, pagadoPerUSD = 0;
   data.movs.forEach(m => {
     if (m.fecha < a || m.fecha > b) return;
@@ -2286,7 +2286,9 @@ function recordatorioDeuda10() {
     }
   });
   const disp = Math.max(0, sueldoUSD * (pDeuda / 100) - pagadoPerUSD);
-  if (disp <= 0.01) return null;
+  if (disp <= 0.01) {
+    return { tipo: 'pendiente', pct: pDeuda, montoUSD: totalPend, deuda: primera };
+  }
   return { tipo: 'abonar', pct: pDeuda, montoUSD: Math.min(disp, totalPend), deuda: primera };
 }
 function renderNotas() {
@@ -2339,12 +2341,14 @@ function renderNotas() {
       <button type="button" class="reasign-btn" data-go-reasign="1">Reasignar %</button>
     </div>` : `
     <div class="nota-item">
-      <span class="nota-check" style="border-color:rgba(251,113,133,.5);color:#FECDD3;font-size:10px;font-weight:700;cursor:default">${rec10.pct}%</span>
+      <span class="nota-check" style="border-color:rgba(251,113,133,.5);color:#FECDD3;font-size:10px;font-weight:700;cursor:default">${rec10.tipo === 'pendiente' ? '!' : `${rec10.pct}%`}</span>
       <div class="nota-body">
-        <div class="nota-txt">Abonar <b class="num blur-amt">${fmt(rec10.montoUSD * factor)} ${displayCur}</b> a ${esc(rec10.deuda.nombre)}</div>
+        <div class="nota-txt">${rec10.tipo === 'pendiente'
+          ? `Deuda pendiente: <b class="num blur-amt">${fmt(rec10.montoUSD * factor)} ${displayCur}</b> (${esc(rec10.deuda.nombre)})`
+          : `Abonar <b class="num blur-amt">${fmt(rec10.montoUSD * factor)} ${displayCur}</b> a ${esc(rec10.deuda.nombre)}`}</div>
         <div class="nota-meta">
-          <span class="nota-tag Deuda10">Deuda ${rec10.pct}%</span>
-          <span class="nota-auto">Del ${rec10.pct}% del sueldo · se quita al abonar</span>
+          <span class="nota-tag Deuda10">${rec10.tipo === 'pendiente' ? 'Deuda' : `Deuda ${rec10.pct}%`}</span>
+          <span class="nota-auto">${rec10.tipo === 'pendiente' ? 'Recordatorio automático · se quita al saldar' : `Del ${rec10.pct}% del sueldo del mes · se quita al abonar`}</span>
         </div>
       </div>
       <button type="button" class="d-abonar-btn" data-abonar-nota-deuda="${rec10.deuda.id}" data-abonar-usd="${rec10.montoUSD.toFixed(2)}">+ Abonar</button>
@@ -3866,7 +3870,7 @@ $('deudaForm').addEventListener('submit', e => {
   if (!nombre || !raw || raw <= 0) return;
   const tasa = mon === 'USD' ? 1 : (mon === 'COP' ? data.tasas.COP : (data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0]));
   data.deudas.unshift({ id: Date.now(), nombre, totalUSD: Number((raw / tasa).toFixed(2)), pagadoBaseUSD: 0, nota: $('dNota').value.trim() });
-  guardar(); $('dNombre').value = ''; $('dTotal').value = ''; $('dNota').value = ''; $('deudaForm').hidden = true; render();
+  guardar(); $('dNombre').value = ''; $('dTotal').value = ''; $('dNota').value = ''; $('deudaForm').hidden = true; renderNotas(); render();
 });
 $('deudasList').addEventListener('click', e => {
   const ab = e.target.closest('[data-abonar-deuda]');
@@ -3876,7 +3880,7 @@ $('deudasList').addEventListener('click', e => {
     return;
   }
   const del = e.target.closest('[data-del-deuda]');
-  if (del) { if (!confirm('¿Eliminar esta deuda?')) return; data.deudas = data.deudas.filter(x => x.id !== +del.dataset.delDeuda); guardar(); render(); }
+  if (del) { if (!confirm('¿Eliminar esta deuda?')) return; data.deudas = data.deudas.filter(x => x.id !== +del.dataset.delDeuda); guardar(); renderNotas(); render(); }
 });
 $('fondosGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-fondo-act]');

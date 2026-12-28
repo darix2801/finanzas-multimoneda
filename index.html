@@ -2681,7 +2681,7 @@ function render() {
           <div><div class="fondo-name">Fondo de Ahorros</div><div class="fondo-sub">${P.ahorro}% Sueldo + Propinas · solo USD y COP</div></div>
         </div>
         <div class="fondo-acc-r">
-          <div class="fondo-amt num blur-amt"><b style="color:var(--ing)">${fmt(totalAhorro * factor)} ${displayCur}</b><small>Equiv. total</small></div>
+          <div class="fondo-amt num blur-amt"><b style="color:var(--ing)">${fmt(totalAhorro * factor)} ${displayCur}</b><small>${displayCur === 'COP' ? `≈ $${fmt(totalAhorro)} USD` : `≈ ${fmt(redondearCOP(totalAhorro * data.tasas.COP))} COP`}</small></div>
           <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </div>
       </button>
@@ -2711,7 +2711,7 @@ function render() {
           <div><div class="fondo-name">Fondo de Inversión (iPhones)</div><div class="fondo-sub">Solo para reinvertir y diezmo</div></div>
         </div>
         <div class="fondo-acc-r">
-          <div class="fondo-amt num blur-amt"><b style="color:#111318">${fmt(totalInv * factor)} ${displayCur}</b><small>Equiv. total</small></div>
+          <div class="fondo-amt num blur-amt"><b style="color:#111318">${fmt(totalInv * factor)} ${displayCur}</b><small>${displayCur === 'COP' ? `≈ $${fmt(totalInv)} USD` : `≈ ${fmt(redondearCOP(totalInv * data.tasas.COP))} COP`}</small></div>
           <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </div>
       </button>

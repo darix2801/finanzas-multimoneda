@@ -1413,7 +1413,12 @@
               <option value="Bs">Bs</option>
             </select>
           </div>
-          <label class="nota-chk-lbl" id="notaSinDiezmoLbl"><input type="checkbox" id="notaSinDiezmo"> Sin diezmo (entra directo a tu billetera)</label>
+          <select id="notaCobroDest" style="font-size:15px">
+            <option value="billetera">Entra a: Billetera</option>
+            <option value="ahorros">Entra a: Fondo de Ahorros (USD/COP)</option>
+            <option value="inversion">Entra a: Fondo de Inversión (USD/COP)</option>
+          </select>
+          <label class="nota-chk-lbl" id="notaSinDiezmoLbl"><input type="checkbox" id="notaSinDiezmo"> Sin diezmo (no suma al diezmo semanal)</label>
         </div>
       </form>
       <div class="notas-list" id="notasPendientes"></div>
@@ -1667,9 +1672,14 @@
   <input id="fecha" type="date" required>
   <div class="cats" id="cats"></div>
   <p class="rule-note" id="ruleNote"></p>
+  <select id="destinoCobro" hidden>
+    <option value="billetera">Entra a: Billetera</option>
+    <option value="ahorros">Entra a: Fondo de Ahorros (USD/COP)</option>
+    <option value="inversion">Entra a: Fondo de Inversión (USD/COP)</option>
+  </select>
   <label class="sin-diezmo-wrap" id="sinDiezmoWrap" hidden>
     <input type="checkbox" id="ingSinDiezmo">
-    <span>Sin diezmo · entra 100% directo a tu billetera</span>
+    <span>Sin diezmo · no suma al diezmo semanal</span>
   </label>
   <select id="origenDiezmo" hidden>
     <option value="balance">Sale de: Balance (Diezmo de Sueldo)</option>
@@ -1925,7 +1935,7 @@ function getRuleHint(tipo, cat) {
       'Sueldo': `${P.ahorro}% Ahorro (Fondo) · ${P.diezmo}% Diezmo · ${P.disfrute}% Disfrute · ${P.fijos}% Gastos fijos${P.deudas > 0 ? ` · ${P.deudas}% Pago de deudas` : ''} = 100%.`,
       'Ventas de iPhones': 'No aparece en Balance: entra al Fondo de Inversión (USD/COP) y el 20% de Diezmo sale solo de tu ganancia (venta menos costo).',
       'Propinas': 'No aparece en Balance: va directo al Fondo de Ahorros en USD o COP (y su 20% se suma al Diezmo semanal).',
-      'Cobro': 'Dinero que te debían: entra 100% directo a tu billetera (sin apartar ahorro). Marca "Sin diezmo" si no debe generar diezmo.'
+      'Cobro': 'Dinero que te debían: elige si entra a tu Billetera, Fondo de Ahorros o Fondo de Inversión. Marca "Sin diezmo" si no debe generar diezmo.'
     },
     egreso: {
       'Gastos fijos': `Se descuenta de tu Balance disponible y cuenta contra tu ${P.fijos}% de Gastos fijos.`,
@@ -2096,7 +2106,16 @@ function saldosDisponibles() {
         inv += usd;
         inversionMon[m.moneda] += m.monto;
       } else if (m.cat === 'Cobro') {
-        if (billetera[m.moneda] !== undefined) billetera[m.moneda] += m.monto;
+        if (m.destino === 'ahorros') {
+          ahorro += usd;
+          if (m.moneda === 'USD' || m.moneda === 'COP') ahorrosMon[m.moneda] += m.monto;
+          else ahorrosMon.USD += usd;
+        } else if (m.destino === 'inversion') {
+          inv += usd;
+          inversionMon[m.moneda] += m.monto;
+        } else {
+          if (billetera[m.moneda] !== undefined) billetera[m.moneda] += m.monto;
+        }
       }
     } else {
       if (m.yaDescontadoDeFondo) return;
@@ -2340,6 +2359,7 @@ function renderNotas() {
         ${n.obs ? `<div class="nota-obs">Obs: ${esc(n.obs)}</div>` : ''}
         <div class="nota-meta">
           <span class="nota-tag ${esc(tagCls(n.tag))}">${esc(n.tag)}</span>
+          ${n.destino === 'ahorros' ? `<span class="nota-tag SinDiezmo">Fondo Ahorros</span>` : (n.destino === 'inversion' ? `<span class="nota-tag SinDiezmo">Fondo Inversión</span>` : '')}
           ${n.sinDiezmo ? `<span class="nota-tag SinDiezmo">Sin diezmo</span>` : ''}
           <span>${bonito(n.fecha)}</span>
           ${n.autoRepone ? `<span class="nota-auto">${n.resuelta ? '✓ Repuesto' : '↻ Repone al resolver'}</span>` : ''}
@@ -2827,7 +2847,10 @@ function render() {
   const destLabel = m => {
     if (m.tipo === 'ingreso' && m.cat === 'Ventas de iPhones') return '→ Fondo Inversión';
     if (m.tipo === 'ingreso' && m.cat === 'Propinas') return '→ Fondo Ahorros';
-    if (m.tipo === 'ingreso' && m.cat === 'Cobro') return `→ 100% Billetera ${m.moneda}${m.sinDiezmo ? ' · Sin diezmo' : ''}`;
+    if (m.tipo === 'ingreso' && m.cat === 'Cobro') {
+      const dTxt = m.destino === 'ahorros' ? 'Fondo Ahorros' : (m.destino === 'inversion' ? 'Fondo Inversión' : `100% Billetera ${m.moneda}`);
+      return `→ ${dTxt}${m.sinDiezmo ? ' · Sin diezmo' : ''}`;
+    }
     if (m.tipo === 'ingreso' && m.cat === 'Sueldo') {
       if (m.moneda === 'Bs') return '→ 100% Billetera Bs';
       if (m.ahorroYaReservado && !(distAll.ratioCob > 0.001)) return `→ 100% Billetera ${m.moneda} (ahorro ya reservado)`;
@@ -2901,11 +2924,16 @@ function llenarCats() {
   }
   const esDiezmo = tipoActual === 'egreso' && catActual === 'Diezmo';
   $('origenDiezmo').hidden = !esDiezmo;
+  const esCobroIng = tipoActual === 'ingreso' && catActual === 'Cobro';
+  $('destinoCobro').hidden = !esCobroIng;
+  if (!esCobroIng) $('destinoCobro').value = 'billetera';
+  const cobroAFondo = esCobroIng && ($('destinoCobro').value === 'ahorros' || $('destinoCobro').value === 'inversion');
   const soloUsdCopMov = (esDiezmo && ($('origenDiezmo').value === 'ahorros' || $('origenDiezmo').value === 'inversion'))
     || (tipoActual === 'ingreso' && (catActual === 'Propinas' || catActual === 'Ventas de iPhones'))
+    || cobroAFondo
     || (tipoActual === 'egreso' && catActual === 'Inversión');
   aplicarMonedaSoloUsdCop($('moneda'), soloUsdCopMov, () => cargarTasa(true));
-  if (soloUsdCopMov && !(tipoActual === 'ingreso' && catActual === 'Ventas de iPhones')) {
+  if (soloUsdCopMov && !(tipoActual === 'ingreso' && catActual === 'Ventas de iPhones') && !cobroAFondo) {
     $('ruleNote').textContent = 'En Fondo de Ahorros, Propinas e Inversión (iPhones) solo se usan Dólares (USD) o Pesos (COP).';
   }
   const esDeuda = tipoActual === 'egreso' && catActual === 'Pago de deuda' && data.deudas.length > 0;
@@ -2915,7 +2943,6 @@ function llenarCats() {
     $('deudaSel').innerHTML = data.deudas.map(d => `<option value="${d.id}">Abonar a: ${esc(d.nombre)}</option>`).join('');
     if (data.deudas.some(d => String(d.id) === String(prevD))) $('deudaSel').value = prevD;
   }
-  const esCobroIng = tipoActual === 'ingreso' && catActual === 'Cobro';
   $('sinDiezmoWrap').hidden = !esCobroIng;
   if (!esCobroIng) $('ingSinDiezmo').checked = false;
   const esVentaIphone = tipoActual === 'ingreso' && catActual === 'Ventas de iPhones';
@@ -2948,11 +2975,13 @@ function tasasIngMulti() {
   return { bNom, tBs, tCop };
 }
 function monedasActivasMulti() {
-  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas'
+    || (catActual === 'Cobro' && ($('destinoCobro').value === 'ahorros' || $('destinoCobro').value === 'inversion'));
   return soloUsdCop ? ['USD', 'COP'] : ['USD', 'COP', 'Bs'];
 }
 function calcularPartesIngMulti() {
-  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+  const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas'
+    || (catActual === 'Cobro' && ($('destinoCobro').value === 'ahorros' || $('destinoCobro').value === 'inversion'));
   const { bNom, tBs, tCop } = tasasIngMulti();
   const u = parseFloat($('imValUSD').value) || 0;
   const c = parseFloat($('imValCOP').value) || 0;
@@ -3045,7 +3074,8 @@ function actualizarIngMultiUI() {
   if (multiOn) {
     $('bsSel').hidden = true;
     $('tasa').hidden = true;
-    const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas';
+    const soloUsdCop = catActual === 'Ventas de iPhones' || catActual === 'Propinas'
+      || (catActual === 'Cobro' && ($('destinoCobro').value === 'ahorros' || $('destinoCobro').value === 'inversion'));
     $('imRowBs').hidden = soloUsdCop;
     $('imBsSel').hidden = soloUsdCop;
     $('imTasaBsWrap').hidden = soloUsdCop;
@@ -3202,6 +3232,7 @@ function abrirHoja(presetTipo, presetCat, presetMonto, presetDesc, presetMoneda,
   if (presetCat) catActual = presetCat;
   if (presetMoneda) $('moneda').value = presetMoneda;
   if (presetOrigen) $('origenDiezmo').value = presetOrigen;
+  $('destinoCobro').value = (presetOpts && presetOpts.destino) ? presetOpts.destino : 'billetera';
   $('imTotalUSD').value = '';
   $('imValUSD').value = ''; $('imValCOP').value = ''; $('imValBs').value = '';
   $('imPctUSD').value = ''; $('imPctCOP').value = ''; $('imPctBs').value = '';
@@ -3513,12 +3544,20 @@ function syncNotaCobroExtra() {
   const conMonto = tag === 'Cobro' || tag === 'Pago';
   const esCobro = tag === 'Cobro';
   $('notaCobroExtra').hidden = !conMonto;
+  $('notaCobroDest').hidden = !esCobro;
   $('notaSinDiezmoLbl').hidden = !esCobro;
   $('notaCobroMonto').placeholder = esCobro ? '¿Cuánto debes cobrar?' : '¿Cuánto debes pagar?';
   if (!conMonto) $('notaCobroMonto').value = '';
-  if (!esCobro) $('notaSinDiezmo').checked = false;
+  if (!esCobro) {
+    $('notaSinDiezmo').checked = false;
+    $('notaCobroDest').value = 'billetera';
+  }
+  const destFondo = esCobro && ($('notaCobroDest').value === 'ahorros' || $('notaCobroDest').value === 'inversion');
+  aplicarMonedaSoloUsdCop($('notaCobroMon'), destFondo);
 }
 $('notaTag').addEventListener('change', syncNotaCobroExtra);
+$('notaCobroDest').addEventListener('change', syncNotaCobroExtra);
+$('destinoCobro').addEventListener('change', () => { llenarCats(); });
 $('btnNuevaNota').addEventListener('click', () => {
   $('notaForm').hidden = !$('notaForm').hidden;
   syncNotaCobroExtra();
@@ -3537,12 +3576,17 @@ $('notaForm').addEventListener('submit', e => {
       notaObj.monto = redondearMon(rawM, mon);
       notaObj.moneda = mon;
     }
-    if (tag === 'Cobro' && $('notaSinDiezmo').checked) notaObj.sinDiezmo = true;
+    if (tag === 'Cobro') {
+      if ($('notaSinDiezmo').checked) notaObj.sinDiezmo = true;
+      const dest = $('notaCobroDest').value || 'billetera';
+      if (dest !== 'billetera') notaObj.destino = dest;
+    }
   }
   data.notas.unshift(notaObj);
   guardar();
   $('notaTxt').value = '';
   $('notaCobroMonto').value = '';
+  $('notaCobroDest').value = 'billetera';
   $('notaSinDiezmo').checked = false;
   $('notaForm').hidden = true;
   renderNotas();
@@ -3552,7 +3596,7 @@ $('secNotas').addEventListener('click', e => {
   if (cobNota) {
     const n = data.notas.find(x => x.id === +cobNota.dataset.cobrarNota);
     if (n) {
-      abrirHoja('ingreso', 'Cobro', n.monto > 0 ? n.monto : '', n.texto, n.moneda || 'USD', null, null, null, 0, hoy(), { notaId: n.id, sinDiezmo: !!n.sinDiezmo });
+      abrirHoja('ingreso', 'Cobro', n.monto > 0 ? n.monto : '', n.texto, n.moneda || 'USD', null, null, null, 0, hoy(), { notaId: n.id, sinDiezmo: !!n.sinDiezmo, destino: n.destino || 'billetera' });
     }
     return;
   }
@@ -3652,7 +3696,7 @@ $('secNotas').addEventListener('click', e => {
       const tBs = (p.tasa > 0) ? p.tasa : (data.tasas.Bs[p.tasaNombre] || data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1);
       montoSug = Number((p.montoUSD * tBs).toFixed(2));
     }
-    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy());
+    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy(), { sinDiezmo: !!p.sinDiezmo, destino: p.destino || 'billetera' });
     return;
   }
   const del = e.target.closest('[data-del-nota]');
@@ -4126,7 +4170,7 @@ $('sueldoPendBanner').addEventListener('click', e => {
       const tBs = (p.tasa > 0) ? p.tasa : (data.tasas.Bs[p.tasaNombre] || data.tasas.Bs['BCV Dólar'] || Object.values(data.tasas.Bs)[0] || 1);
       montoSug = Number((p.montoUSD * tBs).toFixed(2));
     }
-    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy());
+    abrirHoja('ingreso', pCat, montoSug, p.desc || `${pCat} (${pMon})`, pMon, null, null, p.id, p.costo || 0, p.fecha || hoy(), { sinDiezmo: !!p.sinDiezmo, destino: p.destino || 'billetera' });
   }
 });
 $('form').addEventListener('submit', e => {
@@ -4166,6 +4210,7 @@ $('form').addEventListener('submit', e => {
     const fecha = $('fecha').value;
     const descBase = $('desc').value.trim();
     const esSinDiezmoMulti = catActual === 'Cobro' && $('ingSinDiezmo').checked;
+    const destCobroMulti = (catActual === 'Cobro' && $('destinoCobro').value !== 'billetera') ? $('destinoCobro').value : undefined;
     let idx = 0;
     activas.forEach(p => {
       const costoParteMon = (costoTotalUSD > 0 && asigUSD > 0)
@@ -4176,13 +4221,15 @@ $('form').addEventListener('submit', e => {
           id: baseId + (++idx), fecha, cat: catActual, desc: descBase,
           moneda: p.moneda, monto: p.monto, montoUSD: Number(p.usd.toFixed(2)),
           tasa: p.tasa, tasaNombre: p.tasaNombre, costo: costoParteMon,
-          sinDiezmo: esSinDiezmoMulti || undefined
+          sinDiezmo: esSinDiezmoMulti || undefined,
+          destino: destCobroMulti
         });
       } else {
         data.movs.push({
           id: baseId + (++idx), tipo: 'ingreso', fecha, cat: catActual,
           origen: null, deudaId: null, vuelto: null, costo: costoParteMon,
           sinDiezmo: esSinDiezmoMulti || undefined,
+          destino: destCobroMulti,
           desc: descBase, monto: p.monto, moneda: p.moneda, tasa: p.tasa, tasaNombre: p.tasaNombre
         });
       }
@@ -4277,12 +4324,14 @@ $('form').addEventListener('submit', e => {
   const pCobSave = (formPendienteId && tipoActual === 'ingreso') ? (data.sueldoPendientes || []).find(x => x.id === formPendienteId) : null;
   const esCobroPendSueldo = !!(pCobSave && catActual === 'Sueldo');
   const esSinDiezmo = tipoActual === 'ingreso' && catActual === 'Cobro' && $('ingSinDiezmo').checked;
+  const destCobro = (tipoActual === 'ingreso' && catActual === 'Cobro' && $('destinoCobro').value !== 'billetera') ? $('destinoCobro').value : undefined;
   const montoFinal = moneda === 'COP' ? redondearCOP(monto) : monto;
   data.movs.push({
     id: Date.now(), tipo: tipoActual, fecha: $('fecha').value, cat: catActual, origen, deudaId, vuelto, costo,
     ahorroYaReservado: esCobroPendSueldo || undefined,
     pendOrigUSD: esCobroPendSueldo ? (Number(pCobSave.montoUSD) || 0) : undefined,
     sinDiezmo: esSinDiezmo || undefined,
+    destino: destCobro,
     desc: $('desc').value.trim(), monto: montoFinal, moneda, tasa, tasaNombre: nombreBs
   });
   if (formPendienteId && tipoActual === 'ingreso') {

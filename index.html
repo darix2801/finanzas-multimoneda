@@ -1072,12 +1072,45 @@
   .mes-box b { color: #111318 !important; }
 
   /* Fondos, Deudas, Tasas, Movimientos */
-  .fondo-card { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
+  .fondo-card, .fondo-item {
+    background: #FFFFFF !important; border: 1px solid var(--border) !important;
+    border-radius: 16px !important; padding: 0 !important; overflow: hidden;
+  }
+  .fondo-acc-btn { padding: 14px !important; }
+  .fondo-acc-r { display: flex; align-items: center; gap: 10px; flex: none; }
+  .fondo-acc-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: #FAFAFB; }
+  .fondo-acc-body[hidden] { display: none !important; }
+  .fondo-ico, .fondo-ico.ahorro, .fondo-ico.inv {
+    background: #F3F4F6 !important; border: 1px solid var(--border) !important;
+    color: #111318 !important; border-radius: 12px !important;
+  }
+  .fondo-name { color: #111318 !important; }
+  .fondo-sub { color: var(--mut) !important; }
   .fondo-total { color: #15803D !important; }
   .fondo-card.inv .fondo-total { color: #111318 !important; }
-  .fondo-cur-chip { background: #FFFFFF !important; border: 1px solid var(--border) !important; color: #111318 !important; }
-  .fondo-btn.add { background: #111318 !important; color: #FFFFFF !important; border: 0 !important; }
-  .fondo-btn.ret { background: #E5E7EB !important; color: #111318 !important; border: 0 !important; }
+  .fondo-curs { margin-top: 0 !important; }
+  .f-cur-box, .fondo-cur-chip {
+    background: #FFFFFF !important; border: 1px solid var(--border) !important;
+    color: #111318 !important; border-radius: 12px !important; padding: 9px 11px !important;
+  }
+  .f-cur-box small { color: var(--mut) !important; }
+  .f-cur-box b { color: #111318 !important; font-size: 13.5px !important; }
+  .f-chip-src {
+    background: #F3F4F6 !important; border: 1px solid var(--border) !important;
+    color: #4B5563 !important;
+  }
+  .f-chip-src.warn {
+    background: #FEF9E7 !important; border-color: rgba(161,98,7,.28) !important;
+    color: #78350F !important;
+  }
+  .fondo-btn.add, .f-btn.add {
+    background: #111318 !important; color: #FFFFFF !important;
+    border: 1px solid #111318 !important; border-radius: 11px !important; padding: 10px 12px !important;
+  }
+  .fondo-btn.ret, .f-btn.sub {
+    background: #FFFFFF !important; color: #111318 !important;
+    border: 1px solid var(--border-strong) !important; border-radius: 11px !important; padding: 10px 12px !important;
+  }
   .f-hist-row { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
 
   .deuda-item { background: #F8F9FA !important; border: 1px solid var(--border) !important; }
@@ -2533,55 +2566,67 @@ function render() {
   const totalInv = Math.max(0, siInvUSD + invIng - invEgr - invDiezmo + invManual);
   $('fondosTotal').textContent = `${fmt((totalAhorro + totalInv) * factor)} ${displayCur}`;
 
+  const openAho = $('fondoBodyAho') && !$('fondoBodyAho').hidden;
+  const openInv = $('fondoBodyInv') && !$('fondoBodyInv').hidden;
   $('fondosGrid').innerHTML = `
     <div class="fondo-item">
-      <div class="fondo-top">
+      <button type="button" class="acc-toggle fondo-acc-btn" data-acc-target="fondoBodyAho" aria-expanded="${openAho ? 'true' : 'false'}">
         <div class="fondo-id">
           <span class="fondo-ico ahorro">${ic('shield', 'lg')}</span>
-          <div><div class="fondo-name">Fondo de Ahorros</div><div class="fondo-sub">${P.ahorro}% del Sueldo + 100% Propinas (solo USD y COP)</div></div>
+          <div><div class="fondo-name">Fondo de Ahorros</div><div class="fondo-sub">${P.ahorro}% Sueldo + Propinas · solo USD y COP</div></div>
         </div>
-        <div class="fondo-amt num blur-amt"><b style="color:var(--ing)">${fmt(totalAhorro * factor)} ${displayCur}</b><small>Equiv. total</small></div>
-      </div>
-      <div class="fondo-curs c2 num blur-amt">
-        <div class="f-cur-box"><small><i class="w-dot" style="background:var(--usd)"></i>Dólares</small><b>${fmt(ahorroMon.USD)} USD</b></div>
-        <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(ahorroMon.COP)} COP</b></div>
-      </div>
-      <div class="fondo-sources">
-        ${siAhoUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siAhoUSD * factor)} ${displayCur}</span>` : ''}
-        <span class="f-chip-src blur-amt">${P.ahorro}% Sueldo: ${fmt(ahorroSueldo * factor)} ${displayCur}</span>
-        <span class="f-chip-src blur-amt">Propinas: ${fmt(ahorroPropinas * factor)} ${displayCur}</span>
-        ${ahorroDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo Propinas: -${fmt(ahorroDiezmo * factor)} ${displayCur}</span>` : ''}
-        ${ahorroManual !== 0 ? `<span class="f-chip-src blur-amt">Ajustes/Retiros: ${ahorroManual > 0 ? '+' : ''}${fmt(ahorroManual * factor)} ${displayCur}</span>` : ''}
-        ${deudaAhorro > 0 ? `<span class="f-chip-src warn blur-amt">Por reponer: ${fmt(deudaAhorro * factor)} ${displayCur}</span>` : ''}
-      </div>
-      <div class="fondo-acts">
-        <button type="button" class="f-btn add" data-fondo-act="agregar" data-fondo="ahorros">+ Agregar</button>
-        <button type="button" class="f-btn sub" data-fondo-act="retirar" data-fondo="ahorros">− Retirar</button>
+        <div class="fondo-acc-r">
+          <div class="fondo-amt num blur-amt"><b style="color:var(--ing)">${fmt(totalAhorro * factor)} ${displayCur}</b><small>Equiv. total</small></div>
+          <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </button>
+      <div class="fondo-acc-body" id="fondoBodyAho" ${openAho ? '' : 'hidden'}>
+        <div class="fondo-curs c2 num blur-amt">
+          <div class="f-cur-box"><small><i class="w-dot" style="background:var(--usd)"></i>Dólares</small><b>${fmt(ahorroMon.USD)} USD</b></div>
+          <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(ahorroMon.COP)} COP</b></div>
+        </div>
+        <div class="fondo-sources">
+          ${siAhoUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siAhoUSD * factor)} ${displayCur}</span>` : ''}
+          <span class="f-chip-src blur-amt">${P.ahorro}% Sueldo: ${fmt(ahorroSueldo * factor)} ${displayCur}</span>
+          <span class="f-chip-src blur-amt">Propinas: ${fmt(ahorroPropinas * factor)} ${displayCur}</span>
+          ${ahorroDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo Propinas: -${fmt(ahorroDiezmo * factor)} ${displayCur}</span>` : ''}
+          ${ahorroManual !== 0 ? `<span class="f-chip-src blur-amt">Ajustes/Retiros: ${ahorroManual > 0 ? '+' : ''}${fmt(ahorroManual * factor)} ${displayCur}</span>` : ''}
+          ${deudaAhorro > 0 ? `<span class="f-chip-src warn blur-amt">Por reponer: ${fmt(deudaAhorro * factor)} ${displayCur}</span>` : ''}
+        </div>
+        <div class="fondo-acts">
+          <button type="button" class="f-btn add" data-fondo-act="agregar" data-fondo="ahorros">+ Agregar</button>
+          <button type="button" class="f-btn sub" data-fondo-act="retirar" data-fondo="ahorros">− Retirar</button>
+        </div>
       </div>
     </div>
     <div class="fondo-item">
-      <div class="fondo-top">
+      <button type="button" class="acc-toggle fondo-acc-btn" data-acc-target="fondoBodyInv" aria-expanded="${openInv ? 'true' : 'false'}">
         <div class="fondo-id">
           <span class="fondo-ico inv">${ic('trend', 'lg')}</span>
           <div><div class="fondo-name">Fondo de Inversión (iPhones)</div><div class="fondo-sub">Solo para reinvertir y diezmo</div></div>
         </div>
-        <div class="fondo-amt num blur-amt"><b style="color:var(--acc-2)">${fmt(totalInv * factor)} ${displayCur}</b><small>Equiv. total</small></div>
-      </div>
-      <div class="fondo-curs c2 num blur-amt">
-        <div class="f-cur-box"><small><i class="w-dot" style="background:var(--usd)"></i>Dólares</small><b>${fmt(invMon.USD)} USD</b></div>
-        <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(invMon.COP)} COP</b></div>
-      </div>
-      <div class="fondo-sources">
-        ${siInvUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siInvUSD * factor)} ${displayCur}</span>` : ''}
-        <span class="f-chip-src blur-amt">Ventas iPhones: ${fmt(invIng * factor)} ${displayCur}</span>
-        <span class="f-chip-src blur-amt">Invertido: -${fmt(invEgr * factor)} ${displayCur}</span>
-        ${invDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo iPhones: -${fmt(invDiezmo * factor)} ${displayCur}</span>` : ''}
-        ${invManual !== 0 ? `<span class="f-chip-src blur-amt">Ajustes/Retiros: ${invManual > 0 ? '+' : ''}${fmt(invManual * factor)} ${displayCur}</span>` : ''}
-        ${deudaInv > 0 ? `<span class="f-chip-src warn blur-amt">Por reponer: ${fmt(deudaInv * factor)} ${displayCur}</span>` : ''}
-      </div>
-      <div class="fondo-acts">
-        <button type="button" class="f-btn add" data-fondo-act="agregar" data-fondo="inversion">+ Agregar</button>
-        <button type="button" class="f-btn sub" data-fondo-act="retirar" data-fondo="inversion">− Retirar</button>
+        <div class="fondo-acc-r">
+          <div class="fondo-amt num blur-amt"><b style="color:#111318">${fmt(totalInv * factor)} ${displayCur}</b><small>Equiv. total</small></div>
+          <svg class="acc-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </button>
+      <div class="fondo-acc-body" id="fondoBodyInv" ${openInv ? '' : 'hidden'}>
+        <div class="fondo-curs c2 num blur-amt">
+          <div class="f-cur-box"><small><i class="w-dot" style="background:var(--usd)"></i>Dólares</small><b>${fmt(invMon.USD)} USD</b></div>
+          <div class="f-cur-box"><small><i class="w-dot" style="background:var(--cop)"></i>Pesos</small><b>${fmt(invMon.COP)} COP</b></div>
+        </div>
+        <div class="fondo-sources">
+          ${siInvUSD > 0 ? `<span class="f-chip-src blur-amt">Saldo inicial: ${fmt(siInvUSD * factor)} ${displayCur}</span>` : ''}
+          <span class="f-chip-src blur-amt">Ventas iPhones: ${fmt(invIng * factor)} ${displayCur}</span>
+          <span class="f-chip-src blur-amt">Invertido: -${fmt(invEgr * factor)} ${displayCur}</span>
+          ${invDiezmo > 0 ? `<span class="f-chip-src blur-amt">Diezmo iPhones: -${fmt(invDiezmo * factor)} ${displayCur}</span>` : ''}
+          ${invManual !== 0 ? `<span class="f-chip-src blur-amt">Ajustes/Retiros: ${invManual > 0 ? '+' : ''}${fmt(invManual * factor)} ${displayCur}</span>` : ''}
+          ${deudaInv > 0 ? `<span class="f-chip-src warn blur-amt">Por reponer: ${fmt(deudaInv * factor)} ${displayCur}</span>` : ''}
+        </div>
+        <div class="fondo-acts">
+          <button type="button" class="f-btn add" data-fondo-act="agregar" data-fondo="inversion">+ Agregar</button>
+          <button type="button" class="f-btn sub" data-fondo-act="retirar" data-fondo="inversion">− Retirar</button>
+        </div>
       </div>
     </div>`;
 

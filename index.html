@@ -2887,9 +2887,11 @@ function actualizarIngMultiUI() {
     const hardRecUSD = recPartes.filter(p => p.moneda !== 'Bs').reduce((s, p) => s + p.usd, 0);
     if (asigUSD > 0) {
       const pendDet = pendPartes.map(p => `${fmt(p.monto)} ${p.moneda}`).join(' + ');
-      let msg = totRefUSD > 0
-        ? `Recibido hoy: $${fmt(recUSD)} USD`
-        : `Total: $${fmt(asigUSD)} USD · Recibido hoy: $${fmt(recUSD)} USD`;
+      const recCOP = redondearCOP(recUSD * tCop);
+      const totCOP = redondearCOP(asigUSD * tCop);
+      let msg = (pendUSD > 0 && totRefUSD <= 0)
+        ? `Total: $${fmt(asigUSD)} USD (≈ ${fmt(totCOP)} COP) · Recibido hoy: $${fmt(recUSD)} USD (≈ ${fmt(recCOP)} COP)`
+        : `Recibido hoy: $${fmt(recUSD)} USD (≈ ${fmt(recCOP)} COP)`;
       if (pendUSD > 0) msg += ` · Pendiente: $${fmt(pendUSD)} USD (${pendDet})`;
       if (catActual === 'Sueldo') {
         const pctAh = data.porcentajes.ahorro || 0;

@@ -1952,16 +1952,15 @@ function convertirDesdeUSD(usd, cur) {
 
 /* ---------- Tasas automáticas del día ---------- */
 async function actualizarTasasAuto() {
-  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas (Monitor Dólar Vzla y Cúcuta)...';
-  let ok = 0, monitorOk = false, bcvDirecto = false, copCucutaOk = false, bcvFecha = '';
+  $('tasasEstado').innerHTML = '<i class="live-dot"></i>Actualizando tasas Bs (Monitor Dólar Vzla)...';
+  let ok = 0, monitorOk = false, bcvDirecto = false, bcvFecha = '';
   try {
-    const [rMon, rBcv, rDol, rEur, rBin, rCop] = await Promise.allSettled([
+    const [rMon, rBcv, rDol, rEur, rBin] = await Promise.allSettled([
       fetch('https://monitordolarve.com/api/v1/tasas?web=1').then(r => r.ok ? r.json() : null),
       fetch(`./bcv.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
       fetch('https://ve.dolarapi.com/v1/dolares').then(r => r.json()),
       fetch('https://ve.dolarapi.com/v1/euros').then(r => r.json()),
-      fetch('https://criptoya.com/api/binancep2p/usdt/ves').then(r => r.json()),
-      fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json())
+      fetch('https://criptoya.com/api/binancep2p/usdt/ves').then(r => r.json())
     ]);
     if (rMon.status === 'fulfilled' && rMon.value && Array.isArray(rMon.value.tasas)) {
       const byKey = {};
@@ -1975,12 +1974,6 @@ async function actualizarTasasAuto() {
       if (rBcv.value.eur > 0) { data.tasas.Bs['BCV Euro'] = Number(Number(rBcv.value.eur).toFixed(2)); ok++; }
       bcvDirecto = true;
       bcvFecha = rBcv.value.fechaValor || '';
-    }
-    if (rBcv.status === 'fulfilled' && rBcv.value && rBcv.value.copCucuta && rBcv.value.copCucuta.promedio > 0) {
-      data.tasas.COP = Math.round(Number(rBcv.value.copCucuta.promedio));
-      data.copCucuta = rBcv.value.copCucuta;
-      copCucutaOk = true;
-      ok++;
     }
     if (!monitorOk && rDol.status === 'fulfilled' && Array.isArray(rDol.value)) {
       const bcv = rDol.value.find(x => x.fuente === 'oficial');
@@ -1996,9 +1989,6 @@ async function actualizarTasasAuto() {
       const eur = rEur.value.find(x => x.fuente === 'oficial');
       if (eur && eur.promedio) { data.tasas.Bs['BCV Euro'] = Number(eur.promedio.toFixed(2)); ok++; }
     }
-    if (!copCucutaOk && rCop.status === 'fulfilled' && rCop.value && rCop.value.rates && rCop.value.rates.COP) {
-      data.tasas.COP = Math.round(Number(rCop.value.rates.COP)); ok++;
-    }
   } catch (e) {}
   const ahora = new Date();
   const hhmm = `${String(ahora.getHours()).padStart(2,'0')}:${String(ahora.getMinutes()).padStart(2,'0')}`;
@@ -2007,23 +1997,18 @@ async function actualizarTasasAuto() {
     guardar();
     mostrarTasas();
     render();
-    const copTag = copCucutaOk ? 'Cúcuta (Cambios Salvador)' : 'COP';
     const bsTag = monitorOk
       ? 'Monitor Dólar Vzla (BCV / Euro / Binance)'
       : (bcvDirecto ? `bcv.org.ve${bcvFecha ? ` (${bcvFecha})` : ''} / Binance` : 'BCV / Binance');
-    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bsTag} · ${copTag}`;
+    $('tasasEstado').innerHTML = `<i class="live-dot"></i>Actualizadas (${hhmm}) · ${bsTag} · COP manual`;
   } else {
     $('tasasEstado').textContent = 'Usando últimas tasas guardadas (editable manualmente)';
   }
 }
 
 function mostrarTasas() {
-  const cc = data.copCucuta;
-  const copLabel = cc && cc.compra && cc.venta
-    ? `1 USD = COP · Cúcuta (C ${Number(cc.compra).toLocaleString('es-VE')} · V ${Number(cc.venta).toLocaleString('es-VE')})`
-    : '1 USD = Pesos (COP)';
   const campos = [
-    `<div class="rate-box cop"><small>${copLabel}</small><input data-t="COP" type="number" step="1" value="${data.tasas.COP}"></div>`,
+    `<div class="rate-box cop"><small>1 USD = Pesos (COP · manual diaria)</small><input data-t="COP" type="number" step="any" value="${data.tasas.COP}"></div>`,
     ...nombresBs().map(n => {
       const cls = n.includes('Euro') ? 'eur' : 'bs';
       const lbl = n.includes('Euro') ? `1 EUR = Bs (${esc(n)})` : `1 USD = Bs (${esc(n)})`;

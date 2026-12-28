@@ -2287,9 +2287,11 @@ function recordatorioDeuda10() {
   });
   const disp = Math.max(0, sueldoUSD * (pDeuda / 100) - pagadoPerUSD);
   if (disp <= 0.01) {
-    return { tipo: 'pendiente', pct: pDeuda, montoUSD: totalPend, deuda: primera };
+    const abonoDef = Math.min(totalPend, Number((primera.totalUSD * (pDeuda / 100)).toFixed(2)));
+    return { tipo: 'pendiente', pct: pDeuda, montoUSD: totalPend, abonoUSD: abonoDef, deuda: primera };
   }
-  return { tipo: 'abonar', pct: pDeuda, montoUSD: Math.min(disp, totalPend), deuda: primera };
+  const abono10 = Math.min(disp, totalPend);
+  return { tipo: 'abonar', pct: pDeuda, montoUSD: abono10, abonoUSD: abono10, deuda: primera };
 }
 function renderNotas() {
   const rec10 = recordatorioDeuda10();
@@ -2351,7 +2353,7 @@ function renderNotas() {
           <span class="nota-auto">${rec10.tipo === 'pendiente' ? 'Recordatorio automático · se quita al saldar' : `Del ${rec10.pct}% del sueldo del mes · se quita al abonar`}</span>
         </div>
       </div>
-      <button type="button" class="d-abonar-btn" data-abonar-nota-deuda="${rec10.deuda.id}" data-abonar-usd="${rec10.montoUSD.toFixed(2)}">+ Abonar</button>
+      <button type="button" class="d-abonar-btn" data-abonar-nota-deuda="${rec10.deuda.id}" data-abonar-usd="${(rec10.abonoUSD || rec10.montoUSD).toFixed(2)}">+ Abonar</button>
     </div>`) : '';
 
   const tagCls = t => t === 'Deuda conmigo' ? 'DeudaConmigo' : (t === 'Deuda con Dios' ? 'DeudaConDios' : t);
@@ -2607,14 +2609,27 @@ function render() {
     }
   });
   let totalDeudaPendUSD = 0;
-  const cuotaSugeridaUSD = Math.max(0, sueldoTotalUSD * ((P.deudas || 0) / 100) - gastadoDeudas);
+  const [da, db] = rango(refStr, periodo === 'todo' ? 'todo' : 'mes');
+  let sueldoDeudaMesUSD = 0, pagadoDeudaMesUSD = 0;
+  data.movs.forEach(m => {
+    if (m.fecha < da || m.fecha > db) return;
+    if (m.tipo === 'ingreso' && m.cat === 'Sueldo') sueldoDeudaMesUSD += m.monto / m.tasa;
+    if (m.tipo === 'egreso' && m.cat === 'Pago de deuda') pagadoDeudaMesUSD += usdNeto(m);
+  });
+  (data.sueldoPendientes || []).forEach(p => {
+    const pf = p.fecha || hoy();
+    if ((!p.cat || p.cat === 'Sueldo') && pf >= da && pf <= db) sueldoDeudaMesUSD += Number(p.montoUSD) || 0;
+  });
+  const pctDeudaCfg = (P.deudas || 0) / 100;
+  const cuotaSugeridaUSD = Math.max(0, sueldoDeudaMesUSD * pctDeudaCfg - pagadoDeudaMesUSD);
   $('deudasList').innerHTML = data.deudas.length ? data.deudas.map(d => {
     const pagUSD = (d.pagadoBaseUSD || 0) + (abonosPorDeuda[d.id] || 0);
     const pendUSD = Math.max(0, d.totalUSD - pagUSD);
     totalDeudaPendUSD += pendUSD;
     const pct = d.totalUSD > 0 ? Math.min(100, Math.round((pagUSD / d.totalUSD) * 100)) : 100;
     const saldada = pendUSD <= 0.005;
-    const sugerido = Math.min(pendUSD, cuotaSugeridaUSD > 0.01 ? cuotaSugeridaUSD : pendUSD);
+    const base10 = cuotaSugeridaUSD > 0.01 ? cuotaSugeridaUSD : (d.totalUSD * (pctDeudaCfg > 0 ? pctDeudaCfg : 0.10));
+    const sugerido = Math.min(pendUSD, Number(base10.toFixed(2)));
     return `
       <div class="deuda-item">
         <div class="deuda-top">

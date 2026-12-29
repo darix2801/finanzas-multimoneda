@@ -4,12 +4,12 @@
   "binance": 1101.01,
   "fechaValor": "Martes, 29 Diciembre 2026",
   "copCucuta": {
-    "compra": 3440,
-    "venta": 3500,
-    "promedio": 3470,
+    "compra": 3430,
+    "venta": 3490,
+    "promedio": 3460,
     "fuente": "Cambios Salvador Torres (Cúcuta)",
     "url": "https://cambiosalvador.com/"
   },
-  "actualizado": "2026-12-29T11:03:16.986862Z",
-  "fuente": "https://monitordolarve.com/"
+  "actualizado": "2026-12-29T18:52:32.842396Z",
+  "fuente": "https://www.bcv.org.ve/"
 }

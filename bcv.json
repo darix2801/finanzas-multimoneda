@@ -1,7 +1,7 @@
 {
   "usd": 950.65,
   "eur": 1014.43,
-  "binance": 1126.24,
+  "binance": 1122.22,
   "fechaValor": "Lunes, 04 Enero 2027",
   "copCucuta": {
     "compra": 3450,
@@ -10,6 +10,6 @@
     "fuente": "Cambios Salvador Torres (Cúcuta)",
     "url": "https://cambiosalvador.com/"
   },
-  "actualizado": "2027-01-01T17:28:25.704159Z",
+  "actualizado": "2027-01-01T23:42:35.637160Z",
   "fuente": "https://monitordolarve.com/"
 }
